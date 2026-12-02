@@ -224,7 +224,10 @@ class Runner:
                            {".py", ".js", ".mjs", ".cjs", ".vue", ".html", ".css", ".sql"} for p in paths)
         if project_code and not notes.get("checks"):
             raise ReleaseError("本次修改了应用代码，请在 next.json 中填写相关测试或构建检查")
-        checks = [{"name": "发布流程回归测试", "command": ["{python}", "-m", "unittest", "discover", "-s", "tools/tests", "-v"]}]
+        checks = [
+            {"name": "发布流程回归测试", "command": ["{python}", "-m", "unittest", "discover", "-s", "tools/tests", "-v"]},
+            {"name": "项目分类与索引检查", "command": ["{python}", "tools/new_project.py", "check"]},
+        ]
         checks += notes.get("checks", [])
         passed = []
         for check in checks:

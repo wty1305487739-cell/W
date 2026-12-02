@@ -1,0 +1,19 @@
+{
+  "projects": [
+    {
+      "id": "y-blog",
+      "name": "博客",
+      "description": "Python 服务、博客页面、图片和视频资源、部署说明"
+    },
+    {
+      "id": "yiwuhuanwu",
+      "name": "以物换物",
+      "description": "服务端、前端、测试、构建脚本及项目文档"
+    },
+    {
+      "id": "zhenzhu",
+      "name": "珍珠",
+      "description": "relay 服务和已恢复的网页发布文件"
+    }
+  ]
+}
