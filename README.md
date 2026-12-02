@@ -12,9 +12,13 @@
 
 ## 版本
 
-首个仓库导入版本为 `v1.0`，更新记录见 [CHANGELOG.md](CHANGELOG.md)。通过 Git 标签和 GitHub Releases 查看各个版本的代码快照。
+首个仓库导入版本为 `v1.0`，当前版本见 [VERSION](VERSION)，更新记录见 [CHANGELOG.md](CHANGELOG.md)。通过 Git 标签和 GitHub Releases 查看各个版本的代码快照。
 
 仓库版本号表示这次归档的版本，不会改写各项目已有的软件版本号。
+
+## 自动发布
+
+完成一整版并通过检查后，项目发布脚本会自动递增版本号、提交并上传；GitHub Actions 随后创建版本标签和中文 Release。使用方法和中断恢复见 [自动发布说明](docs/自动发布说明.md)。Codex 的完成版本后发布约定保存在根目录 [AGENTS.md](AGENTS.md)。
 
 ## 导入范围
 

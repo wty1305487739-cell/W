@@ -31,3 +31,6 @@ __pycache__/
 Thumbs.db
 
 # Existing dist/public assets are intentionally retained for recovered projects.
+
+# The next version's working notes are consumed locally by the release tool.
+.release/next.json

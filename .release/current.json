@@ -1,0 +1,10 @@
+{
+  "version": "v1.1",
+  "previous": "v1.0",
+  "title": "配置自动版本发布流程",
+  "notes": "docs/releases/v1.1.md",
+  "notes_sha256": "1c0b75190be248167a2accf06c0cd6246887130fdda4cac7b88de08d21b67a81",
+  "checks_passed": [
+    "发布流程回归测试"
+  ]
+}
