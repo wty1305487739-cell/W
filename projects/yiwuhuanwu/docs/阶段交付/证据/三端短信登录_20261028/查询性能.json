@@ -1,0 +1,29 @@
+{
+  "environment": "Node v24.19.0，SQLite内存库，10万条挑战记录，单并发，预热5次/测量30次，不含短信网络耗时",
+  "resend_lookup": {
+    "median_ms": 0.0089,
+    "p95_ms": 0.0125
+  },
+  "challenge_lookup": {
+    "median_ms": 0.0098,
+    "p95_ms": 0.0116
+  },
+  "plans": {
+    "resend": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 53,
+        "detail": "SEARCH identity_challenges USING COVERING INDEX sms_phone_portal (phone=? AND portal=? AND kind=?)"
+      }
+    ],
+    "verify": [
+      {
+        "id": 3,
+        "parent": 0,
+        "notused": 39,
+        "detail": "SEARCH identity_challenges USING INDEX sqlite_autoindex_identity_challenges_1 (id=?)"
+      }
+    ]
+  }
+}

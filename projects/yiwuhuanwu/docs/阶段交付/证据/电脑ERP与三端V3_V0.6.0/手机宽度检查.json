@@ -1,0 +1,56 @@
+[
+  {
+    "portal": "client",
+    "width": 320,
+    "geometry": {
+      "navWidth": 320,
+      "scrollWidth": 320,
+      "width": 320
+    }
+  },
+  {
+    "portal": "merchant",
+    "width": 320,
+    "geometry": {
+      "navWidth": 320,
+      "scrollWidth": 320,
+      "width": 320
+    }
+  },
+  {
+    "portal": "client",
+    "width": 390,
+    "geometry": {
+      "navWidth": 390,
+      "scrollWidth": 390,
+      "width": 390
+    }
+  },
+  {
+    "portal": "merchant",
+    "width": 390,
+    "geometry": {
+      "navWidth": 390,
+      "scrollWidth": 390,
+      "width": 390
+    }
+  },
+  {
+    "portal": "client",
+    "width": 430,
+    "geometry": {
+      "navWidth": 430,
+      "scrollWidth": 430,
+      "width": 430
+    }
+  },
+  {
+    "portal": "merchant",
+    "width": 430,
+    "geometry": {
+      "navWidth": 430,
+      "scrollWidth": 430,
+      "width": 430
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "syntax": [
+    {
+      "file": "server/index.mjs",
+      "exit_code": 0
+    },
+    {
+      "file": "server/service.mjs",
+      "exit_code": 0
+    },
+    {
+      "file": "server/messages.mjs",
+      "exit_code": 0
+    },
+    {
+      "file": "public/shared/app.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/messages-ui.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/v3-ui.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/erp-notifications.js",
+      "exit_code": 0
+    },
+    {
+      "file": "server/upgrade.mjs",
+      "exit_code": 0
+    }
+  ],
+  "diff_check": true,
+  "functional": "未运行命令功能测试，使用Computer Use人工点击",
+  "build": "Vue及依赖未改，无需重建"
+}

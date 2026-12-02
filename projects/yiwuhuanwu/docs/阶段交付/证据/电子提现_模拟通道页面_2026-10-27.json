@@ -1,0 +1,10 @@
+[
+  {
+    "case": "独立内存模拟微信：已绑定本人微信，提交按钮可用；最终提交未执行",
+    "state": "Browser tab: 6, Title: \"易物 · 让好物循环\", URL: \"http://127.0.0.1:3004/client#wallet\".\n0 AXWebArea 易物 · 让好物循环, URL: 127.0.0.1:3004/client#wallet\n\t1 container dialog\n\t\t2 heading 提现到微信零钱, Value: 2\n\t\t\t3 text 提现到微信零钱\n\t\t4 button 关闭\n\t\t5 container\n\t\t\t6 text 提现方式\n\t\t\t7 pop up button (collapsed, settable) 提现方式, Value: 微信零钱, Secondary Actions: Expand\n\t\t\t\t8 menu\n\t\t\t\t\t9 (selected) 微信零钱\n\t\t\t\t\t10 支付宝余额\n\t\t\t11 text 提现金额（元）\n\t\t\t12 stepper (settable) 提现金额（元）\n\t\t\t13 text 到账方式：微信零钱 已绑定本人微信，款项将转入该微信的零钱。 提现手续费：¥0，在申请金额之外收取。审核与到账进度可在提现记录查看。\n\t\t\t14 button 确认申请提现\n\nThe focused UI element is 4 button 关闭"
+  },
+  {
+    "case": "独立内存模拟支付宝：显示账号与实名姓名，提交按钮可用；最终提交被自动审批要求用户接管，未执行",
+    "state": "Browser tab: 6, Title: \"易物 · 让好物循环\", URL: \"http://127.0.0.1:3004/client#wallet\".\n0 AXWebArea 易物 · 让好物循环, URL: 127.0.0.1:3004/client#wallet\n\t1 container dialog\n\t\t2 heading 提现到支付宝, Value: 2\n\t\t\t3 text 提现到支付宝\n\t\t4 button 关闭\n\t\t5 container\n\t\t\t6 text 提现方式\n\t\t\t7 pop up button (collapsed, settable) 提现方式, Value: 支付宝余额, Secondary Actions: Expand\n\t\t\t\t8 menu\n\t\t\t\t\t9 微信零钱\n\t\t\t\t\t10 (selected) 支付宝余额\n\t\t\t11 text 提现金额（元）\n\t\t\t12 stepper (settable) 提现金额（元）\n\t\t\t13 text 支付宝账号（手机号或邮箱）\n\t\t\t14 text field (settable) 支付宝账号（手机号或邮箱）\n\t\t\t15 text 支付宝实名姓名\n\t\t\t16 text field (settable) 支付宝实名姓名\n\t\t\t17 text 款项将转入该支付宝账户余额，请核对账号和实名姓名。 提现手续费：¥0，在申请金额之外收取。审核与到账进度可在提现记录查看。\n\t\t\t18 button 确认申请提现\n\nThe focused UI element is 0 AXWebArea 易物 · 让好物循环, URL: 127.0.0.1:3004/client#wallet"
+  }
+]

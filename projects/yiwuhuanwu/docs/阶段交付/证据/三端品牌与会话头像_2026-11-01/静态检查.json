@@ -1,0 +1,31 @@
+{
+  "syntax": [
+    {
+      "file": "server/trade-contact.mjs",
+      "exit_code": 0
+    },
+    {
+      "file": "public/identity-ui.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/trade-contact-ui.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/marketplace-ui.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/v3-ui.js",
+      "exit_code": 0
+    },
+    {
+      "file": "public/shared/app.js",
+      "exit_code": 0
+    }
+  ],
+  "diff_check": true,
+  "validation": "Computer Use人工操作，无命令功能测试",
+  "build": "Vue源码及依赖未改，无需重建"
+}

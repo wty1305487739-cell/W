@@ -1,0 +1,173 @@
+{
+  "conditions": "Node24、SQLite本机隔离小样本、热查询各100次；非接口压测",
+  "first_measurement": {
+    "rows": {
+      "conversations": 3,
+      "chat_messages": 60
+    },
+    "queries": [
+      {
+        "name": "beforeChatUnread",
+        "median_ms": 0.006854000000000582,
+        "p95_ms": 0.00844600000000284
+      },
+      {
+        "name": "chatUnread",
+        "median_ms": 0.0020300000000013085,
+        "p95_ms": 0.0023249999999990223
+      },
+      {
+        "name": "systemUnread",
+        "median_ms": 0.0012759999999971683,
+        "p95_ms": 0.0019430000000006942
+      }
+    ]
+  },
+  "rows": {
+    "conversations": 3,
+    "chat_messages": 62
+  },
+  "queries": [
+    {
+      "name": "beforeChatUnread",
+      "median_ms": 0.007032999999999845,
+      "p95_ms": 0.008327000000001306,
+      "result": {
+        "n": 0
+      },
+      "plan": [
+        {
+          "id": 9,
+          "parent": 0,
+          "notused": 0,
+          "detail": "MULTI-INDEX OR"
+        },
+        {
+          "id": 10,
+          "parent": 9,
+          "notused": 0,
+          "detail": "INDEX 1"
+        },
+        {
+          "id": 18,
+          "parent": 10,
+          "notused": 62,
+          "detail": "SEARCH t USING INDEX conversations_buyer (buyer_id=?)"
+        },
+        {
+          "id": 23,
+          "parent": 9,
+          "notused": 0,
+          "detail": "INDEX 2"
+        },
+        {
+          "id": 32,
+          "parent": 23,
+          "notused": 62,
+          "detail": "SEARCH t USING INDEX conversations_seller (seller_id=? AND channel=?)"
+        },
+        {
+          "id": 44,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH x USING INDEX conversation_history (conversation_id=?)"
+        },
+        {
+          "id": 53,
+          "parent": 0,
+          "notused": 47,
+          "detail": "SEARCH r USING INDEX sqlite_autoindex_conversation_reads_1 (conversation_id=? AND user_id=? AND portal=?) LEFT-JOIN"
+        }
+      ]
+    },
+    {
+      "name": "chatUnread",
+      "median_ms": 0.00186300000000017,
+      "p95_ms": 0.003255999999996817,
+      "result": {
+        "n": 0
+      },
+      "plan": [
+        {
+          "id": 9,
+          "parent": 0,
+          "notused": 0,
+          "detail": "MULTI-INDEX OR"
+        },
+        {
+          "id": 10,
+          "parent": 9,
+          "notused": 0,
+          "detail": "INDEX 1"
+        },
+        {
+          "id": 18,
+          "parent": 10,
+          "notused": 62,
+          "detail": "SEARCH t USING INDEX conversations_buyer (buyer_id=?)"
+        },
+        {
+          "id": 23,
+          "parent": 9,
+          "notused": 0,
+          "detail": "INDEX 2"
+        },
+        {
+          "id": 32,
+          "parent": 23,
+          "notused": 62,
+          "detail": "SEARCH t USING INDEX conversations_seller (seller_id=? AND channel=?)"
+        },
+        {
+          "id": 44,
+          "parent": 0,
+          "notused": 47,
+          "detail": "SEARCH r USING INDEX sqlite_autoindex_conversation_reads_1 (conversation_id=? AND user_id=? AND portal=?) LEFT-JOIN"
+        },
+        {
+          "id": 55,
+          "parent": 0,
+          "notused": 50,
+          "detail": "SEARCH x USING INDEX conversation_history (conversation_id=? AND id>?)"
+        }
+      ]
+    },
+    {
+      "name": "systemUnread",
+      "median_ms": 0.001097000000001458,
+      "p95_ms": 0.0020449999999989643,
+      "result": {
+        "n": 0
+      },
+      "plan": [
+        {
+          "id": 4,
+          "parent": 0,
+          "notused": 60,
+          "detail": "SEARCH messages USING INDEX messages_unread (user_id=? AND seen=?)"
+        }
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "conversation_id": 1,
+      "user_id": 5,
+      "portal": "client",
+      "last_id": 62
+    },
+    {
+      "conversation_id": 2,
+      "user_id": 5,
+      "portal": "client",
+      "last_id": 58
+    },
+    {
+      "conversation_id": 3,
+      "user_id": 5,
+      "portal": "client",
+      "last_id": 57
+    }
+  ],
+  "foreign_keys": 0
+}

@@ -1,0 +1,351 @@
+/* Six native reader interiors. All ornaments stay inside non-interactive margins. */
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"],[data-realm="luoyun"],[data-realm="haoran"]){
+  --c2-bronze:#bda273;
+  --c2-bronze-dim:#786343;
+  --c2-jade:#9fb6a0;
+  --c2-jade-deep:#23362f;
+  --c2-panel:#2c2a22;
+  --c2-panel-low:#201f1a;
+  --c2-rule:#746043;
+  --c2-text:#e4d5b6;
+  --c2-muted:#b9a787;
+  background:radial-gradient(ellipse at 95% 8%,#63816e0d,transparent 52%),repeating-linear-gradient(100deg,transparent 0 5px,#c4b18b03 5px 6px),var(--reader-paper,#24221c);
+  color:var(--c2-text);
+}
+.env-reader-overlay .reader-world[data-realm="guiling"]{--c2-jade:#a6b9a0;--c2-jade-deep:#2b382e}
+.env-reader-overlay .reader-world[data-realm="yuling"]{--c2-jade:#a8bc98;--c2-jade-deep:#2d392b}
+.env-reader-overlay .reader-world[data-realm="moyan"]{--c2-jade:#d2aa8b;--c2-jade-deep:#443127;--c2-panel:#302920}
+.env-reader-overlay .reader-world[data-realm="gujian"]{--c2-jade:#a6b7b5;--c2-jade-deep:#2b3737}
+.env-reader-overlay .reader-world[data-realm="luoyun"]{--c2-jade:#a7b9bc;--c2-jade-deep:#29373a}
+.env-reader-overlay .reader-world[data-realm="haoran"]{--c2-jade:#b8bca0;--c2-jade-deep:#35382c}
+
+/* Shared contents: a bronze divider and inset controls, separate from the room header. */
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-column{
+  padding:26px 32px 22px;
+  min-width:0;
+  isolation:isolate;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head{
+  position:relative;
+  padding:0 0 25px;
+  border-bottom:1px solid #7863438c;
+  background:none;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-9px;
+  height:17px;
+  background:url("assets/fanren-ui/cultivation-divider.svg") center/360px 17px no-repeat;
+  opacity:.55;
+  pointer-events:none;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head h2{
+  font-family:var(--font-ancient,"Tiannan Kai"),"Noto Serif CJK SC",serif;
+  font-size:31px;
+  font-weight:400;
+  letter-spacing:.08em;
+  line-height:1.45;
+  color:#ead8af;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head p{
+  margin-top:8px;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--c2-muted);
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-body{
+  padding:27px 0 20px;
+  scrollbar-color:#8f7853 transparent;
+  scroll-padding-block:14px;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-foot{
+  position:relative;
+  flex:none;
+  gap:10px 13px;
+  padding:16px 0 0;
+  border-top:3px double #7863439c;
+  background:linear-gradient(#bfa16e06,transparent 30px);
+  color:var(--c2-muted);
+  font-size:14px;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-ink-action{
+  min-width:64px;
+  min-height:44px;
+  padding:8px 15px!important;
+  border:1px solid #816b48!important;
+  border-radius:3px;
+  background:linear-gradient(180deg,#5b503229,#191b180a)!important;
+  box-shadow:inset 0 1px #d6bd8130,inset 0 -1px #080d0b55!important;
+  color:#d7c39d;
+  font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15px!important;
+  line-height:1.55!important;
+  letter-spacing:.02em;
+  text-decoration:none;
+  transition:background .16s,border-color .16s,color .16s;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-ink-action:hover:not(:disabled){
+  background:linear-gradient(180deg,#bda27320,#bda2730b)!important;
+  border-color:#b69a68!important;
+  color:#f1e0bb;
+  filter:none;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-ink-action:disabled{opacity:.42;box-shadow:none!important}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-foot [data-e2-act="save"],
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-material-foot [data-e2-act="new"],
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-foot [data-e2-act="visit"]:not(:disabled){
+  background:linear-gradient(180deg,#c8b17d,#ac8b54)!important;
+  border-color:#d6bd87!important;
+  box-shadow:inset 0 1px #f7e6b978,0 2px 6px #0004!important;
+  color:#241f17!important;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-foot [data-e2-act="save"]:hover,
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-material-foot [data-e2-act="new"]:hover,
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-foot [data-e2-act="visit"]:hover:not(:disabled){background:linear-gradient(180deg,#d6c28f,#b99c66)!important;color:#241f17!important}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-message:not(:empty){
+  flex:none;
+  margin:6px 0 12px!important;
+  padding:10px 13px!important;
+  background:#17261f70;
+  border:1px solid #7f966642;
+  border-left:3px solid #91a27a;
+  border-radius:2px;
+  color:#c7d2b5;
+  font-size:14px!important;
+  line-height:1.7!important;
+  max-height:76px;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-message.e2-error{color:#efb49b!important;border-color:#b97b665c;border-left-color:#d39176;background:#542d2340}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material :is(input,select){
+  min-height:46px;
+  padding:10px 13px!important;
+  color:#e4d5b6;
+  border:1px solid #8d7650!important;
+  border-radius:3px;
+  background:linear-gradient(#11151050,#16191225)!important;
+  box-shadow:inset 0 2px 5px #0003!important;
+  font:16px/1.6 Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif!important;
+}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material select option{background:#2b2b23;color:#e4d5b6}
+.env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material :is(input,select)[aria-invalid="true"]{border-color:#db977d!important;box-shadow:inset 0 0 0 1px #db977d55!important}
+
+/* Ghost Spirit Sect: jade inventory tabs and separately bound catalogue entries. */
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  padding:0;
+  flex-wrap:wrap;
+}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action{
+  position:relative;
+  min-width:100px;
+  padding:9px 24px!important;
+  color:#c9bd9b;
+  border-color:#786b4d!important;
+  background:linear-gradient(140deg,#303a2a,#23281f)!important;
+  font-family:var(--font-ancient,"Tiannan Kai"),serif;
+  font-size:21px!important;
+  letter-spacing:.13em;
+  box-shadow:inset 0 0 0 3px #1018114d,inset 0 1px #d6bd8138!important;
+}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:3px;border-top:1px solid #bda27399;border-bottom:1px solid #bda27399;background:#bda27335;pointer-events:none}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action[aria-pressed="true"],
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action[aria-pressed="true"]:hover{
+  background:linear-gradient(140deg,#4a5a40,#2c3e31)!important;
+  color:#f1dfb4!important;
+  border-color:#bea16b!important;
+  box-shadow:inset 0 0 0 3px #15221a50,inset 0 1px #d8c38b70,0 3px 10px #0002!important;
+}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools{gap:13px;padding:16px 15px;margin-top:23px;border:1px solid #7460436b;border-radius:3px;background:#151d1738}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools label{gap:14px;color:#d4c39a;font-family:var(--font-ancient,"Tiannan Kai"),serif;font-size:20px}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-list{padding-top:18px;display:block}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:26px;
+  align-items:center;
+  padding:21px 22px 22px 27px!important;
+  margin-bottom:13px;
+  border:1px solid #75624280;
+  border-bottom:1px solid #75624280;
+  border-radius:3px;
+  background:linear-gradient(115deg,#33382a91,#26291f47 48%,#111a152b);
+  box-shadow:inset 0 1px #d8bd7c15,0 2px 8px #0000001f;
+  overflow-wrap:anywhere;
+}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry:last-child{border-bottom:1px solid #75624280;margin-bottom:0}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;background:linear-gradient(#c1aa79,#788566 28%,#788566 72%,#a58b5e);box-shadow:1px 0 #0f171780;pointer-events:none}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry::after{content:none}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry:hover,
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry:focus-within{background:linear-gradient(115deg,#3d4433a3,#2d32264d);border-color:#a58b5e99}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry h3{font-family:var(--font-ancient,"Tiannan Kai"),serif;font-size:25px;line-height:1.5;font-weight:400;letter-spacing:.035em;color:#e6d7b4;margin-bottom:7px}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry p{font-size:16px;line-height:1.75;color:#c7b99a}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry small{padding-top:10px;font-size:13px!important;line-height:1.6!important;color:#b4aa8f}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-actions{position:relative;z-index:1;gap:8px;flex-wrap:wrap;max-width:230px;justify-content:flex-end}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-actions [data-e2-act="visit"]{color:#d6dfbf;background:linear-gradient(#43523a88,#26352788)!important;border-color:#8b9b69!important}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-form{padding:27px 1px 10px;gap:23px}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-form label{color:#cdbc96;font-size:15px;gap:9px}
+.env-reader-overlay .reader-world[data-realm="guiling"] .e2-empty-writing{padding:30px 24px;border:1px dashed #8c785553;border-radius:3px;background:#27302435;color:#c1b392;font-size:16px}
+
+/* Spirit Taming Sect: numbered work orders and clear completed craft seals. */
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-material-head [role="progressbar"]{flex:none;min-width:77px;height:auto;padding:6px 12px;border:1px solid #8c95616b;border-radius:3px;background:linear-gradient(135deg,#49543b80,#26332680);box-shadow:inset 0 1px #d5dcaa27;color:#c5d3a6;font:22px/1.4 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-material-body>p:first-child{padding:15px 18px;margin-bottom:25px;border:1px solid #7b85553d;border-left:3px solid #8b9b6c;border-radius:2px;background:linear-gradient(90deg,#3d472c47,transparent);color:#c8c5a6;font-size:17px;line-height:1.8}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list{counter-reset:c2-step;display:block;margin:0 0 22px;padding:0}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list li{counter-increment:c2-step;position:relative;padding:0;border:0;margin-bottom:13px;background:none}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list li::before{content:counter(c2-step,decimal-leading-zero);position:absolute;left:17px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:39px;height:39px;border:1px solid #ad956252;border-radius:50%;background:radial-gradient(circle,transparent 60%,#ad956252 61% 63%,transparent 64%),conic-gradient(from 45deg,#ba9f6118,transparent 14% 36%,#ba9f6118 49%,transparent 64% 86%,#ba9f6118);text-align:center;color:#c3ad7e;font:24px/1.4 var(--font-ancient,"Tiannan Kai"),serif;pointer-events:none;z-index:1}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button{display:flex;align-items:center;gap:17px;min-height:84px;width:100%;padding:17px 22px 17px 74px!important;border:1px solid #7767458c!important;border-radius:3px;background:linear-gradient(105deg,#433c2c7d,#2d302341 53%,#1e251b21)!important;box-shadow:inset 0 1px #c7b1771c;white-space:normal;text-align:left;color:#dfd3b4;font-size:17px!important;line-height:1.8!important}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button:hover{border-color:#b0a16b!important;background:linear-gradient(105deg,#5a51355c,#323f2b66)!important;color:#eee4c4}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button>span{display:inline-flex;justify-content:center;align-items:center;min-width:57px;min-height:32px;margin:0;padding:3px 8px;border:1px solid #99805b55;border-radius:2px;background:#5f4e2f33;color:#cab38b;font:14px/1.6 Inter,"Noto Sans CJK SC",sans-serif;flex:none}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button[aria-pressed="true"]{background:linear-gradient(105deg,#394a2d82,#263a2860)!important;border-color:#7c94618c!important}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button[aria-pressed="true"]>span{background:#788d4830;color:#cedca8;border-color:#a2b9786b;font-weight:500}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list li:has(button[aria-pressed="true"])::before{color:#b8c391}
+.env-reader-overlay .reader-world[data-realm="yuling"] .e2-material-body>.e2-small-writing{padding:0 3px;color:#b9b390}
+
+/* Devil Flame Sect: a warm lamp-lit letter, with the destination inset below. */
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-head h2{position:relative;padding-left:43px}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-head h2::before{content:"";position:absolute;left:0;top:5px;width:31px;height:31px;background:url("assets/fanren-ui/icons/friends.svg") center/contain no-repeat;pointer-events:none}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-head>p{display:inline-block;max-width:100%;padding:4px 11px;margin-top:10px;border:1px solid #9d765246;border-radius:2px;background:#6d48252b;color:#d1b596}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-body{max-width:820px;padding-top:30px}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-friend-motto{position:relative;padding:28px 30px;margin:0 0 25px!important;border:1px solid #9b79564f;border-left:3px solid #b28a5f;border-radius:2px;background:linear-gradient(125deg,#6b43272e,#3c2e1f12);box-shadow:inset 0 1px #dec39214;color:#e1ceb0;font-family:var(--font-ancient,"Tiannan Kai"),serif;font-size:25px;line-height:1.95;letter-spacing:.04em;isolation:isolate}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-friend-motto::after{content:"";position:absolute;right:11px;bottom:8px;width:180px;height:72px;background:url("assets/fanren-ui/cloud-scroll.svg") center/contain no-repeat;opacity:.7;pointer-events:none;z-index:-1}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-friend-address{padding:18px 20px;margin-bottom:14px!important;border:1px solid #8b6a454d;border-radius:3px;background:linear-gradient(90deg,#201c1859,#3b2b2040);box-shadow:inset 0 2px 5px #0002;color:#d0bca0;font:16px/1.8 Inter,"Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-body>.e2-small-writing{padding:0 2px;font-size:14px!important;color:#bfab90}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-body form{padding:19px 20px;border:1px solid #8b6a454d;border-radius:3px;background:#281e1840;gap:14px}
+.env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-body form label{color:#d6bf9e;font-size:15px;gap:9px}
+
+/* Ancient Sword Sect: bronze stage plates and a continuous sword-mark path. */
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:0;background:none}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav .e2-ink-action{min-width:105px;font:21px/1.5 var(--font-ancient,"Tiannan Kai"),serif!important;letter-spacing:.13em;background:linear-gradient(135deg,#3a413e8c,#222b2b80)!important;border-color:#7c807067!important;color:#c2c8b5;box-shadow:inset 0 0 0 3px #111b1a40,inset 0 1px #c0c4ac24!important}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav .e2-ink-action[aria-pressed="true"],
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav .e2-ink-action[aria-pressed="true"]:hover{background:linear-gradient(135deg,#536361,#2c4040)!important;color:#ede3c5!important;border-color:#b5b693!important;box-shadow:inset 0 0 0 3px #13272747,inset 0 1px #d5d2a93d!important}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-headline>span{padding:5px 10px;border:1px solid #7f806653;border-radius:2px;background:#69746813;color:#bfc3ad;font-size:14px}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose>p{padding:0 1px 0 16px;margin:0 0 27px!important;border:0;border-left:2px solid #a1b2aa80;font-size:18px;line-height:1.8;color:#c7cfbe}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose ol{position:relative;padding:0;margin:0;border:0}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose ol::before{content:"";position:absolute;left:109px;top:32px;bottom:55px;width:3px;border-left:1px solid #8c9a818c;border-right:1px solid #8c9a8133;background:none;pointer-events:none}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:42px;row-gap:0;padding:0 0 23px;margin:0;border:0}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li::before{content:"";position:absolute;left:106px;top:24px;width:9px;height:9px;border:1px solid #bac0a0;border-radius:1px;transform:rotate(45deg);background:#455653;box-shadow:0 0 0 4px #24221c,0 0 0 5px #a6b39a33;pointer-events:none}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose time{grid-column:1;grid-row:1;align-self:start;display:block;padding:15px 0 0;margin:0;font:20px/1.6 var(--font-ancient,"Tiannan Kai"),serif;letter-spacing:.04em;color:#c0c7af;overflow-wrap:anywhere}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose h3{grid-column:2;grid-row:1;margin:0!important;padding:14px 20px 7px;border:1px solid #7d89704d;border-bottom:0;border-radius:3px 3px 0 0;background:linear-gradient(105deg,#3e494138,#27312e20);font:25px/1.5 var(--font-ancient,"Tiannan Kai"),serif;letter-spacing:.035em;color:#e0dcc1}
+.env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li p{grid-column:2;grid-row:2;max-width:none;padding:0 20px 18px;border:1px solid #7d89704d;border-top:0;border-radius:0 0 3px 3px;background:linear-gradient(105deg,#3e494138,#27312e20);font-size:17px;line-height:1.85;color:#c9cfbe}
+
+/* Falling Cloud Sect: a silk-mounted image, fully visible and free of overlays. */
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-painting{background:none!important;color:#e4d5b6;mix-blend-mode:normal}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-painting::after{content:none}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-view{padding:24px 30px 20px!important;background:none!important;cursor:default}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-view:hover{background:none!important}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-window{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:15px;clip-path:none;background:repeating-linear-gradient(45deg,#75867a05 0 2px,transparent 2px 5px),linear-gradient(135deg,#36433d,#242d2b);border:1px solid #9a997166;box-shadow:inset 0 0 0 4px #0e19173b,inset 0 0 0 5px #a6ad8130,0 5px 16px #0004;overflow:hidden}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-painting-image{width:100%;height:100%;padding:0!important;object-fit:contain;object-position:center;filter:none;opacity:1;box-shadow:0 1px 5px #0005}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-caption{position:relative;flex:0 0 auto;min-height:128px;padding:18px 31px 17px;background:linear-gradient(180deg,#38443a3d,#20282040)!important;border-top:3px double #8b987158;color:#e3d9bd;mix-blend-mode:normal}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-title{height:auto;min-height:38px;align-items:baseline;padding-bottom:12px;gap:16px}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-caption .e3-frame-name{font:28px/1.4 var(--font-ancient,"Tiannan Kai"),serif!important;letter-spacing:.06em!important;color:#e0dfc3;text-align:left}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-count{flex:none;padding:4px 10px;border:1px solid #97a0804d;border-radius:2px;background:#53685520;color:#bfcaaf;font:14px/1.5 Georgia,serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-nav{gap:12px}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-step{min-height:44px;min-width:80px;padding:9px 14px;border:1px solid #7e8f6c66;border-radius:3px;background:linear-gradient(#64705a22,#1c262222);color:#d1d9bc;font:15px/1.6 Inter,"Noto Sans CJK SC",sans-serif;letter-spacing:.02em;opacity:1}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-step:hover:not(:disabled){background:#526e4b45!important;color:#edf0d6;border-color:#a8b28b}
+.env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-step[data-photo-action="room"]{padding-inline:20px;background:linear-gradient(#4d645847,#32423766);border-color:#a0ab7c80;color:#e4e5c9}
+
+/* Haoran Pavilion: a stitched essay booklet with jade index tabs and clear folios. */
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing{padding:26px 32px 21px;background:none;color:#e4d5b6;text-shadow:none;min-width:0}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav{flex:none;gap:9px;align-items:center;padding-bottom:20px;border-bottom:3px double #8b855e66;background:none;flex-wrap:wrap}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button{min-height:44px;min-width:68px;padding:8px 17px;border:1px solid #8d855f73;border-radius:3px;background:linear-gradient(140deg,#3b413032,#222b2022);color:#c5c9a7;font:20px/1.5 var(--font-ancient,"Tiannan Kai"),serif;letter-spacing:.08em;box-shadow:inset 0 1px #d2cf9b1c}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button[aria-current="page"],
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button[aria-current="page"]:hover{background:linear-gradient(140deg,#4b5740,#2c3a2b)!important;color:#eee5bb!important;border-color:#b7af76!important;text-decoration:none;box-shadow:inset 0 0 0 3px #18281744,inset 0 1px #dfdca557}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button[data-paper-action="room"]{margin-left:auto;min-width:100px;color:#d3c49f;font:14px/1.6 Inter,"Noto Sans CJK SC",sans-serif;letter-spacing:.02em;border-color:#8d78526b;background:#b39b6412}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-page{position:relative;isolation:isolate;flex:1;min-height:0;max-width:790px;width:100%;padding:32px 29px 26px;margin-inline:auto;overflow:auto;border-left:1px solid #8c805432;border-right:1px solid #8c805432;background:linear-gradient(90deg,#ab925708,transparent 18%,transparent 82%,#ab925708);scroll-padding:18px;scrollbar-color:#8e8055 transparent}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-page::before{content:"";display:block;position:absolute;left:8px;top:12px;width:20px;height:20px;border-left:1px solid #b6a17066;border-top:1px solid #b6a17066;background:none;pointer-events:none;z-index:-1}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-page::after{content:none}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing h2{position:relative;padding:0 0 25px;margin:0 0 24px;border:0;font-family:var(--font-ancient,"Tiannan Kai"),serif;font-size:35px;font-weight:400;line-height:1.45;letter-spacing:.06em;color:#e9dfba}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing h2::after{content:"";position:absolute;left:0;bottom:0;width:min(310px,80%);height:13px;background:url("assets/fanren-ui/cultivation-divider.svg") left center/100% 13px no-repeat;opacity:.65;pointer-events:none}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing p{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:19px;font-weight:400;line-height:2.05;letter-spacing:.015em;color:#ded8b9;margin-bottom:22px;text-wrap:pretty}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-ending{max-width:52ch;margin:28px 0 0 auto;padding:16px 0 0;border-top:1px solid #95885c73;font-family:var(--font-ancient,"Tiannan Kai"),serif;font-size:19px;line-height:1.85;letter-spacing:.035em;text-align:right;color:#bfc39c}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination{flex:none;min-height:64px;gap:13px;padding-top:15px;border-top:3px double #8b855e66}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination button{min-height:44px;min-width:80px;padding:8px 14px;border:1px solid #8d855f73;border-radius:3px;background:linear-gradient(#3b413032,#222b2022);color:#d3d5b3;font:15px/1.6 Inter,"Noto Sans CJK SC",sans-serif}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination button:hover:not(:disabled){background:#57634342!important;color:#e9edcb;border-color:#a8ad7b}
+.env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination span{color:#b9b696;font:14px/1.6 Georgia,"Noto Sans CJK SC",serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+@media(max-width:760px){
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-column{padding:20px 20px 17px}
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head h2{font-size:28px}
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head{padding-bottom:22px}
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-body{padding-top:23px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action{min-width:0;padding:8px 12px!important;font-size:20px!important;letter-spacing:.07em}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action::before{left:5px;width:2px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools{margin-top:20px;padding:12px;gap:9px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools label{gap:9px;white-space:nowrap;font-size:18px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry{grid-template-columns:minmax(0,1fr);gap:15px;padding:18px 18px 18px 23px!important}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-actions{max-width:none;justify-content:flex-start}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry h3{font-size:24px}
+  .env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button{padding:16px 15px 16px 64px!important;gap:13px;font-size:16px!important}
+  .env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list li::before{left:12px;width:35px;height:35px;font-size:22px}
+  .env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button>span{min-width:52px;font-size:13px;padding-inline:5px}
+  .env-reader-overlay .reader-world[data-realm="moyan"] .e2-friend-motto{padding:22px 23px;font-size:23px;line-height:1.9}
+  .env-reader-overlay .reader-world[data-realm="moyan"] .e2-material-body form{padding:16px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav{gap:8px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav .e2-ink-action{min-width:88px;padding-inline:15px!important;font-size:20px!important}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose ol::before{left:79px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li{grid-template-columns:62px minmax(0,1fr);column-gap:34px;padding-bottom:20px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li::before{left:76px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose time{font-size:19px;padding-top:16px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose h3{font-size:23px;padding:14px 16px 7px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li p{padding-inline:16px;font-size:16px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-view{padding:17px 18px 15px!important}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-window{padding:10px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-caption{padding:16px 20px 14px;min-height:124px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-caption .e3-frame-name{font-size:25px!important}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing{padding:21px 23px 17px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav{gap:7px;padding-bottom:16px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button{min-width:60px;padding-inline:12px;font-size:19px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button[data-paper-action="room"]{min-width:88px;padding-inline:11px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-page{padding:27px 20px 22px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing h2{font-size:31px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing p{font-size:18px;line-height:2}
+}
+@media(max-width:440px){
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-column{padding:17px 14px 14px}
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head h2{font-size:26px;letter-spacing:.045em}
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-ink-action{padding-inline:11px!important;min-width:58px;font-size:14px!important}
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-foot{gap:8px 9px;padding-top:13px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav{gap:5px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-category-nav .e2-ink-action{min-width:0;font-size:18px!important;padding-inline:10px!important}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools{padding:10px;gap:7px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools label{gap:7px;font-size:17px}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-register-tools input{padding-inline:9px!important}
+  .env-reader-overlay .reader-world[data-realm="guiling"] .e2-relic-entry{padding:17px 14px 17px 20px!important;gap:13px}
+  .env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button{padding:15px 12px 15px 53px!important;gap:11px;align-items:flex-start}
+  .env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list li::before{left:10px;width:30px;height:30px;font-size:20px}
+  .env-reader-overlay .reader-world[data-realm="yuling"] .e2-process-list button>span{min-width:45px;font-size:12px;padding-inline:4px}
+  .env-reader-overlay .reader-world[data-realm="moyan"] .e2-friend-motto{font-size:22px;padding:19px 18px}
+  .env-reader-overlay .reader-world[data-realm="moyan"] .e2-friend-address{padding:15px 16px;font-size:16px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stage-nav .e2-ink-action{min-width:0;font-size:19px!important;padding-inline:10px!important}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li{grid-template-columns:45px minmax(0,1fr);column-gap:26px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose ol::before{left:57px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li::before{left:54px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose time{font-size:18px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose h3{font-size:22px;padding-inline:13px}
+  .env-reader-overlay .reader-world[data-realm="gujian"] .e2-stone-prose li p{padding-inline:13px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-view{padding:12px!important}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-photo-window{padding:8px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-caption{padding:14px 15px 13px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-nav{gap:7px}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-step{min-width:0;padding-inline:9px;font-size:14px;flex:1;white-space:nowrap}
+  .env-reader-overlay .reader-world[data-realm="luoyun"] .e3-frame-step[data-photo-action="room"]{padding-inline:11px;flex:1.35}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing{padding:17px 15px 14px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav{gap:5px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button{min-width:0;padding-inline:10px;font-size:18px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-nav button[data-paper-action="room"]{margin-left:0;min-width:0;padding-inline:9px;font-size:13px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-page{padding:25px 13px 20px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-writing h2{font-size:29px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination{gap:8px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination button{min-width:66px;padding-inline:10px;font-size:14px}
+  .env-reader-overlay .reader-world[data-realm="haoran"] .e3-paper-pagination span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .env-reader-overlay .reader-world:is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"],[data-realm="luoyun"],[data-realm="haoran"]) :is(button,input,select){transition:none}
+}

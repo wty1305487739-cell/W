@@ -1,0 +1,11 @@
+{
+  "scope": "当前本地预览数据库的临时副本，加入虚拟演练用户、订单、图片、收款资料后备份；从备份恢复到另一个目录并启动完整HTTP服务。不是生产切换或异机灾备验收。",
+  "backup_cutoff": "2026-10-26T14:41:21.813Z",
+  "restoration_ms": 74.44,
+  "integrity": "ok",
+  "login": true,
+  "historical_order": true,
+  "image_bytes_match": true,
+  "authorized_recipient_roundtrip": true,
+  "main_database_untouched": true
+}

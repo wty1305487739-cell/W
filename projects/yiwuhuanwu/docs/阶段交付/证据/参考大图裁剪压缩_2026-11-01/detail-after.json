@@ -1,0 +1,17 @@
+{
+  "mode": "home",
+  "route": "client#product/6",
+  "rate_bits_per_second": 3000000,
+  "expected_images": 1,
+  "encoded_bytes": 494222,
+  "reference_window_ms": 1329,
+  "last_reference_from_navigation_ms": 47804,
+  "resources": [
+    {
+      "file": "/assets/reference-crops/detail-coffee-447572973b51.webp",
+      "bytes": 494222,
+      "transfer_bytes": 494522,
+      "duration_ms": 1329
+    }
+  ]
+}

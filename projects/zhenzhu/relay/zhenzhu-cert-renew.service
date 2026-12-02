@@ -1,0 +1,10 @@
+[Unit]
+Description=Renew Zhenzhu short-lived IP certificate
+After=network-online.target zhenzhu-relay-edge.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/zhenzhu-relay/certbot/bin/certbot renew --quiet --cert-name 120.55.183.216 --deploy-hook "systemctl reload zhenzhu-relay-edge.service"
+PrivateTmp=true
+NoNewPrivileges=true

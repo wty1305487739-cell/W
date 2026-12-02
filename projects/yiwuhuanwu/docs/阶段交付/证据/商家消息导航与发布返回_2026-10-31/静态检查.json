@@ -1,0 +1,18 @@
+{
+  "syntax_pass": [
+    "public/shared/app.js",
+    "public/account-center.js",
+    "public/product-publish.js",
+    "public/messages-ui.js",
+    "public/trade-contact-ui.js",
+    "public/v3-ui.js",
+    "public/experience-ui.js",
+    "server/index.mjs",
+    "server/messages.mjs",
+    "server/trade-contact.mjs"
+  ],
+  "diff_check": "通过",
+  "new_delivery_links_missing": [],
+  "functional_validation": "Computer Use人工点击，未运行命令功能测试",
+  "erp_build": "Vue组件与依赖未变，无需重建"
+}

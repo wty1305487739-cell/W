@@ -1,0 +1,16 @@
+{
+  "client": [
+    {
+      "timestamp": "2026-11-01T07:44:54.668Z",
+      "message": "Uncaught TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'."
+    }
+  ],
+  "merchant": [
+    {
+      "timestamp": "2026-11-01T07:44:55.026Z",
+      "message": "Uncaught TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'."
+    }
+  ],
+  "erp": [],
+  "triage": "手机iframe预览初始化时出现，三端头像主线均已人工跑通；仓库public/frontend源码搜索未发现MutationObserver调用，宿主或注入来源属于推断，尚未确证。未作为已修复缺陷。"
+}

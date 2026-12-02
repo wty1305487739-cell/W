@@ -1,0 +1,83 @@
+{
+  "mode": "gallery",
+  "route": "_reference-gallery?set=gallery",
+  "rate_bits_per_second": 3000000,
+  "expected_images": 12,
+  "encoded_bytes": 1682884,
+  "reference_window_ms": 4519,
+  "last_reference_from_navigation_ms": 4570,
+  "resources": [
+    {
+      "file": "/assets/reference-crops/home-banner-5c258b392719.webp",
+      "bytes": 271776,
+      "transfer_bytes": 272076,
+      "duration_ms": 3856
+    },
+    {
+      "file": "/assets/reference-crops/home-coffee-legacy-5a47546e56b8.webp",
+      "bytes": 154224,
+      "transfer_bytes": 154524,
+      "duration_ms": 2410
+    },
+    {
+      "file": "/assets/reference-crops/home-rice-cooker-d612d6178b9e.webp",
+      "bytes": 133842,
+      "transfer_bytes": 134142,
+      "duration_ms": 2089
+    },
+    {
+      "file": "/assets/reference-crops/detail-coffee-447572973b51.webp",
+      "bytes": 494222,
+      "transfer_bytes": 494522,
+      "duration_ms": 4519
+    },
+    {
+      "file": "/assets/reference-crops/orders-speaker-e1f8434e27ec.webp",
+      "bytes": 37934,
+      "transfer_bytes": 38234,
+      "duration_ms": 702
+    },
+    {
+      "file": "/assets/reference-crops/v3-camera-0fe39095c86c.webp",
+      "bytes": 272866,
+      "transfer_bytes": 273166,
+      "duration_ms": 3875
+    },
+    {
+      "file": "/assets/reference-crops/v3-backpack-ab56ddc16f8f.webp",
+      "bytes": 131030,
+      "transfer_bytes": 131330,
+      "duration_ms": 2830
+    },
+    {
+      "file": "/assets/reference-crops/v3-coffee-f763c532301c.webp",
+      "bytes": 119348,
+      "transfer_bytes": 119648,
+      "duration_ms": 3775
+    },
+    {
+      "file": "/assets/reference-crops/erp-coffee-wide-7dea7769a4ee.webp",
+      "bytes": 57764,
+      "transfer_bytes": 58064,
+      "duration_ms": 3373
+    },
+    {
+      "file": "/assets/reference-crops/erp-tea-f0f633d8b286.webp",
+      "bytes": 3368,
+      "transfer_bytes": 3668,
+      "duration_ms": 2950
+    },
+    {
+      "file": "/assets/reference-crops/erp-lamp-b5dace442e95.webp",
+      "bytes": 3372,
+      "transfer_bytes": 3672,
+      "duration_ms": 3072
+    },
+    {
+      "file": "/assets/reference-crops/erp-speaker-0f67a282baab.webp",
+      "bytes": 3138,
+      "transfer_bytes": 3438,
+      "duration_ms": 3208
+    }
+  ]
+}

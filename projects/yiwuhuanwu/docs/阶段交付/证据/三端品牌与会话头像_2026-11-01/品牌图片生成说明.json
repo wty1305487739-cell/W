@@ -1,0 +1,18 @@
+{
+  "mode": "内置 image_gen.imagegen 编辑模式，未使用CLI",
+  "date": "2026-11-01",
+  "assets": [
+    {
+      "reference": "/home/tiange/.codex/generated_images/01a17753-9a28-7dc3-ba2c-11d7de25b558/exec-b939668c-7b45-46b0-a137-d324d0ec6927.png",
+      "output": "public/assets/brand/taobai-logo-red-v1.png",
+      "transparent_background": true,
+      "prompt": "Edit this exact provided horizontal 淘佰 brand logo for integration into an existing red-and-white commerce app. Preserve the exact abstract linked-people symbol contours, all proportions, the exact Chinese characters 淘佰 and their existing distinctive rounded letterforms. Only recolor: dark forest green symbol and lettering become solid rich brand red #D90920; pale lime portions become a soft warm coral #FF9AA8. Remove the entire white background to true alpha transparency including inside negative spaces. No white rectangle, no shadows, no glow, no new decorative elements, no added text. Crop framing tightly around symbol plus the two Chinese characters with only a small even transparent margin, so the visible logo occupies the image horizontally. Crisp clean smooth edges, flat brand artwork, small UI header readable. The reference is the edit target, not inspiration to redesign."
+    },
+    {
+      "reference": "/home/tiange/.codex/generated_images/01a17753-9a28-7dc3-ba2c-11d7de25b558/exec-d80bad6c-5cc8-407e-a644-05827a76fd92.png",
+      "output": "public/assets/brand/taobai-support-red-v1.png",
+      "transparent_background": false,
+      "prompt": "Recolor this exact square platform customer service avatar for an existing refined red-and-white commerce app. Keep the exact abstract linked-people logo, shapes, negative space and composition from the reference, with the same generous safe padding suitable for circular avatar cropping. Change only the color palette: the dark green square background becomes a flat deep rich brand red #D90920; the white parts stay warm white #FFFFFF; all pale lime portions become soft light coral pink #FFB5BE. No green or yellow remains. Do not add a headset, face, speech bubble, text, border, mockup, glow, 3D effects or extra symbols. Crisp flat clean vector-like bitmap artwork, premium and legible at 40x40 pixels. Fill the square fully with the red background, no transparency or outside margin."
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+/* Warm ivory glass sampled from the bank wall and countertop. */
+.chat-page {
+  --chat-glass:rgba(248,240,227,.87);
+  --chat-glass-soft:rgba(246,235,217,.82);
+  --chat-glass-input:rgba(253,246,233,.9);
+  --chat-glass-line:rgba(194,171,141,.55);
+  --chat-glass-light:rgba(255,251,241,.92);
+  --chat-ink:#594735;
+}
+.counter-room--original .counter-figure { filter:none; }
+.counter-room--original .counter-figure::after { content:none; }
+
+/* Summaries belong to the page rather than another enclosing card. */
+.summary-strip,.stats-totals {
+  background:transparent!important;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.summary-strip { padding:14px 2px 22px; }
+.stats-totals { padding:18px 2px; }
+
+.online-dialogue,.chat-thread,
+.chat-page .chat-dock,.chat-page .query-chips,
+.chat-page .chat-composer,.chat-page .chat-composer textarea,
+.chat-page .chat-bubble,.chat-page .account-slip,
+.chat-page .bank-reply,
+.bank-live-dialogue .chat-dock,.bank-live-dialogue .chat-composer textarea {
+  background:transparent;
+  background-image:none;
+}
+.chat-page .chat-bubble,.chat-page .account-slip {
+  background:var(--chat-glass);
+  border:1px solid var(--chat-glass-line);
+  -webkit-backdrop-filter:blur(16px) saturate(.85);
+  backdrop-filter:blur(16px) saturate(.85);
+  box-shadow:0 5px 16px #43524308,inset 0 1px 0 #ffffffb3;
+}
+.chat-page .chat-message--user .chat-bubble {
+  background:rgba(225,234,207,.84);
+  border-color:rgba(155,185,154,.6);
+}
+.chat-page .bank-reply {
+  background:var(--chat-glass);
+  border:1px solid var(--chat-glass-line);
+  -webkit-backdrop-filter:blur(18px) saturate(.55);
+  backdrop-filter:blur(18px) saturate(.55);
+  box-shadow:0 8px 24px #7a60431a,inset 0 1px 0 var(--chat-glass-light);
+  border-radius:28px;
+  padding:18px 20px;
+  overflow:visible;
+  color:var(--chat-ink);
+  text-shadow:none;
+}
+.chat-page .bank-reply::after {
+  content:"";
+  position:absolute;
+  left:24px;
+  bottom:-10px;
+  width:19px;
+  height:13px;
+  background:rgba(248,240,227,.95);
+  clip-path:polygon(0 0,100% 0,15% 100%);
+  pointer-events:none;
+}
+.chat-page .bank-reply small { color:#7e6a52; }
+.bank-live-dialogue .query-chips button,
+.bank-live-dialogue .chat-composer textarea,
+.chat-page .assistant-modes button { text-shadow:none; }
+.chat-page .assistant-modes {
+  background:var(--chat-glass);
+  border-color:var(--chat-glass-line);
+  -webkit-backdrop-filter:blur(18px) saturate(.85);
+  backdrop-filter:blur(18px) saturate(.85);
+  box-shadow:0 3px 12px #4c594817;
+}
+.chat-page .assistant-modes button { background:transparent; }
+.chat-page .assistant-modes button[aria-pressed="true"] {
+  background:rgba(218,228,202,.85);
+  border-color:#9cae99;
+  box-shadow:none;
+}
+
+/* Quick queries and the input share the same two outer edges on every screen. */
+.chat-page .chat-dock {
+  padding:0 22px 18px;
+}
+.chat-page .query-chips {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  padding:0 0 9px;
+  margin:0;
+  border:0;
+}
+.chat-page .query-chips button {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  justify-content:center;
+  gap:7px;
+  padding:5px 10px;
+  border:1px solid var(--chat-glass-line);
+  border-radius:17px;
+  background:var(--chat-glass-soft);
+  -webkit-backdrop-filter:blur(16px) saturate(.8);
+  backdrop-filter:blur(16px) saturate(.8);
+  box-shadow:0 2px 8px #45544112,inset 0 1px 0 #ffffffa6;
+  font-size:15px;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.chat-page .query-chips button:hover { background:rgba(249,242,224,.95); border-color:#b89f7b; }
+.chat-page .query-chips .illustrated-icon { width:28px;height:28px;flex-shrink:0; }
+.chat-page .chat-composer {
+  padding:0;
+  border:0;
+  align-items:stretch;
+  gap:10px;
+}
+.chat-page .chat-composer textarea {
+  background:var(--chat-glass-input);
+  -webkit-backdrop-filter:blur(20px) saturate(.8);
+  backdrop-filter:blur(20px) saturate(.8);
+  min-height:52px;
+  border:1px solid var(--chat-glass-line);
+  box-shadow:0 3px 12px #45544112,inset 0 1px 0 #ffffffbf;
+  padding:12px 18px;
+  line-height:1.55;
+  color:#4c473e;
+}
+.bank-live-dialogue .chat-composer textarea { background:var(--chat-glass-input); }
+.chat-page .chat-composer textarea::placeholder { color:#77654f;opacity:1; }
+.chat-page .chat-composer textarea:focus { border-color:#799e7b;box-shadow:inset 0 0 0 1px #799e7b; }
+.chat-page .bank-live-dialogue .chat-dock { padding:0; }
+.chat-page .chat-composer .button.primary {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-width:88px;
+  min-height:52px;
+  padding:10px 20px;
+  border:1px solid #83bc68;
+  border-radius:22px;
+  background:radial-gradient(ellipse at 30% 0%,#f2ffe5b3,transparent 65%),linear-gradient(180deg,#cfffac 0%,#a0ed75 52%,#86d360 100%);
+  color:#285136;
+  font-weight:650;
+  box-shadow:inset 0 2px 3px #ffffffdb,inset 0 -3px 5px #5d9b4138,0 3px 9px #67914a26;
+}
+.chat-page .chat-composer .button.primary::before {
+  content:"";
+  position:absolute;
+  left:11%;right:11%;top:4px;height:42%;
+  border-radius:18px 18px 55% 55%;
+  background:linear-gradient(#ffffffb3,#ffffff1a);
+  pointer-events:none;
+  z-index:-1;
+}
+.chat-page .chat-composer .button.primary:hover:not(:disabled) {
+  background:radial-gradient(ellipse at 30% 0%,#f3ffe7b3,transparent 65%),linear-gradient(180deg,#c5ffa0,#94e867 52%,#7bcd58);
+}
+.chat-page .chat-composer .button.primary:disabled {
+  opacity:1;
+  color:#45683e;
+  border-color:#a1c581;
+  background:radial-gradient(ellipse at 30% 0%,#f2ffe5b3,transparent 65%),linear-gradient(180deg,#d2ffb0,#b1ef8d 52%,#98db73);
+  box-shadow:inset 0 2px 3px #ffffffdb,inset 0 -2px 4px #79ba4733;
+}
+.cute-icon { flex-shrink:0;overflow:visible; }
+
+@media(min-width:851px) {
+  body[data-page="chat"] .online-dialogue .chat-dock { padding:0 30px 22px; }
+}
+@media(max-width:620px) {
+  .chat-page .chat-dock { padding:0 12px 12px; }
+  .chat-page .query-chips { gap:7px;padding-bottom:8px; }
+  .chat-page .query-chips button { min-height:44px;padding:5px 3px;font-size:13px;gap:4px;border-radius:15px; }
+  .chat-page .query-chips .illustrated-icon { width:24px;height:24px; }
+  .chat-page .chat-composer { gap:8px; }
+  .chat-page .chat-composer textarea { padding:11px 13px;min-height:49px;font-size:15px; }
+  .chat-page .chat-composer .button.primary { min-width:66px;min-height:49px;padding:9px 13px;font-size:15px;border-radius:20px; }
+}
+@media(max-width:620px) and (min-height:600px) {
+  /* Frosted speech stays below the mode switch and above the character's face. */
+  .chat-page .bank-reply { top:80px;max-height:120px;padding:14px 16px;gap:5px;border-radius:24px; }
+  .chat-page .bank-reply>p { font-size:15px;line-height:1.5; }
+  .chat-page .bank-reply small { font-size:11px;line-height:1.4; }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .chat-page .bank-reply,.chat-page .chat-bubble,.chat-page .assistant-modes,
+  .chat-page .query-chips button,.chat-page .chat-composer textarea,
+  .bank-live-dialogue .chat-composer textarea { background:#f8f0e3; }
+}

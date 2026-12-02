@@ -1,0 +1,77 @@
+[
+  {
+    "file": "public/messages-ui.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/product-image-viewer.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/product-visual.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/shared/app.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "scripts/preview-design.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/account-credentials.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/account-help.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/index.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/messages.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/operations.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/password-auth.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/realnames.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/service.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/upgrade.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/user-management.mjs",
+    "ok": true,
+    "error": ""
+  }
+]

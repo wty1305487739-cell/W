@@ -1,0 +1,14 @@
+{
+  "command": "pnpm audit --prod --json",
+  "exit_code": 0,
+  "advisories": {},
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "scope": "当次已知公告查询，不代表不存在漏洞",
+  "nodemailer": "10.2.1"
+}

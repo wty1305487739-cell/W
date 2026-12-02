@@ -1,0 +1,22 @@
+/* Existing Fanren drawings: Qingzhu sword fittings, artifact signs and the palm bottle. */
+.env-reader-overlay[data-realm=anying]{--realm-insignia:url('assets/fanren-ui/icons/articles.svg')}
+.env-reader-overlay[data-realm=tiantian]{--realm-insignia:url('assets/fanren-ui/icons/moments.svg')}
+.env-reader-overlay[data-realm=huayi]{--realm-insignia:url('assets/fanren-ui/icons/forum.svg')}
+.env-reader-overlay[data-realm=linglong]{--realm-insignia:url('assets/fanren-ui/icons/novels.svg')}
+.env-reader-overlay[data-realm=guiling]{--realm-insignia:url('assets/fanren-ui/icons/favorites.svg')}
+.env-reader-overlay[data-realm=yuling]{--realm-insignia:url('assets/fanren-ui/icons/projects.svg')}
+.env-reader-overlay[data-realm=moyan]{--realm-insignia:url('assets/fanren-ui/icons/friends.svg')}
+.env-reader-overlay[data-realm=luoyun]{--realm-insignia:url('assets/fanren-ui/icons/photos.svg')}
+.env-reader-overlay[data-realm=gujian]{--realm-insignia:url('assets/fanren-ui/icons/growth.svg')}
+.env-reader-overlay[data-realm=haoran]{--realm-insignia:url('assets/fanren-ui/icons/about.svg')}
+.env-reader-overlay .env-reader-book::after,.instrument-music-dialog .instrument-music-window::after{
+  content:"";position:absolute;inset:4px;z-index:5;pointer-events:none;
+  background-image:url('assets/fanren-ui/corner-tl.svg'),url('assets/fanren-ui/corner-tr.svg'),url('assets/fanren-ui/corner-br.svg'),url('assets/fanren-ui/corner-bl.svg');
+  background-position:left top,right top,right bottom,left bottom;
+  background-size:34px 34px;background-repeat:no-repeat;opacity:.75;
+}
+.env-reader-overlay .reader-world.env-world{background-image:url('assets/fanren-ui/bottle-etch-dark-soft.svg'),radial-gradient(ellipse at 0 0,#92825310,transparent 70%);background-position:right bottom,center;background-size:200px 200px,auto;background-repeat:no-repeat}
+.instrument-music-dialog .instrument-music-window{position:relative}
+.instrument-music-dialog .music-window-header>div:first-child{position:relative;padding-left:36px}
+.instrument-music-dialog .music-window-header>div:first-child::before{content:""!important;display:block!important;position:absolute;left:0;top:12px;width:25px;height:31px;background:url('assets/fanren-ui/icons/music.svg') center/contain no-repeat!important}
+@media(max-width:700px){.env-reader-overlay .env-reader-book::after,.instrument-music-dialog .instrument-music-window::after{background-size:26px 26px}.instrument-music-dialog .music-window-header>div:first-child::before{top:8px;width:23px;height:29px}}

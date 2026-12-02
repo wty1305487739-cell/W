@@ -1,0 +1,205 @@
+{
+  "scope": "localhost:3001独立内存测试环境；页面项验证加载和标题，交互流程另列，未做真实微信或银行交易",
+  "pages": [
+    {
+      "portal": "ERP",
+      "route": "dashboard",
+      "expected": "平台运营概览",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "users",
+      "expected": "用户与商家入驻",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "all-orders",
+      "expected": "销售订单",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "signins",
+      "expected": "签到奖励记录",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "transfers",
+      "expected": "平台转账记录",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "manage",
+      "expected": "商品管理",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "categories",
+      "expected": "商品分类",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "acquisitions",
+      "expected": "收购与投放",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "refunds",
+      "expected": "售后与退款",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "withdrawals",
+      "expected": "提现审核与打款",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "commissions",
+      "expected": "佣金记录与结算",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "ledger",
+      "expected": "平台账务流水",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "audit",
+      "expected": "业务操作记录",
+      "pass": true
+    },
+    {
+      "portal": "ERP",
+      "route": "settings",
+      "expected": "业务配置",
+      "pass": true
+    },
+    {
+      "portal": "商家端",
+      "route": "dashboard",
+      "expected": "好物，从这里出发。",
+      "pass": true
+    },
+    {
+      "portal": "商家端",
+      "route": "manage",
+      "expected": "商品管理",
+      "pass": true
+    },
+    {
+      "portal": "商家端",
+      "route": "orders",
+      "expected": "销售订单",
+      "pass": true
+    },
+    {
+      "portal": "商家端",
+      "route": "refunds",
+      "expected": "售后与退款",
+      "pass": true
+    },
+    {
+      "portal": "商家端",
+      "route": "wallet",
+      "expected": "我的资产",
+      "pass": true
+    },
+    {
+      "portal": "商家端",
+      "route": "messages",
+      "expected": "站内信",
+      "pass": true
+    },
+    {
+      "portal": "客户端",
+      "route": "market",
+      "expected": "让闲置",
+      "pass": true
+    },
+    {
+      "portal": "客户端",
+      "route": "offers",
+      "expected": "我的出让物品",
+      "pass": true
+    },
+    {
+      "portal": "客户端",
+      "route": "orders",
+      "expected": "我的订单",
+      "pass": true
+    },
+    {
+      "portal": "客户端",
+      "route": "wallet",
+      "expected": "我的资产",
+      "pass": true
+    },
+    {
+      "portal": "客户端",
+      "route": "referral",
+      "expected": "我的分销中心",
+      "pass": true
+    },
+    {
+      "portal": "客户端",
+      "route": "messages",
+      "expected": "站内信",
+      "pass": true
+    }
+  ],
+  "interactive_flows": [
+    {
+      "name": "两件商品下单",
+      "expected": "400易货额+22元",
+      "actual": "订单#1，商品400、运费20、服务费2，待发货",
+      "pass": true
+    },
+    {
+      "name": "商家发货和买家收货",
+      "expected": "待发货→待收货→已完成",
+      "actual": "页面状态按预期变化，物流QA-BROWSER-001显示",
+      "pass": true
+    },
+    {
+      "name": "退回一件商品",
+      "expected": "200易货额+11元、入库1件",
+      "actual": "等待退货验收→已完成，买家1800易货额、489元",
+      "pass": true
+    },
+    {
+      "name": "完整收款链接现金转账",
+      "expected": "识别林**并转出5元",
+      "actual": "林＊＊ 138****0002；买家现金489→484元",
+      "pass": true
+    },
+    {
+      "name": "消息详情与已读",
+      "expected": "打开关联订单退款并更新已读",
+      "actual": "退款#1已完成，显示200易货额+11元及处理说明",
+      "pass": true
+    },
+    {
+      "name": "ERP修改签到奖励",
+      "expected": "奖励改9后到账9",
+      "actual": "用户1800→1809易货额，按钮变为今日已签到",
+      "pass": true
+    },
+    {
+      "name": "28件商品分页",
+      "expected": "第1页20条、第2页8条；末页无下一页",
+      "actual": "20条+下一页；8条+上一页；返回后20条",
+      "pass": true
+    }
+  ]
+}

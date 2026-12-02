@@ -1,0 +1,58 @@
+{
+  "scope": "只读查询测量；非接口、KDF、并发或生产性能测试",
+  "users": 8,
+  "rate_buckets": 9,
+  "queries": [
+    {
+      "name": "邮箱查找",
+      "plan": [
+        "SEARCH users USING INDEX users_email_unique (email=?)"
+      ],
+      "returned": 1,
+      "iterations": 200,
+      "average_ms": 0.0019
+    },
+    {
+      "name": "旧手机号查找",
+      "plan": [
+        "SEARCH users USING INDEX sqlite_autoindex_users_1 (phone=?)"
+      ],
+      "returned": 1,
+      "iterations": 200,
+      "average_ms": 0.0017
+    },
+    {
+      "name": "限流桶查找",
+      "plan": [
+        "SEARCH auth_rate_limits USING INDEX sqlite_autoindex_auth_rate_limits_1 (bucket=?)"
+      ],
+      "returned": 0,
+      "iterations": 200,
+      "average_ms": 0.0014
+    },
+    {
+      "name": "过期限流清理选取",
+      "plan": [
+        "SEARCH auth_rate_limits USING INDEX auth_limits_expiry (expires_at<?)"
+      ],
+      "returned": 0,
+      "iterations": 200,
+      "average_ms": 0.0013
+    },
+    {
+      "name": "撤销会话定位",
+      "plan": [
+        "SEARCH sessions USING INDEX sessions_user (user_id=?)"
+      ],
+      "returned": 1,
+      "iterations": 200,
+      "average_ms": 0.0031,
+      "before_optimization": {
+        "plan": [
+          "SCAN sessions"
+        ],
+        "average_ms": 0.0015
+      }
+    }
+  ]
+}

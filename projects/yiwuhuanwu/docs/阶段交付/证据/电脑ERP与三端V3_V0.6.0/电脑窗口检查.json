@@ -1,0 +1,21 @@
+[
+  {
+    "detail": "block",
+    "height": 960,
+    "scrollWidth": 1440,
+    "width": 1440
+  },
+  {
+    "detail": "none",
+    "height": 768,
+    "scrollWidth": 1024,
+    "width": 1024
+  },
+  {
+    "drawerOpen": true,
+    "expanded": "true",
+    "height": 900,
+    "scrollWidth": 768,
+    "width": 768
+  }
+]

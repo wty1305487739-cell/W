@@ -1,0 +1,58 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-05",
+  "id": "tiannan-no-flags-v1",
+  "input": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/tiannan-original.jpg",
+  "prompt": "Use case: precise-object-edit. Edit target: the supplied ORIGINAL Tiannan map, 3840 x 2160 pixels. Produce ONE geometry-matched cleanup map to use ONLY as tiny local inpainting patches. Remove EVERY small narrow colored VERTICAL SECT PENNANT / NAME PLAQUE from this map: all teal, dark blue, green, red, purple and yellow upright cloth-shaped labels that contain vertical Chinese sect/city names. Remove both active and inactive markers; leave no colored vertical name flag anywhere. These are ONLY the tiny upright label shapes, not the large colored country territories. Examples include the blue/teal labels in the northern alliance, the red sect labels in the west, the green/purple/cyan labels in the south and the yellow/green labels in the eastern alliance. Reconstruct only each removed flag's former narrow footprint with the exact neighboring parchment, country-area color, mountain ink hatching and natural terrain underneath. Preserve continuity of any river or boundary line crossing behind the flag. EXTREMELY IMPORTANT: keep ALL ordinary black country names and other black printed geography, ALL large white alliance names and sea/grassland/desert labels, all small red location dots, every river path, coastline, mountain shape, territorial border and colored country area EXACTLY at the same pixel position. Keep title 天南舆图, compass, ornaments and existing watermark unchanged. Do not invent, translate, respell, move or remove non-flag text. Keep the complete original 3840 x 2160 canvas, identical framing, scale, geometry and colors. NO cropping, reframing, perspective changes, zoom, beautification, extra sharpness, new colors or map redraw. The goal is invisible removal of the tiny upright colored flag markers and nothing else, retaining the original geography so a developer can sample only those tiny repaired rectangles.",
+  "source": {
+    "path": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/tiannan-original.jpg",
+    "size": [
+      3840,
+      2160
+    ],
+    "mode": "RGB",
+    "bytes": 1760162,
+    "sha256": "dce098fb427d9a1f31d131c5fbf31d7071eb37cf4536c6aedea600a72a561c16"
+  },
+  "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/tiannan-no-flags-v1.png",
+  "output": {
+    "path": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/tiannan-no-flags-v1.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "bytes": 2838043,
+    "sha256": "61d6b900583a8a93bf9e77e03c74ef3f08f8cee0778d094a609fb63bf6bb59e8"
+  },
+  "source_unchanged_verified": true,
+  "intended_use": "Only narrow local repair patches over inactive colored sect banners. Preserve the original map and all11 active banner entrances in the consuming page.",
+  "flags_removed": "All colored vertical sect/city pennant plaques, including active and inactive entries.",
+  "requested_size": [
+    3840,
+    2160
+  ],
+  "actual_size": [
+    1672,
+    941
+  ],
+  "coordinate_mapping": {
+    "source_to_output_scale": [
+      0.4354166666666667,
+      0.4356481481481482
+    ],
+    "output_to_source_scale": [
+      2.2966507177033493,
+      2.2954303931987248
+    ],
+    "instruction": "When sampling a source-map rectangle[x,y,w,h], convert X/W by1672/3840 and Y/H by941/2160, or stretch this full patch texture to3840x2160 and clip only the inactive marker rectangles."
+  },
+  "visual_check": "All visible narrow colored vertical banners have been removed. The image retains a broadly matching composition, colored territories, mountains, rivers and labels, but image_gen resampled some non-flag lettering and linework.",
+  "suitable_for_full_map_replacement": false,
+  "limitations": [
+    "Not a pixel-identical map; do not replace the entire original map with this texture.",
+    "Actual native output is1672x941, not4K; no programmatic resampling was performed.",
+    "Use tightly bounded inactive-banner patches and verify local country text/river/border continuity before integration."
+  ],
+  "code_modified": false
+}

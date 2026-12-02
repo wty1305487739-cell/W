@@ -1,0 +1,23 @@
+{
+  "comparison": "homepage phone area, bottom 844 px; x=437..828; no changes to saved screenshots",
+  "before_size": [
+    1265,
+    1611
+  ],
+  "after_size": [
+    1265,
+    1611
+  ],
+  "difference_bbox": [
+    10,
+    405,
+    268,
+    726
+  ],
+  "mean_absolute_channel_difference": [
+    0.23760924110010787,
+    0.23233657773845165,
+    0.23581229318432503
+  ],
+  "exact_equal": false
+}

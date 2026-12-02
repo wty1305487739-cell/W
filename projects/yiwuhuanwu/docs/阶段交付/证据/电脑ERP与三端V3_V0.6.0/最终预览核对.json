@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-28",
+  "ports": {
+    "preview": 3013,
+    "qa": 3031
+  },
+  "previewDatabase": "data/forms-preview-0.3.1.sqlite",
+  "qaDatabase": ":memory:",
+  "confirmedPreviewTabs": [
+    "http://localhost:3013/client/preview",
+    "http://localhost:3013/merchant/preview",
+    "http://localhost:3013/erp#acquisitions"
+  ],
+  "actualERP": {
+    "tasks": 7,
+    "completed": 6,
+    "awaiting_delivery": 1,
+    "submittedOffers": 2,
+    "receivedOn20261028": 0
+  },
+  "actualMerchant": {
+    "pendingShipment": 0,
+    "afterSale": 0,
+    "pendingProducts": 0,
+    "settledGoodsCredit": 180,
+    "settledShippingCash": 10,
+    "pendingGoodsCredit": 0
+  },
+  "browserChecks": {
+    "desktop": [
+      {
+        "detail": "block",
+        "height": 960,
+        "scrollWidth": 1440,
+        "width": 1440
+      },
+      {
+        "detail": "none",
+        "height": 768,
+        "scrollWidth": 1024,
+        "width": 1024
+      },
+      {
+        "drawerOpen": true,
+        "expanded": "true",
+        "height": 900,
+        "scrollWidth": 768,
+        "width": 768
+      }
+    ],
+    "mobile": [
+      {
+        "portal": "client",
+        "width": 320,
+        "geometry": {
+          "navWidth": 320,
+          "scrollWidth": 320,
+          "width": 320
+        }
+      },
+      {
+        "portal": "merchant",
+        "width": 320,
+        "geometry": {
+          "navWidth": 320,
+          "scrollWidth": 320,
+          "width": 320
+        }
+      },
+      {
+        "portal": "client",
+        "width": 390,
+        "geometry": {
+          "navWidth": 390,
+          "scrollWidth": 390,
+          "width": 390
+        }
+      },
+      {
+        "portal": "merchant",
+        "width": 390,
+        "geometry": {
+          "navWidth": 390,
+          "scrollWidth": 390,
+          "width": 390
+        }
+      },
+      {
+        "portal": "client",
+        "width": 430,
+        "geometry": {
+          "navWidth": 430,
+          "scrollWidth": 430,
+          "width": 430
+        }
+      },
+      {
+        "portal": "merchant",
+        "width": 430,
+        "geometry": {
+          "navWidth": 430,
+          "scrollWidth": 430,
+          "width": 430
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "未执行真实微信或支付宝支付/提现",
+    "没有修改原业务库以填充样板数据",
+    "未测真机FPS或切换系统减少动态效果设置"
+  ],
+  "qaStoppedAfterChecks": true,
+  "previewLeftRunning": 3013
+}

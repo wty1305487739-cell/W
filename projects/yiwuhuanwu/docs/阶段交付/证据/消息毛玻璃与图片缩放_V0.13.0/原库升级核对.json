@@ -1,0 +1,60 @@
+{
+  "mode": "read-only原字段对比；非功能验收",
+  "results": [
+    {
+      "table": "users",
+      "rows_before": 10,
+      "rows_after": 10,
+      "original_columns_equal": true
+    },
+    {
+      "table": "wallets",
+      "rows_before": 20,
+      "rows_after": 20,
+      "original_columns_equal": true
+    },
+    {
+      "table": "orders",
+      "rows_before": 8,
+      "rows_after": 8,
+      "original_columns_equal": true
+    },
+    {
+      "table": "products",
+      "rows_before": 17,
+      "rows_after": 17,
+      "original_columns_equal": true
+    },
+    {
+      "table": "ledger",
+      "rows_before": 117,
+      "rows_after": 117,
+      "original_columns_equal": true
+    },
+    {
+      "table": "account_help_threads",
+      "rows_before": 1,
+      "rows_after": 1,
+      "original_columns_equal": true
+    },
+    {
+      "table": "messages",
+      "rows_before": 32,
+      "rows_after": 32,
+      "original_columns_equal": true
+    }
+  ],
+  "foreign_keys": 0,
+  "message_columns": [
+    "id",
+    "user_id",
+    "title",
+    "body",
+    "order_id",
+    "ref",
+    "seen",
+    "created_at",
+    "related_type",
+    "related_id"
+  ]
+}

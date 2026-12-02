@@ -1,0 +1,56 @@
+[
+  {
+    "height": 740,
+    "page": "market",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "height": 740,
+    "page": "market",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "height": 740,
+    "page": "market",
+    "scrollWidth": 430,
+    "width": 430
+  },
+  {
+    "height": 655,
+    "page": "merchant-dashboard",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "height": 655,
+    "page": "merchant-dashboard",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "height": 655,
+    "page": "merchant-dashboard",
+    "scrollWidth": 430,
+    "width": 430
+  },
+  {
+    "height": 655,
+    "page": "erp-dashboard",
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "height": 655,
+    "page": "erp-dashboard",
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "height": 655,
+    "page": "erp-dashboard",
+    "scrollWidth": 430,
+    "width": 430
+  }
+]

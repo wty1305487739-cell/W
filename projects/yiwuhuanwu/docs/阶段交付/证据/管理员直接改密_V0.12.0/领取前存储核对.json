@@ -1,0 +1,7 @@
+{
+  "encrypted_delivery_rows": 1,
+  "delivery_not_plaintext": true,
+  "audit_contains_temporary_password": false,
+  "target_sessions_after_admin_reset": 0,
+  "target_key_cleared": true
+}

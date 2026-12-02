@@ -1,0 +1,44 @@
+{
+  "users": {
+    "before_count": 7,
+    "after_count": 7,
+    "original_fields_identical": true
+  },
+  "wallets": {
+    "before_count": 14,
+    "after_count": 14,
+    "original_fields_identical": true
+  },
+  "orders": {
+    "before_count": 8,
+    "after_count": 8,
+    "original_fields_identical": true
+  },
+  "products": {
+    "before_count": 17,
+    "after_count": 17,
+    "original_fields_identical": true
+  },
+  "ledger": {
+    "before_count": 117,
+    "after_count": 117,
+    "original_fields_identical": true
+  },
+  "new_columns": [
+    "email",
+    "username"
+  ],
+  "retired_sms_settings_remaining": 0,
+  "login_query_plans": {
+    "phone": [
+      "SEARCH users USING INDEX sqlite_autoindex_users_1 (phone=?)"
+    ],
+    "email": [
+      "SEARCH users USING INDEX users_email_unique (email=?)"
+    ],
+    "username": [
+      "SEARCH users USING INDEX users_username_unique (username=?)"
+    ]
+  },
+  "scope": "原库迁移前后只读数据保留核对及静态查询计划；不作为功能测试或容量性能结论。未测耗时。"
+}

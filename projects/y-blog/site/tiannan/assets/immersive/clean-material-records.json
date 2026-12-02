@@ -1,0 +1,42 @@
+[
+  {
+    "id": "anying",
+    "source": "/home/tiange/.codex/generated_images/01a1a085-dda0-7a13-b24c-7ce6485a6415/exec-1f5b2c5d-2bc5-4e2f-82db-dd85f6bb228f.png",
+    "target": "assets/immersive/anying-clean.png",
+    "tool": "image_gen",
+    "edit": "Remove only landscape illustrations from the three scroll bodies; retain 山海手记、修行随笔、造物笔记 headings and all geometry.",
+    "invariants": "Original 1672x941 scene composition, camera, geometry and lighting. No website UI, characters, extra text or watermarks."
+  },
+  {
+    "id": "linglong",
+    "source": "/home/tiange/.codex/generated_images/01a1a085-dda0-7a13-b24c-7ce6485a6415/exec-0da54e63-5577-4a31-8c18-5c85d1b56307.png",
+    "target": "assets/immersive/linglong-clean.png",
+    "tool": "image_gen",
+    "edit": "Remove only ink illustrations/writing from the foreground open book's two pages; preserve book geometry, standing books and labels.",
+    "invariants": "Original 1672x941 scene composition, camera, geometry and lighting. No website UI, characters, extra text or watermarks."
+  },
+  {
+    "id": "tiantian",
+    "source": "/home/tiange/.codex/generated_images/01a1a085-dda0-7a13-b24c-7ce6485a6415/exec-43360d6c-5dfc-4bdc-a91c-a1d7429796a6.png",
+    "target": "assets/immersive/tiantian-clean.png",
+    "tool": "image_gen",
+    "edit": "Remove landscape illustrations from pinned main poster and right open ledger; preserve edges, folds, pins and surroundings.",
+    "invariants": "Original 1672x941 scene composition, camera, geometry and lighting. No website UI, characters, extra text or watermarks."
+  },
+  {
+    "id": "huayi",
+    "source": "/home/tiange/.codex/generated_images/01a1a085-dda0-7a13-b24c-7ce6485a6415/exec-4fa08bbd-53bc-4405-8b98-34bcb2935cf1.png",
+    "target": "assets/immersive/huayi-clean.png",
+    "tool": "image_gen",
+    "edit": "Remove illustrations from three hanging sheets and foreground writing paper; preserve all physical geometry, signs and surroundings.",
+    "invariants": "Original 1672x941 scene composition, camera, geometry and lighting. No website UI, characters, extra text or watermarks."
+  },
+  {
+    "id": "yuling",
+    "source": "/home/tiange/.codex/generated_images/01a1a085-dda0-7a13-b24c-7ce6485a6415/exec-2fbde05a-1910-4e3e-b50a-690738379bd3.png",
+    "target": "assets/immersive/yuling-clean.png",
+    "tool": "image_gen",
+    "edit": "Remove blueprints and writing from three opened workbench scrolls; preserve status signs, artifacts and all scroll geometry.",
+    "invariants": "Original 1672x941 scene composition, camera, geometry and lighting. No website UI, characters, extra text or watermarks."
+  }
+]

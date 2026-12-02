@@ -1,0 +1,68 @@
+import{brandLogo}from'./identity-ui.js';
+import{categoryCatalog}from'./category-catalog.js';
+import{productVisual}from'./product-visual.js';
+
+// 首页和搜索复用真实商品列表，分类/来源/价格排序均在服务端分页前处理。
+export function marketplaceUI(c){
+ const {portal,state,api,listApi,esc,money,icon,load,toast}=c;
+ const channels=[['','推荐'],['platform','平台自营'],['merchant','商家好物']];
+ const roots=()=>state.boot.categories.filter(x=>!x.parent_id&&x.enabled&&state.boot.categories.some(c=>c.parent_id===x.id&&c.enabled));
+ const sourceLabel=p=>p.kind==='personal'?'出让':p.seller_id===1?'自营':'商家';
+ const terms=()=>{try{return decodeURIComponent(state.routeId||'').slice(0,100);}catch{return '';}};
+ let focusedSearch=false,lastSearchTerm=null;
+ function history(){try{const a=JSON.parse(localStorage.getItem('yiwu-search-history')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,8):[];}catch{return [];}}
+ function remember(term){if(!term)return;try{localStorage.setItem('yiwu-search-history',JSON.stringify([term,...history().filter(x=>x!==term)].slice(0,8)));}catch{}}
+ async function search(term){term=String(term||'').trim().slice(0,100);remember(term);state.offsets.search=0;const hash='search'+(term?'/'+encodeURIComponent(term):'');if(location.hash.slice(1)===hash)await load();else location.hash=hash;}
+ function item(p,compact=false){return `<a class="mp-product ${compact?'mp-product-mini':''}" href="#product/${p.id}" aria-label="${esc(p.title)}，${money(p.price)}易货额">${productVisual(p,esc)}<div class="mp-product-copy"><h3><span class="mp-source ${p.seller_id===1?'is-platform':''}">${sourceLabel(p)}</span>${esc(p.title)}</h3>${compact?'':`<p>${esc(p.condition||'成色见说明')}</p>`}<div class="mp-price"><strong>${money(p.price)}</strong><span>易货额</span></div>${compact?'':`<footer><span>运费 ¥${money(p.shipping)}</span><span>${esc(p.seller_name)}</span></footer>`}</div></a>`;}
+ function pager(view){const offset=state.offsets[view]||0;return state.pageHasNext||offset>0?`<nav class="mp-pagination" aria-label="商品翻页">${offset>0?'<button data-action="previous-page">上一页</button>':''}<span>第 ${Math.floor(offset/20)+1} 页</span>${state.pageHasNext?'<button data-action="next-page">下一页</button>':''}</nav>`:'<p class="mp-end">好物有价，循环有趣</p>';}
+ const catalogItem=x=>categoryCatalog.find(c=>c.key===x.home_key);
+ const categoryGlyph=x=>{const c=catalogItem(x);return c?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${c.path}"/></svg>`:icon('grid');};
+ const categoryTabs=()=>{const list=roots().filter(x=>!x.home_key),selected=state.boot.categories.find(x=>x.id==state.category),root=selected?.parent_id?roots().find(x=>x.id===selected.parent_id):selected;if(root?.home_key&&!list.some(x=>x.id===root.id))list.push(root);return `<nav class="mp-category-tabs" aria-label="商品分类"><button data-action="category" data-id="" class="${!state.category?'active':''}" aria-pressed="${!state.category}">全部</button>${list.map(x=>`<button data-action="category" data-id="${x.id}" class="${root?.id===x.id?'active':''}" aria-pressed="${root?.id===x.id}">${esc(x.name)}</button>`).join('')}<button data-action="mp-categories">更多分类</button></nav>`;};
+ const industryGrid=()=>`<nav class="mp-industry-grid" aria-label="行业分类">${roots().filter(x=>catalogItem(x)).map(x=>{const c=catalogItem(x);return `<button data-action="mp-browse-category" data-id="${x.id}"><span style="--category-from:${c.colors[0]};--category-to:${c.colors[1]}">${categoryGlyph(x)}</span><b>${esc(x.name)}</b></button>`;}).join('')}<button data-action="mp-categories"><span class="mp-more-category">${icon('grid')}</span><b>更多商品</b></button></nav>`;
+
+ async function render(view){
+  if(portal!=='client'||!['market','search','categories'].includes(view))return null;
+  if(state.categoryReturn){const origin=state.categoryReturn;delete state.categoryReturn;if(origin.route===location.hash)c.restoreBrowse(origin.route,origin.context);}
+  state.customPager=true;
+  if(view==='categories')return `<section class="mp-categories-page"><header class="trade-heading"><button data-action="mp-category-back" aria-label="返回上一页">${icon('back')}</button><h1>全部分类</h1><span></span></header><p class="mp-categories-intro">按分类找好物，商品以实际在售内容为准。</p>${roots().map(x=>`<section class="mp-category-group"><header><h2>${esc(x.name)}</h2><button data-action="mp-browse-category" data-id="${x.id}" aria-label="查看${esc(x.name)}全部商品">查看全部 ${icon('chevron')}</button></header><div>${state.boot.categories.filter(c=>c.parent_id===x.id&&c.enabled).map(c=>`<button data-action="mp-browse-category" data-id="${c.id}">${esc(c.name)}</button>`).join('')||'<p>暂无细分类别，可查看该分类全部商品。</p>'}</div></section>`).join('')||'<div class="mp-empty">暂未配置分类</div>'}</section>`;
+
+  if(view==='market'){
+   const source=state.marketSource||'',q=new URLSearchParams({source,category:state.sub||state.category,sort:'newest'});
+   const firstPage=!(state.offsets.market||0),discovery=firstPage&&!source&&!state.category,result=await Promise.all([listApi(`/products?${q}`),discovery?api('/products?source=platform&limit=4'):Promise.resolve([])]);
+   state.products=result[0];const self=result[1].slice(0,2);
+   return `<section class="mp-market"><header class="mp-home-header"><div class="mp-brand-row"><strong class="software-brand">${brandLogo(state.boot.settings,esc)}</strong><span>让闲置好物，继续流动</span><button data-action="messages" aria-label="消息通知">${icon('message')}${state.boot.unread?'<i></i>':''}</button></div><nav class="mp-channel-tabs" aria-label="好物来源">${channels.map(([v,t])=>`<button class="${source===v?'active':''}" data-action="mp-channel" data-id="${v||'all'}" aria-pressed="${source===v}"><span>${t}</span></button>`).join('')}<button data-action="mp-publish"><span>个人出让</span></button></nav><button class="mp-search-launch" data-action="mp-search-open" aria-label="搜索好物">${icon('search')}<span>搜索你想要的好物</span><strong>搜索</strong></button>${discovery?'':categoryTabs()}</header>${discovery?`${industryGrid()}<section class="mp-self-panel"><header><h2>自营好物 <span>平台履约</span></h2><button data-action="mp-channel" data-id="platform">去逛逛 ${icon('chevron')}</button></header><div class="mp-self-products">${self.map(p=>item(p,true)).join('')||'<p>自营好物正在准备中</p>'}</div></section>`:''}<section class="mp-feed"><header><h2>${state.category?esc(state.boot.categories.find(x=>x.id==state.category)?.name||'分类好物'):source==='platform'?'自营精选':source==='personal'?'出让好物':source==='merchant'?'商家好物':'为你推荐'}</h2><span>易货额换好物</span></header><div class="mp-goods">${state.products.map(p=>item(p)).join('')||'<div class="mp-empty">'+icon('box')+'<h2>这一类暂时没有在售好物</h2><p>换个分类再逛逛吧</p><button data-action="mp-reset-home">查看全部好物</button></div>'}</div>${pager('market')}</section></section>`;
+  }
+  const term=terms();if(lastSearchTerm!==null&&lastSearchTerm!==term&&state.restoredSearchRoute!==location.hash){state.offsets.search=0;state.searchCategory='';state.searchSource='';state.searchSort='newest';}lastSearchTerm=term;delete state.restoredSearchRoute;
+  const category=state.searchCategory||'',source=state.searchSource||'',sort=state.searchSort||'newest',hasSearch=!!term||!!category||!!source;
+  const rows=hasSearch?await listApi(`/products?${new URLSearchParams({search:term,category,source,sort})}`):[];state.products=rows;
+  const suggestions=['咖啡','音箱','台灯','书籍'];
+  return `<section class="mp-search-page"><header class="mp-search-header"><form data-form="mp-search" role="search"><label class="mp-search-input">${icon('search')}<input name="term" type="search" placeholder="搜索你想要的好物" aria-label="搜索商品名称" value="${esc(term)}" maxlength="100" autocomplete="off" enterkeyhint="search"></label><button class="mp-search-submit" type="submit">搜索</button></form></header>${hasSearch?`<nav class="mp-result-sort" aria-label="搜索排序"><button data-action="mp-sort" data-id="newest" aria-pressed="${sort==='newest'}" class="${sort==='newest'?'active':''}">最新上架</button><button data-action="mp-sort" data-id="${sort==='price-asc'?'price-desc':'price-asc'}" aria-pressed="${sort!=='newest'}" class="${sort!=='newest'?'active':''}">易货额 ${sort==='price-asc'?'↑':sort==='price-desc'?'↓':'↕'}</button><button data-action="mp-filter-toggle" aria-expanded="false">筛选 ${icon('settings')}</button></nav><form class="mp-filter-panel" data-form="mp-filter" hidden><label>商品分类<select name="category" aria-label="商品分类"><option value="">全部分类</option>${roots().map(x=>`<option value="${x.id}" ${category==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label>销售来源<select name="source" aria-label="销售来源">${[['','全部来源'],...channels.slice(1)].map(([v,t])=>`<option value="${v}" ${source===v?'selected':''}>${t}</option>`).join('')}</select></label><div><button type="button" data-action="mp-reset-search">重置筛选</button><button type="submit">确定</button></div></form><div class="mp-result-caption"><span>${term?'“'+esc(term)+'”的搜索结果':'按条件筛选的好物'}</span><button data-action="mp-new-search">重新搜索</button></div><div class="mp-goods mp-search-goods">${rows.map(p=>item(p)).join('')||`<div class="mp-empty">${icon('search')}<h2>没有找到相关好物</h2><p>试试更短的名称，或重置筛选条件</p><button data-action="mp-reset-search">重置筛选</button></div>`}</div>${pager('search')}`:`<section class="mp-search-discovery">${history().length?`<header><h2>最近搜索</h2><button data-action="mp-clear-history">清空</button></header><div class="mp-keywords">${history().map(t=>`<button data-action="mp-term" data-id="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}<header><h2>推荐搜索</h2><span>发现更多好物</span></header><div class="mp-keywords">${suggestions.map((t,i)=>`<button class="${i<2?'featured':''}" data-action="mp-term" data-id="${esc(t)}">${esc(t)}</button>`).join('')}</div><header><h2>按分类找好物</h2></header><div class="mp-search-categories">${roots().map((x,i)=>`<button data-action="mp-search-category" data-id="${x.id}"><span class="color-${i%3}">${categoryGlyph(x)}</span><b>${esc(x.name)}</b>${icon('chevron')}</button>`).join('')}</div></section>`}</section>`;
+ }
+ const categoryOriginKey=()=>`yiwu-category-origin:${portal}:${location.pathname}:${state.boot.user?.id||'guest'}`;
+ async function click(action,id){
+  if(!action.startsWith('mp-'))return false;
+  if(action==='mp-publish'){location.hash='direct-publish';}
+  else if(action==='mp-categories'){try{sessionStorage.setItem(categoryOriginKey(),JSON.stringify({route:location.hash,context:c.captureBrowse(location.hash)}));}catch{}location.hash='categories';}
+  else if(action==='mp-category-back'){let origin;try{origin=JSON.parse(sessionStorage.getItem(categoryOriginKey()));sessionStorage.removeItem(categoryOriginKey());}catch{}const route=typeof origin?.route==='string'&&origin.route.length<=512&&/^#(market|search)(\/|$)/.test(origin.route)?origin.route:'#market';if(origin?.context)state.categoryReturn={route,context:origin.context};c.back(route);}
+  else if(action==='mp-home'){state.marketSource='';state.category='';state.sub='';state.offsets.market=0;location.hash='market';}
+  else if(action==='mp-browse-category'){state.marketSource='';state.category=id;state.sub='';state.offsets.market=0;if(location.hash==='#market')await load();else location.hash='market';}
+  else if(action==='mp-search-open'){focusedSearch=false;state.searchCategory='';state.searchSource='';state.searchSort='newest';state.offsets.search=0;location.hash='search';}
+  else if(action==='mp-channel'){state.marketSource=id==='all'?'':id;state.offsets.market=0;await load();}
+  else if(action==='mp-reset-home'){state.marketSource='';state.category='';state.sub='';state.offsets.market=0;await load();}
+  else if(action==='mp-term')await search(id);
+  else if(action==='mp-new-search'){focusedSearch=false;state.searchCategory='';state.searchSource='';state.searchSort='newest';state.offsets.search=0;if(location.hash==='#search')await load();else location.hash='search';}
+  else if(action==='mp-search-category'){state.searchCategory=id;state.offsets.search=0;await load();}
+  else if(action==='mp-clear-history'){try{localStorage.removeItem('yiwu-search-history');}catch{}await load();toast('搜索历史已清空');}
+  else if(action==='mp-sort'){state.searchSort=id;state.offsets.search=0;await load();}
+  else if(action==='mp-reset-search'){state.searchCategory='';state.searchSource='';state.searchSort='newest';state.offsets.search=0;await load();}
+  else if(action==='mp-filter-toggle'){const panel=document.querySelector('.mp-filter-panel'),b=document.querySelector('[data-action="mp-filter-toggle"]');if(panel){panel.hidden=!panel.hidden;b?.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:190,easing:'ease-out'});}}
+  return true;
+ }
+ async function submit(type,data){
+  if(type==='mp-search'){await search(data.term);return true;}
+  if(type==='mp-filter'){state.searchCategory=String(data.category||'');state.searchSource=String(data.source||'');state.offsets.search=0;await load();return true;}
+  return false;
+ }
+ function afterRender(view){if(portal!=='client')return;if(view!=='categories'&&location.hash.slice(1).split('/')[0]===view){try{sessionStorage.removeItem(categoryOriginKey());}catch{}}if(view==='search'&&!terms()&&!focusedSearch){focusedSearch=true;document.querySelector('.mp-search-input input')?.focus({preventScroll:true});}else if(view!=='search')focusedSearch=false;const tabs=document.querySelector('.mp-channel-tabs'),active=tabs?.querySelector('.active');if(active)tabs.scrollLeft=active.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-active.offsetWidth)/2;}
+ return{render,click,submit,afterRender};
+}

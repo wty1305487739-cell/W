@@ -1,0 +1,99 @@
+/* Independent clarity preview: keep approved art, colors and motion. */
+:root { color-scheme: light; }
+.sidebar .brand { gap:9px;font-size:23px; }
+.sidebar-note { padding:18px 12px;margin-top:auto;background:transparent;box-shadow:none; }
+.sidebar-note .tape,.sidebar-note .note-flower,.sidebar-note>.rough-frame { display:none; }
+.sidebar-note #note-pig { height:128px; }
+.page-heading { margin-bottom:24px; }
+.page-heading h1,.settings-page-header h1 { font-size:30px;letter-spacing:0;margin:0; }
+.page-heading h1::after { display:none; }
+.ledger-sheet { padding:26px 28px 18px; }
+.summary-strip { padding:4px 0 26px!important;gap:24px; }
+.summary-strip>div { min-width:0; }
+.summary-strip span { font-size:14px!important;color:#776b5b; }
+.summary-strip strong { margin-top:8px;font-size:28px!important;line-height:1.3; }
+.summary-strip strong small { font-size:15px; }
+.search-filter { border-top:1px solid #e2d9c9;padding-top:22px;margin-top:0; }
+.sheet-bottom { justify-content:flex-end;border-top:0;font-size:13px; }
+.empty-state { display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;min-height:300px;padding:44px 16px; }
+.empty-state h2 { font-size:18px!important;line-height:1.5; }
+.empty-state .button { min-width:150px; }
+.sync-strip { margin-bottom:18px; }
+.settings-page { max-width:840px; }
+.settings-page-header { display:flex;gap:12px;align-items:center;margin:0 0 26px; }
+.settings-back { margin:0;padding:0;width:44px;height:44px;flex:0 0 44px;justify-content:center;background:transparent;border-color:#d6ccb9;border-radius:16px; }
+.settings-module { min-height:84px;padding:17px 22px;gap:16px; }
+.settings-module-icon { width:48px;height:48px;flex-basis:48px; }
+.settings-module-copy { gap:0; }
+.settings-module-copy strong { font-size:17px; }
+.settings-page .settings-card,.settings-detail-panel { padding:24px 28px; }
+.settings-page .settings-row { min-height:80px;padding:18px 0; }
+.settings-page .settings-row small { margin-top:4px;color:#756953; }
+.settings-page .settings-row:first-child { border-top:0; }
+.settings-page .settings-footnote { color:#756953; }
+.model-connection-row { display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid #ded5c3; }
+.model-connection-row>div { min-width:0; }
+.model-connection-row strong { font-size:17px; }
+.model-connection-row .local-status { font-size:13px;margin:6px 0 0;padding:0;border:0;background:transparent;color:#756953; }
+.model-connection-row>.button { flex-shrink:0; }
+.settings-page .storage-actions { margin:20px 0 16px;align-items:center; }
+.settings-page .local-form { display:grid;gap:12px; }
+.settings-page .local-form label { margin:8px 0 0; }
+.settings-page .local-form .storage-actions { margin:8px 0 0; }
+.settings-page .local-form .local-status { margin:0; }
+.important-note { margin:12px 0;color:#766449;line-height:1.7;font-size:14px; }
+.clarity-title { display:flex;align-items:center;gap:6px; }
+.clarity-info-line { display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#746650; }
+.context-info { display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:#73674f;background:transparent;vertical-align:middle; }
+.context-info:hover,.context-info[aria-expanded=true] { background:#e9e6d6;color:#445f49; }
+.context-info:focus-visible { outline:2px solid #526e57;outline-offset:2px; }
+.context-tooltip { position:fixed;z-index:2000;padding:15px 17px;border:1.5px solid #c7bea6;border-radius:18px;background:#fffdf3;box-shadow:0 8px 24px #59463224;font:14px/1.75 var(--body);color:#51483e;max-height:55vh;overflow:auto;overflow-wrap:anywhere; }
+.about-facts { margin:26px 0; }
+.about-facts>div { display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #e5ddcd; }
+.about-facts dt { color:#766c59; }.about-facts dd { margin:0;font-weight:600; }
+.settings-about-brand h2 { font-size:24px; }
+.entry-header { padding-top:18px;padding-bottom:18px; }
+.entry-header h2 { margin:0;font-size:25px!important; }
+.entry-category-section h3 { font-size:16px!important; }
+.entry-footer { padding-top:14px; }
+.entry-footer>.button { font-size:18px!important; }
+.chat-empty h1 { font-size:22px;font-weight:600;margin-top:18px; }
+.clarity-chat-avatar { display:inline-flex; }
+.clarity-chat-avatar .illustrated-icon { width:78px!important;height:78px!important; }
+.bank-reply p { margin-bottom:0!important; }
+.family-intro { margin-bottom:24px; }
+.family-intro .family-stats { margin-top:24px; }
+.chart-note { margin-top:18px; }
+.stats-date { margin-bottom:22px; }
+.chart-title .clarity-title { gap:4px; }
+.chart-title h2,.stats-lower h2 { font-size:22px; }
+@media(max-width:620px) {
+  .page-heading,.settings-page-header { margin-bottom:20px;gap:10px; }
+  .page-heading h1,.settings-page-header h1 { font-size:25px!important; }
+  .ledger-sheet { padding:22px 16px 14px!important; }
+  .ledger-heading-actions { gap:8px; }
+  .ledger-heading-actions .button { min-height:44px;padding:9px 12px; }
+  .summary-strip { gap:10px;padding-bottom:22px!important; }
+  .summary-strip span { font-size:13px!important; }
+  .summary-strip strong { font-size:20px!important;letter-spacing:-.4px; }
+  .summary-strip strong small { font-size:12px; }
+  .search-filter { padding-top:18px; }
+  .empty-state { min-height:260px;padding:32px 12px; }
+  .settings-module { min-height:78px;padding:15px 17px; }
+  .settings-page .settings-card,.settings-detail-panel { padding:21px 18px; }
+  .settings-page .storage-actions .context-info { flex:0 0 44px; }
+  .settings-page .settings-row { gap:16px; }
+  .settings-page .settings-row small { max-width:26ch; }
+  .entry-header { padding:14px 18px; }
+  .chart-title h2,.stats-lower h2 { font-size:20px; }
+  .chart-title { gap:5px; }
+  .family-intro>.mascot { max-width:115px; }
+}
+@media(max-width:360px) {
+  .summary-strip strong { font-size:17px!important; }
+  .ledger-heading-actions .button { padding:8px 10px; }
+  .ledger-heading-actions .messages-button>span:not(.conflict-count) { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { .context-info { transition:none; } }
+
+.sync-strip:has(.sync-summary[hidden]):not(:has(.conflict-summary)):not(:has(.offline-indicator:not(:empty))) { display:none; }

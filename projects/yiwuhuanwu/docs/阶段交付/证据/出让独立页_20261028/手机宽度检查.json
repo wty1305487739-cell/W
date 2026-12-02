@@ -1,0 +1,20 @@
+[
+  {
+    "dialogOpen": false,
+    "formWidth": 320,
+    "scrollWidth": 320,
+    "width": 320
+  },
+  {
+    "dialogOpen": false,
+    "formWidth": 390,
+    "scrollWidth": 390,
+    "width": 390
+  },
+  {
+    "dialogOpen": false,
+    "formWidth": 430,
+    "scrollWidth": 430,
+    "width": 430
+  }
+]

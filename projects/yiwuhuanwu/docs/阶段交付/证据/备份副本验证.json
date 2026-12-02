@@ -1,0 +1,8 @@
+{
+  "scope": "备份副本复制到临时目录后实际打开和读取；未做生产环境切换",
+  "backup": "backups/2026-10-26T10-37-56-593Z",
+  "integrity": "ok",
+  "users": 6,
+  "ledger_rows": 9,
+  "recipient_key_matches": true
+}

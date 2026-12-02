@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-05",
+  "fontFamily": "Tiannan Kai",
+  "source": "/usr/share/fonts/truetype/arphic/ukai.ttc",
+  "sourceFace": "AR PL UKai CN / Book",
+  "fontNumber": 0,
+  "sourceSha256": "cfc758e69386a21bade8cb3b373fda20d7f2fac6e8904ced2ded98588b63e274",
+  "output": "assets/fonts/tiannan-kai-ui.woff2",
+  "bytes": 210176,
+  "sha256": "7e530574495d62341792c139436c9d086499b7fc849b9d7f037e1e1dea46b127",
+  "characters": 846,
+  "license": "ARPHIC-LICENSE.txt, unchanged copy of installed font copyright/license",
+  "modificationNotice": "Embedded in font nameID 10; original copyright and license retained",
+  "modifications": [
+    "Extracted Simplified Chinese face 0",
+    "Subset UI and existing title characters",
+    "Renamed derivative to Tiannan Kai",
+    "Converted to WOFF2"
+  ],
+  "tool": "fontTools 4.68.0 downloaded from official PyPI, SHA256 verified; build tools only in /tmp"
+}

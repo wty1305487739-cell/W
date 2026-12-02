@@ -1,0 +1,43 @@
+{
+  "environment": "127.0.0.1:3031 独立内存QA",
+  "draftRestored": {
+    "price": "45.5",
+    "shipping": "8.25",
+    "status": "off",
+    "stock": "0",
+    "title": "商品页草稿核对"
+  },
+  "editRestored": {
+    "dialogOpen": false,
+    "values": {
+      "category_id": "4",
+      "condition": "九成新",
+      "id": "<redacted>",
+      "price": "1280",
+      "shipping": "12",
+      "status": "on",
+      "stock": "29",
+      "title": "复古数码相机"
+    }
+  },
+  "widthChecks": [
+    {
+      "dialogOpen": false,
+      "scrollWidth": 320,
+      "width": 320
+    },
+    {
+      "dialogOpen": false,
+      "scrollWidth": 390,
+      "width": 390
+    },
+    {
+      "dialogOpen": false,
+      "scrollWidth": 430,
+      "width": 430
+    }
+  ],
+  "browserScope": "登录、发布入口、草稿保存/返回/刷新恢复、编辑回填、三档宽度；未点击最终发布或保存按钮",
+  "qaStopped": true,
+  "productionPreview": "http://localhost:3013/merchant/preview#product-publish"
+}

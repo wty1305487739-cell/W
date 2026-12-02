@@ -1,0 +1,24 @@
+{
+  "scope": "仅静态语法，未执行命令功能测试",
+  "passed": 18,
+  "files": [
+    "public/account-help.js",
+    "public/admin-ui/erp-workspace.js",
+    "public/auth-ui.js",
+    "public/review-ui.js",
+    "public/shared/app.js",
+    "public/v3-ui.js",
+    "scripts/preview-design.mjs",
+    "scripts/qa-email-reset-preview.mjs",
+    "server/account-help.mjs",
+    "server/auth-limits.mjs",
+    "server/db.mjs",
+    "server/email-password-reset.mjs",
+    "server/index.mjs",
+    "server/password-auth.mjs",
+    "server/password-mailer.mjs",
+    "server/upgrade.mjs",
+    "tests/account-help.test.mjs",
+    "tests/email-password-reset.test.mjs"
+  ]
+}

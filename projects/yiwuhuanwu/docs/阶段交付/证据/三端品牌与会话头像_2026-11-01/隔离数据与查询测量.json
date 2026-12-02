@@ -1,0 +1,145 @@
+{
+  "purpose": "只读SQL数据与耗时核对，不是命令功能测试",
+  "users": 6,
+  "conversations": 2,
+  "messages": 55,
+  "avatars": [
+    [
+      5,
+      "/uploads/932e258fc47e7542ef9d139ffb1d8568.png"
+    ],
+    [
+      6,
+      "/uploads/18cf1513f4157064263e70d198d6022f.png"
+    ]
+  ],
+  "queries": [
+    {
+      "name": "会话列表含头像",
+      "runs": 100,
+      "rows": 2,
+      "median_ms": 0.012,
+      "max_ms": 0.1608,
+      "plan": [
+        [
+          15,
+          0,
+          0,
+          "MULTI-INDEX OR"
+        ],
+        [
+          16,
+          15,
+          0,
+          "INDEX 1"
+        ],
+        [
+          24,
+          16,
+          0,
+          "SEARCH t USING INDEX conversations_buyer (buyer_id=?)"
+        ],
+        [
+          29,
+          15,
+          0,
+          "INDEX 2"
+        ],
+        [
+          38,
+          29,
+          0,
+          "SEARCH t USING INDEX conversations_seller (seller_id=? AND channel=?)"
+        ],
+        [
+          50,
+          0,
+          0,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          53,
+          0,
+          0,
+          "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          56,
+          0,
+          0,
+          "SEARCH v USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          59,
+          0,
+          0,
+          "SEARCH m USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+        ],
+        [
+          85,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 1"
+        ],
+        [
+          94,
+          85,
+          0,
+          "SEARCH orders USING COVERING INDEX orders_buyer_product (buyer_id=? AND product_id=?)"
+        ],
+        [
+          111,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 3"
+        ],
+        [
+          117,
+          111,
+          0,
+          "SEARCH x USING INDEX conversation_history (conversation_id=? AND id>?)"
+        ],
+        [
+          120,
+          111,
+          0,
+          "CORRELATED SCALAR SUBQUERY 2"
+        ],
+        [
+          125,
+          120,
+          0,
+          "SEARCH conversation_reads USING INDEX sqlite_autoindex_conversation_reads_1 (conversation_id=? AND user_id=? AND portal=?)"
+        ],
+        [
+          163,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ]
+    },
+    {
+      "name": "历史消息含头像",
+      "runs": 100,
+      "rows": 51,
+      "median_ms": 0.0613,
+      "max_ms": 0.0826,
+      "plan": [
+        [
+          6,
+          0,
+          0,
+          "SEARCH m USING INDEX conversation_history (conversation_id=?)"
+        ],
+        [
+          13,
+          0,
+          0,
+          "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ]
+    }
+  ],
+  "foreign_key_issues": []
+}

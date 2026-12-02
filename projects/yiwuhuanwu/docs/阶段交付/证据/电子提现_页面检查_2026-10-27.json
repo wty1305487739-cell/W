@@ -1,0 +1,14 @@
+[
+  {
+    "case": "默认微信提现，不展示银行卡资料",
+    "state": "Browser tab: 5, Title: \"易物 · 手机尺寸预览\", URL: \"http://localhost:3003/mobile-preview.html\".\nThere has been no change in the accessibility tree.\nThe focused UI element is 11 button 关闭"
+  },
+  {
+    "case": "支付宝提现独立账号和实名姓名，未开通禁提交",
+    "state": "Browser tab: 5, Title: \"易物 · 手机尺寸预览\", URL: \"http://localhost:3003/mobile-preview.html\".\nThe following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.\n~\t\t\t\t\t19 stepper (settable, integer) 提现金额（元）, Value: 10\nThe focused UI element is 19 stepper (settable, integer) 提现金额（元）, Value: 10"
+  },
+  {
+    "case": "切换回微信保留金额10，不夹带支付宝或银行卡资料",
+    "state": "Browser tab: 5, Title: \"易物 · 手机尺寸预览\", URL: \"http://localhost:3003/mobile-preview.html\".\n0 AXWebArea 易物 · 手机尺寸预览, URL: localhost:3003/mobile-preview.html\n\t1 container\n\t\t2 text 390px 手机尺寸预览 · \n\t\t3 link Description: 客户端, Value: localhost:3003/client\n\t\t4 link Description: 商家端, Value: localhost:3003/merchant\n\t\t5 link Description: ERP, Value: localhost:3003/erp\n\t6 container 手机版 H5\n\t\t7 AXWebArea 易物 · 让好物循环, URL: localhost:3003/client#wallet\n\t\t\t8 container dialog\n\t\t\t\t9 heading 提现到微信零钱, Value: 2\n\t\t\t\t\t10 text 提现到微信零钱\n\t\t\t\t11 button 关闭\n\t\t\t\t12 container\n\t\t\t\t\t13 text 提现方式\n\t\t\t\t\t14 pop up button (collapsed, settable) 提现方式, Value: 微信零钱, Secondary Actions: Expand\n\t\t\t\t\t\t15 menu\n\t\t\t\t\t\t\t16 (selected) 微信零钱\n\t\t\t\t\t\t\t17 支付宝余额\n\t\t\t\t\t18 text 提现金额（元）\n\t\t\t\t\t19 stepper (settable, integer) 提现金额（元）, Value: 10\n\t\t\t\t\t20 text 到账方式：微信零钱 请先绑定本人微信，款项将转入该微信的零钱。 提现手续费：¥0，在申请金额之外收取。审核与到账进度可在提现记录查看。 微信零钱提现暂未开通，开通后即可申请；当前不会提交申请或占用余额。\n\t\t\t\t\t21 button (disabled) 通道暂未开通\n\nThe focused UI element is 7 AXWebArea 易物 · 让好物循环, URL: localhost:3003/client#wallet"
+  }
+]

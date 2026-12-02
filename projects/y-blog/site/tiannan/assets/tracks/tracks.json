@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "bufan-local",
+      "title": "不凡",
+      "artist": "王铮亮",
+      "album": "时光印记",
+      "src": "assets/bufan.m4a",
+      "duration": 218.26757369614512,
+      "durationText": "03:38",
+      "mimeType": "audio/mp4",
+      "codec": "AAC LC",
+      "sampleRate": 44100,
+      "channels": 2,
+      "bytes": 2645079,
+      "sha256": "9c5b95942a92a1a4c84b0f13201d66de9814e172a3860c7801951ff817ed153b",
+      "source": {
+        "originalProjectPath": "/home/tiange/文档/ChatGPT/制作博客/site/login/media/bufan.m4a",
+        "existingPreviewPath": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/bufan.m4a",
+        "provider": "原博客已保存的用户指定 QQ 音乐版本",
+        "providerTrackId": "003amoK83FTPT9",
+        "record": "/home/tiange/文档/ChatGPT/制作博客/site/login/使用说明.txt",
+        "note": "沿用既有本地文件；本次没有下载、复制、转码或修改音频。"
+      },
+      "rawTags": {
+        "title": "王铮亮 (不凡)",
+        "artist": "海山来了",
+        "album": "时光印记",
+        "encoder": "Nero AAC codec / 1.5.4.0"
+      },
+      "displayAttribution": {
+        "basis": "曲名和歌手沿用用户原博客配置。不凡/王铮亮是展示署名；文件 artist 标签海山来了是原 QQ 音乐条目的上传者署名。",
+        "albumNote": "时光印记是本地文件原始 album 标签；没有将其改称官方动画专辑。"
+      },
+      "measurement": {
+        "mutagenSeconds": 218.26757369614512,
+        "gstreamerSeconds": 218.202290249,
+        "note": "两工具对编码填充/容器可播放时长的解释略有差异；播放器以实际 HTMLAudio duration 为准。"
+      },
+      "coverUrl": "assets/tracks/mini-cover-original.jpg"
+    }
+  ],
+  "audit": {
+    "date": "2026-11-04",
+    "scope": "/home/tiange/文档/ChatGPT/制作博客",
+    "sourcePathsBeforeManifest": 92,
+    "uniqueAudioHashes": 60,
+    "completeMusicTracks": 1,
+    "sameSongCopiesOrLinks": 7,
+    "excluded": "其余58种独立音频为Kirameku Live2D角色语音，另有1种银月提示音，不当作歌曲。最长角色语音18.808秒；未将重复文件或同歌分段伪装为不同曲目。",
+    "tools": [
+      "mutagen 1.46.0",
+      "gst-discoverer-1.0"
+    ],
+    "result": "本工作区不足3至5首可确认的完整歌曲；本清单只列一首真实歌曲。"
+  }
+}

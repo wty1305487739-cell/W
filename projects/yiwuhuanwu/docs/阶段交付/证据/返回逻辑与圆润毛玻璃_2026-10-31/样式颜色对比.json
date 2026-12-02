@@ -1,0 +1,35 @@
+{
+  "method": "静态sRGB颜色对比；非所有合成背景及真机无障碍验收",
+  "pairs": [
+    {
+      "foreground": "#ffffff",
+      "background": "#de1836",
+      "ratio": 4.9
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#c90928",
+      "ratio": 5.91
+    },
+    {
+      "foreground": "#202124",
+      "background": "#f5f4f8",
+      "ratio": 14.7
+    },
+    {
+      "foreground": "#626670",
+      "background": "#f5f4f8",
+      "ratio": 5.25
+    },
+    {
+      "foreground": "#686f7a",
+      "background": "#f5f4f8",
+      "ratio": 4.63
+    },
+    {
+      "foreground": "#6b707b",
+      "background": "#f5f4f8",
+      "ratio": 4.54
+    }
+  ]
+}

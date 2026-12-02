@@ -1,0 +1,7 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-ef3765f9-ceb1-4989-9535-8366f9dab9ac.png",
+  "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/cloud-foreground.png",
+  "prompt": "Use case: background-extraction / stylized-concept. Asset type: transparent cinematic volumetric cloud foreground overlay for a camera plunging through clouds. Generate ONE wide 16:9 image of dense realistic white and pale grey 3D volumetric clouds, premium Chinese animated-film environment rendering, lit softly by daylight. Cloud masses fill all four sides and especially the lower half, large billowing fluffy white cloud banks coming toward the camera, strong three-dimensional depth. The central 20 percent has a small irregular opening with genuine alpha transparency; keep some wispy translucent tendrils reaching into it, so distant scenery can be seen behind. Outside edges also have a few soft translucent mist wisps. The interiors of the cloud banks must be thick bright white opaque occlusion, not just thin fog. Actual TRANSPARENT BACKGROUND with real alpha channel in all gaps, no fake checkerboard pattern. Show only isolated clouds and mist. No sky, no blue background, no landscape, no horizon, no mountain, no ground, no sunlight disk, no characters, no buildings, no text, no symbols, no interface, no watermark, no border. Single full-frame foreground cloud layer, no collage. Wide landscape aspect ratio 16:9."
+}

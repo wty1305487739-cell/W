@@ -1,0 +1,15 @@
+{
+  "time": "2026-10-27T06:34:13.779Z",
+  "version": "0.2.1",
+  "preview": "http://localhost:3003/mobile-preview.html",
+  "source_wallets_unchanged": true,
+  "preview_wallets_preserved": true,
+  "users": 7,
+  "orders": 1,
+  "withdrawals": 0,
+  "channels": {
+    "wechat": false,
+    "alipay": false
+  },
+  "new_field": true
+}

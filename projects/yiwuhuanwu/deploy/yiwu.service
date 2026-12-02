@@ -1,0 +1,24 @@
+[Unit]
+Description=Yiwu mobile H5 platform
+After=network.target
+
+[Service]
+Type=simple
+User=yiwu
+Group=yiwu
+WorkingDirectory=/opt/yiwu/current
+EnvironmentFile=/etc/yiwu/app.env
+ExecStart=/usr/bin/node /opt/yiwu/current/server/index.mjs
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/yiwu/current/data /opt/yiwu/current/public/uploads /opt/yiwu/current/backups
+Environment=NODE_ENV=production
+Environment=COOKIE_SECURE=1
+
+[Install]
+WantedBy=multi-user.target

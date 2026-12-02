@@ -1,0 +1,219 @@
+/* Restrained reader content. No ornamental assets or generated decoration. */
+.env-reader-overlay .reader-world[data-realm="anying"],
+.env-reader-overlay .reader-world[data-realm="tiantian"],
+.env-reader-overlay .reader-world[data-realm="huayi"],
+.env-reader-overlay .reader-world[data-realm="linglong"] {
+  background: var(--reader-paper, #fff);
+  color: var(--reader-ink, #252b28);
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-surface,
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-surface,
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-surface,
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-surface {
+  font-family: inherit;
+  color: var(--reader-ink, #252b28);
+  text-shadow: none;
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] button,
+.env-reader-overlay .reader-world[data-realm="tiantian"] button,
+.env-reader-overlay .reader-world[data-realm="huayi"] button,
+.env-reader-overlay .reader-world[data-realm="linglong"] button {
+  font-family: inherit;
+  text-shadow: none;
+}
+
+/* Articles: a conventional editorial measure and a quiet table of contents. */
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-sheet-layout {
+  max-width: 850px;
+  margin-inline: auto;
+  padding: 30px 36px;
+  gap: 22px;
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-sheet-heading h2 {
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--reader-ink, #252b28);
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-sheet-heading > p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--reader-muted, #69746d);
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-sheet-body > p {
+  color: var(--reader-ink, #252b28);
+  line-height: 1.85;
+  text-indent: 0;
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-directory {
+  gap: 0;
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-directory-title {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--reader-rule, #e4e8e5) !important;
+  color: var(--reader-ink, #252b28);
+  letter-spacing: 0;
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-directory-title small {
+  font-size: 15px;
+  color: var(--reader-muted, #69746d);
+}
+
+/* Updates: clear date selection, plain text, and one useful accent. */
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-layout {
+  max-width: 850px;
+  margin-inline: auto;
+  padding: 30px 36px;
+  gap: 24px;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-heading h2 {
+  font-size: 27px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--reader-ink, #252b28);
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-news-date-tabs {
+  gap: 12px;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-news-date-tabs [data-e1-action="news-date"] {
+  border: 1px solid var(--reader-rule, #e0e5e1) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  padding: 7px 13px;
+  color: var(--reader-muted, #69746d);
+  font-size: 16px;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-news-date-tabs [aria-pressed="true"] {
+  border-color: var(--reader-accent, #48685a) !important;
+  background: var(--reader-soft, #eef3ef) !important;
+  color: var(--reader-ink, #252b28);
+  font-weight: 600;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-body > p {
+  line-height: 1.85;
+  color: var(--reader-ink, #252b28);
+  text-indent: 0;
+}
+
+/* Discussion: normal letter-sized content and a familiar compose form. */
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-layout,
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form {
+  max-width: 850px;
+  margin-inline: auto;
+  padding: 30px 36px;
+  gap: 22px;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-sheet-heading h2 {
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--reader-ink, #252b28);
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-sheet-heading > p {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--reader-muted, #69746d);
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-body > p {
+  color: var(--reader-ink, #252b28);
+  font-size: 21px;
+  line-height: 1.85;
+  text-indent: 0;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields {
+  gap: 16px;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields label {
+  color: var(--reader-muted, #69746d);
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-actions [data-e1-action="thread-reply"] {
+  background: var(--reader-accent, #48685a) !important;
+  color: #fff !important;
+  border: 1px solid var(--reader-accent, #48685a) !important;
+  border-radius: 6px !important;
+}
+
+/* Fiction: only the prose uses a book face. Geometry and pagination are untouched. */
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-electronic-book,
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf {
+  background: var(--reader-paper, #fff);
+  color: var(--reader-ink, #252b28);
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf:first-child {
+  box-shadow: inset -8px 0 14px -15px #17221a35;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf + .e1-book-leaf {
+  border-left-color: var(--reader-rule, #e5e8e5);
+  box-shadow: inset 8px 0 14px -15px #17221a35;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-sheet-heading h2 {
+  font-family: inherit;
+  color: var(--reader-ink, #252b28);
+  font-weight: 600;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-sheet-heading > p {
+  font-family: inherit;
+  color: var(--reader-muted, #69746d);
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-novel-prose {
+  font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  color: var(--reader-ink, #252b28);
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar {
+  background: var(--reader-paper, #fff);
+  border-top-color: var(--reader-rule, #e5e8e5);
+  color: var(--reader-muted, #69746d);
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-directory-title {
+  font-family: inherit;
+  color: var(--reader-ink, #252b28);
+}
+
+@media (max-width: 899px) {
+  .env-reader-overlay .reader-world[data-realm="anying"] .e1-sheet-layout,
+  .env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-layout,
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-layout,
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="anying"] .e1-sheet-heading h2,
+  .env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-heading h2,
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-sheet-heading h2 {
+    font-size: 24px;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf:first-child {
+    box-shadow: none;
+  }
+}

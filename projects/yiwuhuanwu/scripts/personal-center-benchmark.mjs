@@ -1,0 +1,11 @@
+import { openDatabase,seedDemo } from '../server/db.mjs';
+import { performance } from 'node:perf_hooks';
+import { writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const db=openDatabase(':memory:');seedDemo(db);
+const user=db.prepare("INSERT INTO users(phone,name,password,created_at) VALUES(?,'合成用户','','2026-10-27T00:00:00Z')"),ledger=db.prepare("INSERT INTO ledger(user_id,asset,amount,balance,frozen,kind,ref,created_at) VALUES(5,'cash',1,50000,0,'perf',?,'2026-10-27T00:00:00Z')");
+db.exec('BEGIN');for(let i=0;i<100000;i++){user.run(`perf-user-${i}`);ledger.run(`member-${i}`);}db.exec('COMMIT');
+const tests=[['个人资料详情','SELECT id,name,phone,avatar,realname_status,realname_note FROM users WHERE id=?',[5]],['实名状态及加密信息定位','SELECT realname_status,realname_note,realname_secret FROM users WHERE id=?',[5]],['本人账户余额','SELECT asset,available,frozen FROM wallets WHERE user_id=?',[5]],['钱包最近3条流水','SELECT * FROM ledger WHERE user_id=? ORDER BY id DESC LIMIT ? OFFSET ?',[5,3,0]],['资料保存','UPDATE users SET name=?,avatar=COALESCE(?,avatar) WHERE id=? RETURNING id,name,phone,avatar',['合成昵称',null,5]]];
+const cases=tests.map(([name,sql,args])=>{const times=[];let rows;for(let i=0;i<200;i++){const start=performance.now();rows=db.prepare(sql).all(...args);times.push(performance.now()-start);}times.sort((a,b)=>a-b);const plan=db.prepare('EXPLAIN QUERY PLAN '+sql).all(...args);assert.ok(!plan.some(row=>/SCAN |TEMP B-TREE/.test(row.detail)));return{name,returned:rows.length,iterations:200,median_ms:+times[100].toFixed(4),p95_ms:+times[190].toFixed(4),plan};});
+const result={scope:'本机 Node.js 24 + SQLite 独立内存库；10万条合成用户、10万条合成流水；每次prepare+all，含语句准备，不含网络、图片上传、实名解密及真实网关。个人中心复用bootstrap资料，只额外读取钱包和最近3条流水，不反复查询资料及未读数。不是生产容量承诺。',users:db.prepare('SELECT COUNT(*) n FROM users').get().n,ledger_rows:db.prepare('SELECT COUNT(*) n FROM ledger').get().n,cases};
+writeFileSync('docs/阶段交付/证据/个人中心_查询性能_2026-10-27.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));db.close();

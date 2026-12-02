@@ -1,0 +1,572 @@
+{
+  "generated_at": "2026-10-29T12:31:20.964Z",
+  "purpose": "只读查询执行计划与小样本耗时记录；不作为功能验收",
+  "database_kind": "临时QA副本",
+  "open_options": {
+    "readOnly": true
+  },
+  "executed_statement_kinds": [
+    "SELECT",
+    "EXPLAIN QUERY PLAN"
+  ],
+  "runtime": {
+    "node": "v24.19.0",
+    "sqlite": "3.53.3"
+  },
+  "source_file": "server/service.mjs",
+  "source_sha256": "88ea5a9204cae6d724e1548174267b520c77a97a113a3d65498df6494643789d",
+  "data_scale_before": {
+    "products": 6,
+    "visible_products": 6,
+    "categories": 8
+  },
+  "visible_source_counts": {
+    "platform": 2,
+    "merchant": 4,
+    "personal": 0
+  },
+  "selected_categories": {
+    "leaf": 4,
+    "parent": 1,
+    "merchant_leaf": 4
+  },
+  "indexes": [
+    {
+      "name": "products_catalog",
+      "sql": "CREATE INDEX products_catalog ON products(status,category_id,id DESC)"
+    },
+    {
+      "name": "products_pending",
+      "sql": "CREATE INDEX products_pending ON products(id) WHERE status='pending' OR pending_edit IS NOT NULL"
+    },
+    {
+      "name": "products_personal_owner",
+      "sql": "CREATE INDEX products_personal_owner ON products(seller_id,id DESC) WHERE kind='personal'"
+    },
+    {
+      "name": "products_recent",
+      "sql": "CREATE INDEX products_recent ON products(status,id DESC)"
+    },
+    {
+      "name": "products_seller_pending",
+      "sql": "CREATE INDEX products_seller_pending ON products(seller_id,id) WHERE status='pending' OR pending_edit IS NOT NULL"
+    },
+    {
+      "name": "products_seller_recent",
+      "sql": "CREATE INDEX products_seller_recent ON products(seller_id,id DESC)"
+    },
+    {
+      "name": "products_status_price",
+      "sql": "CREATE INDEX products_status_price ON products(status,price,id)"
+    },
+    {
+      "name": "products_store",
+      "sql": "CREATE INDEX products_store ON products(seller_id,status,id DESC)"
+    }
+  ],
+  "measurement_conditions": {
+    "page_size": 20,
+    "offset": 0,
+    "warmup_per_query": 20,
+    "measured_per_query": 200,
+    "preparation": "每条SQL仅prepare一次，预热后重复同步all()；耗时含SQLite读取与Node行对象创建，不含HTTP/网络/渲染。",
+    "cache": "同一只读连接，操作系统与SQLite缓存已预热；未清理缓存、未ANALYZE、未创建任何数据或索引。",
+    "privacy": "仅保存SQL、绑定分类/分页参数、计数、计划与耗时；不保存任何查询行正文、商品名、店铺名、账号资料或凭据。"
+  },
+  "measurements": [
+    {
+      "name": "默认最新分页",
+      "query_parameters": {
+        "sort": "newest",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') ORDER BY p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_recent (status=?)"
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 23,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 6,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 10.605011,
+      "mean_ms": 0.053025
+    },
+    {
+      "name": "平台来源最新分页",
+      "query_parameters": {
+        "source": "platform",
+        "sort": "newest",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.seller_id=1 ORDER BY p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 17,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_store (seller_id=? AND status=?)"
+        },
+        {
+          "id": 32,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 2,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 8.890849,
+      "mean_ms": 0.044454
+    },
+    {
+      "name": "商家来源最新分页",
+      "query_parameters": {
+        "source": "merchant",
+        "sort": "newest",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.seller_id<>1 AND p.kind<>'personal' ORDER BY p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_recent (status=?)"
+        },
+        {
+          "id": 24,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 27,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 4,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 11.209033,
+      "mean_ms": 0.056045
+    },
+    {
+      "name": "个人来源最新分页",
+      "query_parameters": {
+        "source": "personal",
+        "sort": "newest",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.kind='personal' ORDER BY p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_recent (status=?)"
+        },
+        {
+          "id": 22,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 25,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 0,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 8.702405,
+      "mean_ms": 0.043512
+    },
+    {
+      "name": "全部价格升序分页",
+      "query_parameters": {
+        "sort": "price-asc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') ORDER BY p.price ASC,p.id ASC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 23,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 6,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 11.992047,
+      "mean_ms": 0.05996
+    },
+    {
+      "name": "全部价格降序分页",
+      "query_parameters": {
+        "sort": "price-desc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') ORDER BY p.price DESC,p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 23,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 6,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 11.184952,
+      "mean_ms": 0.055925
+    },
+    {
+      "name": "平台来源价格升序分页",
+      "query_parameters": {
+        "source": "platform",
+        "sort": "price-asc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.seller_id=1 ORDER BY p.price ASC,p.id ASC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 17,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 33,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 2,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 9.573617,
+      "mean_ms": 0.047868
+    },
+    {
+      "name": "商家来源价格降序分页",
+      "query_parameters": {
+        "source": "merchant",
+        "sort": "price-desc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.seller_id<>1 AND p.kind<>'personal' ORDER BY p.price DESC,p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 24,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 27,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 4,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 10.902819,
+      "mean_ms": 0.054514
+    },
+    {
+      "name": "个人来源价格升序分页",
+      "query_parameters": {
+        "source": "personal",
+        "sort": "price-asc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.kind='personal' ORDER BY p.price ASC,p.id ASC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 22,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 25,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 0,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 8.521389,
+      "mean_ms": 0.042607
+    },
+    {
+      "name": "二级分类价格升序分页",
+      "query_parameters": {
+        "category": 4,
+        "sort": "price-asc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND (p.category_id=? OR c.parent_id=?) ORDER BY p.price ASC,p.id ASC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        4,
+        4,
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 27,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 2,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 9.63505,
+      "mean_ms": 0.048175
+    },
+    {
+      "name": "一级分类价格降序分页",
+      "query_parameters": {
+        "category": 1,
+        "sort": "price-desc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND (p.category_id=? OR c.parent_id=?) ORDER BY p.price DESC,p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        1,
+        1,
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 27,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 3,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 10.143506,
+      "mean_ms": 0.050718
+    },
+    {
+      "name": "商家来源与二级分类价格降序分页",
+      "query_parameters": {
+        "source": "merchant",
+        "category": 4,
+        "sort": "price-desc",
+        "limit": 20,
+        "offset": 0
+      },
+      "sql": "SELECT p.id,p.kind,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,CASE WHEN p.seller_id=1 THEN '易物自营' WHEN p.kind='personal' THEN s.name WHEN json_valid(s.merchant_info) THEN COALESCE(NULLIF(json_extract(s.merchant_info,'$.shop_name'),''),s.name) ELSE s.name END AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.kind='personal' OR p.seller_id=1 OR s.merchant_status='approved') AND p.seller_id<>1 AND p.kind<>'personal' AND (p.category_id=? OR c.parent_id=?) ORDER BY p.price DESC,p.id DESC LIMIT ? OFFSET ?",
+      "bound_parameters": [
+        4,
+        4,
+        20,
+        0
+      ],
+      "explain_query_plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_status_price (status=?)"
+        },
+        {
+          "id": 24,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 31,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ],
+      "temporary_sort": false,
+      "returned_rows": 2,
+      "warmup_iterations": 20,
+      "measured_iterations": 200,
+      "elapsed_ms": 9.456927,
+      "mean_ms": 0.047285
+    }
+  ],
+  "data_scale_after": {
+    "products": 6,
+    "visible_products": 6,
+    "categories": 8
+  },
+  "limitations": [
+    "只有6件QA商品，个人来源为0条，空结果样本不能代表个人商品有数据时的耗时。",
+    "200次重复结果为本机热缓存小样本均值，不能外推生产规模、冷缓存、并发或网络体验。",
+    "未修改QA数据库；未调用应用API、HTTP或浏览器。"
+  ]
+}

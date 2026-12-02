@@ -1,0 +1,45 @@
+{
+  "scope": "本地体验预览重启前后的数据记录，不包含独立测试环境数据",
+  "backup": "backups/2026-10-26T11-28-45-185Z_功能测试前",
+  "before": {
+    "users": 6,
+    "products": 6,
+    "orders": 0,
+    "refunds": 0,
+    "wallet_totals": [
+      {
+        "asset": "cash",
+        "available": 200000,
+        "frozen": 0
+      },
+      {
+        "asset": "credit",
+        "available": 800500,
+        "frozen": 0
+      }
+    ]
+  },
+  "after": {
+    "users": 6,
+    "products": 6,
+    "orders": 0,
+    "refunds": 0,
+    "wallet_totals": [
+      {
+        "asset": "cash",
+        "available": 200000,
+        "frozen": 0
+      },
+      {
+        "asset": "credit",
+        "available": 800500,
+        "frozen": 0
+      }
+    ]
+  },
+  "data_unchanged": true,
+  "new_order_columns": [
+    "shipping_settled",
+    "restocked_quantity"
+  ]
+}

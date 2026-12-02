@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="凡人修仙传主题博客手机号注册，昵称不可重名，不接入短信验证，账号保存在博客服务中。">
+  <title>立下名帖 · 凡人修仙传主题博客</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23091119'/%3E%3Cpath d='M32 10v42M17 24l30 16M17 40l30-16' stroke='%23d6b878' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261110-2">
+  <link rel="stylesheet" href="../cursor.css">
+  <link rel="stylesheet" href="account-ui.css">
+  <script src="media/palettes.js" defer></script>
+  <script src="video-background.js?v=20261111-4" defer></script>
+  <script src="main.js?v=20261110-2" defer></script>
+  <script src="server-auth.js" defer></script>
+  <script src="account-ui.js" defer></script>
+</head>
+<body class="account-register-page" data-scene="intro">
+  <div class="scenery" aria-hidden="true">
+    <video id="intro-video" class="scene is-visible" data-src="media/intro-1080p60-hq-v2.mp4" data-src-fast="media/intro-1080p60-av1-fast-v3.mp4" poster="media/intro-poster.jpg" muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+    <video id="loop-video" class="scene" data-src="media/loop-1080p120-hq-v2.mp4" data-src-fast="media/loop-1080p120-av1-fast-v3.mp4" data-poster="media/loop-poster.jpg" loop muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+    <div class="scene-shade"></div>
+  </div>
+  <header class="page-bar">
+    <a class="quiet-button back-link" data-home href="../#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>返回博客</a>
+    <div class="scene-controls" aria-label="背景画面控制">
+      <button class="quiet-button" id="skip-intro" type="button">跳过片头 <span aria-hidden="true">→</span></button>
+      <button class="quiet-button motion-button" id="motion-toggle" type="button" aria-label="暂停背景画面" aria-pressed="false">
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>
+        <span id="motion-label">暂停画面</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="glass-form register-card" id="form-container" aria-labelledby="page-title">
+    <div class="orb orb-1" aria-hidden="true"></div><div class="orb orb-2" aria-hidden="true"></div>
+    <p class="account-eyebrow">山海有期 · 初次相逢</p>
+    <h1 id="page-title">立下名帖</h1>
+    <p class="subtitle">留一姓名，与山海同行</p>
+    <p class="local-account-note">手机号即账号 · 无短信验证 · 账号保存在博客服务中</p>
+    <form id="register-form" method="post" novalidate>
+      <div class="input-wrapper">
+        <label for="register-nickname">昵称 <span class="account-field-meta">1—20 字 · 不可重名</span></label>
+        <input id="register-nickname" name="nickname" type="text" placeholder="如何称呼你" autocomplete="nickname" minlength="1" maxlength="40" aria-describedby="register-nickname-error" required>
+        <span id="register-nickname-error" class="field-error" data-error-for="register-nickname"></span>
+      </div>
+      <div class="input-wrapper">
+        <label for="register-username">手机号 <span class="account-field-meta">中国大陆 11 位</span></label>
+        <input id="register-username" name="username" type="tel" inputmode="tel" placeholder="手机号作为登录账号" autocomplete="tel-national" autocapitalize="none" spellcheck="false" minlength="11" maxlength="24" aria-describedby="register-username-error" required>
+        <span id="register-username-error" class="field-error" data-error-for="register-username"></span>
+      </div>
+      <div class="input-wrapper">
+        <label for="register-password">密码 <span class="account-field-meta">8—128 个字符</span></label>
+        <div class="password-field">
+          <input id="register-password" name="password" type="password" placeholder="设置登录密码" autocomplete="new-password" minlength="8" maxlength="256" aria-describedby="register-password-error" required>
+          <button type="button" class="password-toggle" data-password-toggle="register-password" aria-label="显示密码" aria-controls="register-password" aria-pressed="false">
+            <svg class="password-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="password-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M9.5 5.8A13.2 13.2 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.4 4M6 7.2A19.6 19.6 0 0 0 2 12s3.6 6.5 10 6.5c1.7 0 3.2-.5 4.5-1.1M10 10a3 3 0 0 0 4 4"/></svg>
+          </button>
+        </div>
+        <span id="register-password-error" class="field-error" data-error-for="register-password"></span>
+      </div>
+      <div class="input-wrapper">
+        <label for="register-confirm">确认密码</label>
+        <div class="password-field">
+          <input id="register-confirm" name="confirm" type="password" placeholder="再次输入密码" autocomplete="new-password" minlength="8" maxlength="256" aria-describedby="register-confirm-error" required>
+          <button type="button" class="password-toggle" data-password-toggle="register-confirm" aria-label="显示确认密码" aria-controls="register-confirm" aria-pressed="false">
+            <svg class="password-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="password-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M9.5 5.8A13.2 13.2 0 0 1 12 5.5c6.4 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.4 4M6 7.2A19.6 19.6 0 0 0 2 12s3.6 6.5 10 6.5c1.7 0 3.2-.5 4.5-1.1M10 10a3 3 0 0 0 4 4"/></svg>
+          </button>
+        </div>
+        <span id="register-confirm-error" class="field-error" data-error-for="register-confirm"></span>
+      </div>
+      <button type="submit" class="sub-btn">注 册</button>
+      <p id="form-message" class="form-message" role="status" aria-live="polite" hidden></p>
+    </form>
+    <section id="register-success" class="register-success" aria-labelledby="register-success-title" tabindex="-1" hidden>
+      <svg class="register-success-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m10 16 4 4 8-9"/></svg>
+      <h2 id="register-success-title">名帖已记下</h2>
+      <p>手机号已作为登录账号。请保存恢复码，忘记密码时凭它找回。</p>
+<div class="recovery-code-panel">
+        <label for="saved-recovery-code">请保存新的恢复码</label>
+        <textarea id="saved-recovery-code" rows="2" readonly autocomplete="off" spellcheck="false" aria-describedby="recovery-code-note"></textarea>
+        <p id="recovery-code-note">仅此处显示一次，共8组，每组4位。下次找回或重新生成后，旧码失效。请勿提供给他人。</p>
+        <div class="recovery-code-actions"><button type="button" data-copy-recovery>复制恢复码</button><button type="button" data-download-recovery>保存文件</button></div>
+        <p id="recovery-copy-status" class="recovery-copy-status" role="status" aria-live="polite"></p>
+      </div>
+      <a class="sub-btn account-success-link" data-login-link href="index.html">返回登录</a>
+    </section>
+    <p class="account-switch-copy">已有名帖？<a class="auth-switch" data-login-link href="index.html">返回登录</a></p>
+  </main>
+
+  <footer class="page-footer">
+    <div class="music-player">
+      <button id="music-toggle" class="music-toggle" type="button" aria-label="播放背景音乐《不凡》" aria-pressed="false">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+      <div class="music-copy"><span class="music-title">不凡 <span class="music-artist">/ 王铮亮</span></span><span id="music-status">点击播放背景音乐</span></div>
+      <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="account-footer-destination">
+      <span id="scene-caption" class="scene-caption">阴魔斩 · 片头</span>
+      <fieldset class="entry-switch" aria-label="选择进入页面">
+        <div class="entry-options">
+          <label class="entry-option"><input type="radio" name="entry" value="blog" checked><span class="entry-choice">我的博客</span></label>
+          <label class="entry-option"><input type="radio" name="entry" value="map"><span class="entry-choice">天南地图</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </footer>
+  <p id="background-status" class="background-status" role="status" hidden></p>
+  <p id="media-message" class="media-message" role="status" hidden></p>
+  <audio id="background-music" src="media/bufan.m4a" autoplay loop preload="metadata"></audio>
+  <noscript><p class="noscript-note">开启 JavaScript 后可注册账号、切换背景和播放音乐。</p></noscript>
+</body>
+</html>

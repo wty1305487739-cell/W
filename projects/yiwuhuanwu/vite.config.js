@@ -1,0 +1,2 @@
+import{defineConfig}from'vite';import vue from'@vitejs/plugin-vue';
+export default defineConfig({plugins:[vue()],publicDir:false,define:{'process.env.NODE_ENV':JSON.stringify('production'),__VUE_OPTIONS_API__:false,__VUE_PROD_DEVTOOLS__:false,__VUE_PROD_HYDRATION_MISMATCH_DETAILS__:false},build:{outDir:'public/admin-ui',emptyOutDir:true,lib:{entry:'frontend/admin/entry.js',formats:['es'],fileName:()=> 'erp-workspace.js',cssFileName:'erp-workspace'},rollupOptions:{output:{assetFileNames:'[name][extname]'}}}});

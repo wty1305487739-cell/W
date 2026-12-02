@@ -1,0 +1,35 @@
+{
+  "users": {
+    "count": 11,
+    "all_columns_equal": true
+  },
+  "wallets": {
+    "count": 22,
+    "all_columns_equal": true
+  },
+  "orders": {
+    "count": 9,
+    "all_columns_equal": true
+  },
+  "products": {
+    "count": 18,
+    "all_columns_equal": true
+  },
+  "messages": {
+    "count": 47,
+    "all_columns_equal": true
+  },
+  "conversations": {
+    "count": 1,
+    "all_columns_equal": true
+  },
+  "conversation_messages": {
+    "count": 0,
+    "all_columns_equal": true
+  },
+  "ledger": {
+    "count": 128,
+    "all_columns_equal": true
+  },
+  "foreign_key_issues": 0
+}

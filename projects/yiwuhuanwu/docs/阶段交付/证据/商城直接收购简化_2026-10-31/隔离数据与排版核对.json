@@ -1,0 +1,162 @@
+{
+  "records": [
+    [
+      1,
+      "canceled",
+      10000,
+      6,
+      null
+    ],
+    [
+      2,
+      "completed",
+      6000,
+      5,
+      32
+    ],
+    [
+      3,
+      "canceled",
+      12300,
+      6,
+      null
+    ],
+    [
+      4,
+      "completed",
+      12300,
+      6,
+      31
+    ],
+    [
+      5,
+      "canceled",
+      9900,
+      30,
+      null
+    ]
+  ],
+  "batches": [
+    [
+      1,
+      22200,
+      0,
+      0,
+      "paused",
+      0
+    ],
+    [
+      2,
+      10000,
+      6000,
+      6000,
+      "paused",
+      0
+    ],
+    [
+      3,
+      12300,
+      0,
+      0,
+      "active",
+      1
+    ],
+    [
+      4,
+      12300,
+      12300,
+      12300,
+      "active",
+      1
+    ],
+    [
+      5,
+      9900,
+      0,
+      0,
+      "active",
+      1
+    ]
+  ],
+  "seller_credit": 218300,
+  "market_ledger": [
+    [
+      6,
+      "acquisition_issue",
+      "market-4",
+      12300
+    ],
+    [
+      6,
+      "acquisition_issue",
+      "market-2",
+      6000
+    ]
+  ],
+  "products": [
+    [
+      5,
+      6,
+      4,
+      "on",
+      8000
+    ],
+    [
+      6,
+      6,
+      1,
+      "on",
+      18000
+    ],
+    [
+      30,
+      5,
+      1,
+      "on",
+      12300
+    ],
+    [
+      31,
+      1,
+      1,
+      "on",
+      15000
+    ],
+    [
+      32,
+      1,
+      1,
+      "off",
+      9000
+    ]
+  ],
+  "foreign_key_issues": [],
+  "query": {
+    "purpose": "只读查询性能，不是命令功能测试",
+    "rows": 5,
+    "runs": 20,
+    "median_ms": 0.0029,
+    "max_ms": 0.486,
+    "plan": [
+      [
+        5,
+        0,
+        0,
+        "SEARCH batches USING INDEX batches_manual_recent (market_direct=?)"
+      ]
+    ]
+  },
+  "ui": {
+    "search_button": {
+      "width": 72,
+      "height": 42,
+      "background": "transparent",
+      "radius": 10
+    },
+    "batch_controls": 0,
+    "required_fields": [
+      "price"
+    ],
+    "notes_required": false
+  }
+}

@@ -1,0 +1,89 @@
+/* Audit fixes preserve the paper palette and the existing motion implementation. */
+:root{--nav-height:calc(82px + env(safe-area-inset-bottom));color-scheme:light}
+html{scroll-padding-bottom:110px}
+#view{scroll-margin-top:16px;min-width:0}
+#view:focus{outline:none}
+.sidebar{overflow-y:auto;scrollbar-width:thin}
+.sidebar-note{flex-shrink:0}
+.page-heading>div,.settings-card,.family-intro>div,.summary-strip>div,.settings-row>span{min-width:0}
+.page-heading h1,.dialog-heading h2,.settings-card h2{overflow-wrap:anywhere}
+.summary-strip strong{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.tx-meta{color:#746957;font-size:12px}
+.sheet-bottom,.page-foot,.date-label{color:#756752}
+.book-picker select{font-size:18px}
+.month-picker .icon-button{min-width:44px;min-height:44px}
+.privacy-button{min-width:44px;justify-content:center}
+.detail-line{gap:18px}.detail-line dt{flex-shrink:0}.detail-line dd{text-align:right;overflow-wrap:anywhere;min-width:0}
+.detail-amount{overflow-wrap:anywhere}.detail-actions,.storage-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.storage-actions{margin-bottom:15px}.settings-row{width:100%;text-align:left}.settings-row input{flex-shrink:0;width:22px;height:22px}
+.storage-warning{background:#f4e4c9;border:1px dashed #a07850;padding:14px 18px;margin-bottom:22px;color:#674d37;border-radius:9px;line-height:1.8}
+.storage-warning button{text-decoration:underline;min-height:44px;font-weight:600}
+.trash-item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px dashed #b8a78a}
+.trash-item>span{min-width:0}.trash-item strong{display:block;font-weight:500;overflow-wrap:anywhere}.trash-item small{display:block;color:#75654c;margin-top:5px}.trash-item button{flex-shrink:0}
+.load-more{display:flex;margin:22px auto 5px;max-width:100%}.empty-state .button{margin-top:14px;font-size:17px;max-width:100%}
+.budget-bars.is-masked{visibility:hidden}
+.settings-grid{align-items:start}.settings-card .dialog-copy{overflow-wrap:anywhere}
+.stats-periods button,.query-chips button,.note-link{min-height:44px}
+.stats-table-scroll:focus-visible{outline:3px solid #618373;outline-offset:4px}
+.category-stat>div>div:first-child{flex-wrap:wrap;row-gap:2px}.category-stat strong{white-space:normal;overflow-wrap:anywhere}.category-stat>small{flex-shrink:0}
+.stats-totals strong{display:block}.stats-date{line-height:1.6}
+.stats-lower>section,.stats-sheet,.stats-table-scroll{min-width:0;max-width:100%}
+body[data-page=chat]{overflow:hidden}
+body[data-page=chat] .app-main{min-height:0}
+body[data-page=chat] #view{height:calc(100dvh - var(--nav-height))}
+#mobile-nav{height:var(--nav-height)}
+.chat-thread{overscroll-behavior:contain;scroll-padding:20px}
+.chat-context{padding:8px 22px 3px;background:#f9f2e3;font:12px/1.6 var(--body);color:#75664e}
+.chat-privacy{display:grid;justify-items:center;gap:18px;text-align:center;max-width:450px;margin:30px auto;font:21px/1.6 var(--hand)}
+.chat-bubble .note-link{display:flex;width:fit-content}.chat-bubble:has(.account-slip){width:fit-content;min-width:min(100%,300px);max-width:90%}
+.bank-live-dialogue .chat-context{background:#fff8eae8;width:fit-content;max-width:100%;padding:2px 9px;margin:0 auto 5px;border-radius:4px}
+.bank-live-dialogue .chat-dock{z-index:7}
+.bank-reply{display:flex;flex-direction:column;gap:6px;overflow:hidden;max-height:34%;padding:18px 22px;font-size:21px}
+.bank-reply>strong{font-weight:500;flex-shrink:0;line-height:1.5}
+.bank-reply>p{font-size:18px;line-height:1.6;overflow:auto;min-height:0;overscroll-behavior:contain}
+.bank-reply>small{flex-shrink:0;margin:0}
+.bank-reply>.note-link{align-self:center;flex-shrink:0;font-size:15px;min-height:36px;margin:0;padding:3px 4px}
+.account-slip--counter{overscroll-behavior:contain}.account-slip--counter header .icon-button{min-width:44px;min-height:44px}
+.query-chips{flex-wrap:wrap}.receipt-source{font-size:12px;color:#74634e}
+.assistant-modes{top:max(14px,env(safe-area-inset-top));right:max(17px,env(safe-area-inset-right))}
+@media(max-width:1100px) and (min-width:851px){.notebook-grid{grid-template-columns:minmax(0,1fr)}.side-notes{grid-template-columns:1fr 1fr}.tiny-note{grid-column:1/-1}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.app-main{padding-bottom:calc(var(--nav-height) + 26px)}.stats-lower{grid-template-columns:1fr}.family-stats strong{overflow-wrap:anywhere}}
+@media(max-width:620px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px}
+ .toolbar .book-picker{grid-column:1;grid-row:1;max-width:100%;width:fit-content}
+ .toolbar .month-picker{grid-column:1/-1;justify-content:space-between}
+ .toolbar .privacy-button{grid-column:2;grid-row:1}
+ .privacy-button{min-width:44px}.stats-controls .privacy-button{min-width:44px}
+ .book-picker select{font-size:16px}.month-picker strong{font-size:18px}
+ .sheet-title{flex-wrap:wrap;gap:4px}.summary-strip strong{font-size:clamp(16px,5vw,21px);letter-spacing:-.5px}
+ .tx-amount{font-size:15px;max-width:43%;white-space:normal;overflow-wrap:anywhere;text-align:right;flex-shrink:0}
+ .family-intro{gap:10px;padding:22px 18px}.family-intro h2{font-size:25px}.family-intro>.finance-mascot{width:86px;height:130px}.family-stats strong{font-size:21px}
+ .settings-card{padding:23px 19px}.settings-card h2{font-size:24px}.settings-row strong{font-size:20px}.settings-row small{font-size:13px}
+ .chat-bubble{font-size:18px;max-width:90%}.chat-bubble:has(.account-slip){max-width:100%;min-width:0}
+ .chat-context{padding:6px 10px 3px;font-size:12px}.query-chips button{font-size:16px}
+ .assistant-modes{top:max(9px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right))}
+ .bank-reply{top:76px;right:5%;width:90%;max-height:165px;padding:12px 15px;gap:4px;font-size:18px}
+ .bank-reply>p{font-size:16px;line-height:1.5}.bank-live-dialogue:has(.account-slip) .bank-reply{max-height:165px;font-size:18px}
+ .bank-reply>.note-link{font-size:14px;min-height:34px}.bank-reply small{font-size:12px}
+ .account-slip--counter{bottom:calc(var(--dock-height,150px) + 22px);max-height:min(145px,max(82px,calc(100% - var(--dock-height,150px) - 270px)));width:92%;left:4%}
+ .bank-live-dialogue .chat-dock{bottom:12px}.chat-composer textarea,.entry-fields input,.entry-fields select{font-size:16px}
+ .entry-footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}.detail-actions .button{flex:1}
+}
+@media(max-width:360px){.page-heading h1{font-size:26px}.side-notes{grid-template-columns:1fr}.stats-periods button{padding-inline:10px}.family-intro{flex-wrap:wrap}.family-intro>.finance-mascot{margin-left:auto}.tx-main{min-width:64px}.settings-row{gap:10px}.bank-reply{top:74px;font-size:17px}.entry-categories button{font-size:16px}}
+@media(max-height:500px) and (min-width:621px){
+ .sidebar-note,.preview-note{display:none}.sidebar{padding-block:12px}.return-link{min-height:44px}.sidebar-rule{margin:8px 0}.nav-link{min-height:44px}
+ .assistant-modes{top:6px}.bank-reply{top:72px;max-height:calc(100% - var(--dock-height,100px) - 88px);font-size:16px;padding:10px 12px;right:4%;width:32%;min-height:85px}
+ .bank-reply>p{font-size:14px}.bank-reply small{display:none}.bank-live-dialogue:has(.account-slip) .bank-reply{max-height:calc(100% - var(--dock-height,100px) - 88px)}
+ .account-slip--counter{top:70px;bottom:calc(var(--dock-height,100px) + 22px);max-height:none;width:27%;left:2%;padding:8px}.account-slip--counter .receipt-row{flex-wrap:wrap}.account-slip--counter header{font-size:16px}
+ .bank-live-dialogue .chat-context{display:none}.query-chips button{min-height:36px}.chat-thread{padding-top:72px}
+}
+@media(max-height:500px) and (max-width:620px){.chat-context,.bank-live-dialogue .query-chips{display:none}.bank-reply{max-height:100px;font-size:16px}.bank-live-dialogue:has(.account-slip) .bank-reply{max-height:100px}.bank-reply>p,.bank-reply>small{display:none}.account-slip--counter{max-height:80px}.chat-thread{padding-top:70px}}
+@media(prefers-reduced-motion:reduce){button:active{scale:1}}
+@media(max-width:620px){
+ .summary-large{grid-template-columns:1fr;gap:12px}
+ .summary-large>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0}
+ .summary-large span{flex-shrink:0;margin:0}.summary-large strong{font-size:18px;white-space:nowrap;margin:0;letter-spacing:0}
+ .transaction-row.amount-large{display:grid;grid-template-columns:42px minmax(0,1fr);row-gap:5px}
+ .transaction-row.amount-large .tx-icon{grid-row:1/3}.transaction-row.amount-large .tx-amount{grid-column:2;max-width:none;white-space:nowrap}
+ .budget-note.has-large .amount{font-size:18px;letter-spacing:0;overflow-wrap:anywhere}
+}

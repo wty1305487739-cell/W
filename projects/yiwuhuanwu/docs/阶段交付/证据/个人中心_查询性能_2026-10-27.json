@@ -1,0 +1,82 @@
+{
+  "scope": "本机 Node.js 24 + SQLite 独立内存库；10万条合成用户、10万条合成流水；每次prepare+all，含语句准备，不含网络、图片上传、实名解密及真实网关。个人中心复用bootstrap资料，只额外读取钱包和最近3条流水，不反复查询资料及未读数。不是生产容量承诺。",
+  "users": 100006,
+  "ledger_rows": 100008,
+  "cases": [
+    {
+      "name": "个人资料详情",
+      "returned": 1,
+      "iterations": 200,
+      "median_ms": 0.005,
+      "p95_ms": 0.0071,
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH users USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    },
+    {
+      "name": "实名状态及加密信息定位",
+      "returned": 1,
+      "iterations": 200,
+      "median_ms": 0.0035,
+      "p95_ms": 0.0075,
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH users USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    },
+    {
+      "name": "本人账户余额",
+      "returned": 2,
+      "iterations": 200,
+      "median_ms": 0.0035,
+      "p95_ms": 0.0058,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH wallets USING INDEX sqlite_autoindex_wallets_1 (user_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "钱包最近3条流水",
+      "returned": 3,
+      "iterations": 200,
+      "median_ms": 0.0167,
+      "p95_ms": 0.0212,
+      "plan": [
+        {
+          "id": 10,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH ledger USING INDEX ledger_user_recent (user_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "资料保存",
+      "returned": 1,
+      "iterations": 200,
+      "median_ms": 0.0092,
+      "p95_ms": 0.0129,
+      "plan": [
+        {
+          "id": 4,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH users USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    }
+  ]
+}

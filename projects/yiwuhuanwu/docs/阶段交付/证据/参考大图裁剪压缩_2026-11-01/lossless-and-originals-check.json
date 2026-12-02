@@ -1,0 +1,107 @@
+{
+  "originals": {
+    "home": {
+      "bytes": 1737816,
+      "sha256": "4fcb98a389fcc45fffd56d77359c212fe769e713312dc7e5090b7a59b1a7fa49",
+      "unchanged": true
+    },
+    "detail": {
+      "bytes": 1706159,
+      "sha256": "a4feaaa35406b14765dfc16e8a4fcb2c0ed202a3573be0813be16ca516d70bee",
+      "unchanged": true
+    },
+    "orders": {
+      "bytes": 1346987,
+      "sha256": "b83dafc47d23c4f2acf0374b638abfaba08c23b258ddadc7b2abab487d659764",
+      "unchanged": true
+    },
+    "v3": {
+      "bytes": 1697579,
+      "sha256": "62ca4762e75338c48f604aad44d3aeb6860ad79140ce674bc582c03ae0034f07",
+      "unchanged": true
+    },
+    "erp": {
+      "bytes": 1479764,
+      "sha256": "149ab614d6983f15fbc345bb954bf2590c59054f1298bb52199c8eeb674d4c99",
+      "unchanged": true
+    }
+  },
+  "crops": {
+    "home-banner": {
+      "pixels_equal": true,
+      "bytes": 271776
+    },
+    "home-coffee-legacy": {
+      "pixels_equal": true,
+      "bytes": 154224
+    },
+    "home-rice-cooker": {
+      "pixels_equal": true,
+      "bytes": 133842
+    },
+    "detail-coffee": {
+      "pixels_equal": true,
+      "bytes": 494222
+    },
+    "orders-speaker": {
+      "pixels_equal": true,
+      "bytes": 37934
+    },
+    "v3-camera": {
+      "pixels_equal": true,
+      "bytes": 272866
+    },
+    "v3-backpack": {
+      "pixels_equal": true,
+      "bytes": 131030
+    },
+    "v3-coffee": {
+      "pixels_equal": true,
+      "bytes": 119348
+    },
+    "erp-coffee-wide": {
+      "pixels_equal": true,
+      "bytes": 57764
+    },
+    "erp-tea": {
+      "pixels_equal": true,
+      "bytes": 3368
+    },
+    "erp-lamp": {
+      "pixels_equal": true,
+      "bytes": 3372
+    },
+    "erp-speaker": {
+      "pixels_equal": true,
+      "bytes": 3138
+    }
+  },
+  "static_checks": {
+    "public/product-visual.js": "node --check passed",
+    "public/reference-crops.js": "node --check passed",
+    "scripts/qa-reference-images-preview.mjs": "node --check passed",
+    "git_diff_check": "passed"
+  },
+  "homepage_render": {
+    "mean_absolute_rgb_difference_0_255": [
+      0.23760924110010787,
+      0.23233657773845165,
+      0.23581229318432503
+    ],
+    "maximum_rgb_difference": [
+      [
+        0,
+        39
+      ],
+      [
+        0,
+        39
+      ],
+      [
+        0,
+        39
+      ]
+    ],
+    "layout": "Same viewport and SVG viewBox; browser resampling may differ slightly by encoded image size; no CSS/layout change."
+  }
+}

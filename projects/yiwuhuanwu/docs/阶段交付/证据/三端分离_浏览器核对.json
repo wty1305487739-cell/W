@@ -1,0 +1,40 @@
+{
+  "environment": "内置浏览器，同一 localhost:3005，三个独立标签，各端 390px iframe；只做密码登录、读取、退出，没有交易提交。",
+  "cases": [
+    {
+      "id": "B01",
+      "actual": "客户端好物首页、商家登录页、ERP独立登录页分别可见，互无切换链接",
+      "passed": true
+    },
+    {
+      "id": "B02",
+      "actual": "客户端登录林同学后，刷新商家和ERP仍要求登录",
+      "passed": true
+    },
+    {
+      "id": "B03",
+      "actual": "商家单独登录青禾生活，ERP单独登录平台运营，客户端仍为林同学",
+      "passed": true
+    },
+    {
+      "id": "B04",
+      "actual": "客户端账号菜单仅个人资料、商家入驻和退出，无ERP或商家后台切换",
+      "passed": true
+    },
+    {
+      "id": "B05",
+      "actual": "ERP退出后回到登录页，客户端及商家刷新后仍为各自账号",
+      "passed": true
+    },
+    {
+      "id": "B06",
+      "actual": "ERP银行卡及支付宝渠道名称补全，未配置的真实渠道正确标记尚未配置",
+      "passed": true
+    }
+  ],
+  "console_observation": {
+    "message": "Uncaught TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'.",
+    "source": "浏览器记录未给出源文件；项目 public/server 搜索未发现 MutationObserver 或 observe 调用，尚未定位来源，不归因于已证实的业务缺陷。",
+    "observed_effect": "本轮页面展示、登录、账号菜单和独立退出均成功。独立浏览器及真实手机尚未复测。"
+  }
+}

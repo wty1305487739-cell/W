@@ -1,0 +1,189 @@
+/* A shared pearl-glass finish. Blur stays on a few bars and overlays; content stays sharp. */
+body.commerce-theme{
+  --frost-surface:rgba(255,255,255,.82);
+  --frost-edge:rgba(255,255,255,.94);
+  --frost-shadow:0 8px 26px rgba(65,39,55,.055),inset 0 1px 0 rgba(255,255,255,.95);
+  --commerce-page:#f5f4f8;
+  --commerce-line:#e9e7ed;
+  background:radial-gradient(ellipse at 0 0,#ffe7ec80,transparent 45%),radial-gradient(ellipse at 100% 30%,#e8eafa70,transparent 48%),#f5f4f8;
+  background-attachment:scroll;
+}
+body.commerce-theme svg{stroke-linecap:round;stroke-linejoin:round}
+body.commerce-theme .app-merchant .bottom-nav .nav-link{position:relative}
+body.commerce-theme .merchant-orders-heading{margin:8px 0 20px}
+body.commerce-theme .merchant-orders-heading>p{margin-top:10px;color:var(--commerce-muted);font-size:14px;line-height:1.6}
+body.commerce-theme .product-moderation{margin:0 14px 14px;padding:12px 14px;border:1px solid #f3d9df;border-radius:14px;background:#fff0f3c7;color:#9d1832;overflow-wrap:anywhere}
+body.commerce-theme .product-moderation strong{font-size:14px}
+body.commerce-theme .product-moderation p{margin:6px 0;font-size:13px;line-height:1.65}
+body.commerce-theme .product-moderation small{font-size:11px;color:#78535d}
+body.commerce-theme .product-moderation.is-self{color:#626670;background:#f3f3f7c7;border-color:#e7e5eb}
+body.commerce-theme .direct-product-list .product-moderation{margin:14px 0}
+body.commerce-theme .erp-config-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+body.commerce-theme .erp-config-shortcuts button{display:flex;flex-direction:column;gap:9px;align-items:flex-start;padding:20px;border:1px solid #fff;background:#ffffffd9;box-shadow:var(--frost-shadow);color:var(--commerce-ink)}
+body.commerce-theme .erp-config-shortcuts strong{font-size:23px;color:var(--commerce-red-strong)}
+body.commerce-theme .market-buy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+body.commerce-theme .market-buy-grid .card{margin:0;min-width:0}
+body.commerce-theme .market-buy-grid h2{font-size:18px;margin:12px 0}
+body.commerce-theme .market-buy-grid p{font-size:14px;margin:10px 0;line-height:1.7}
+body.commerce-theme .market-buy-product>.good-photo{width:100%;height:190px;border-radius:14px;object-fit:cover}
+body.commerce-theme .market-handover{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+body.commerce-theme .market-buy-page>.design-tabs{justify-content:flex-start;align-items:center;gap:24px;border-bottom:1px solid var(--commerce-line);padding-bottom:2px}
+body.commerce-theme .market-buy-page>.design-tabs button{flex:0 0 auto;min-width:116px;min-height:44px;padding:8px 12px;background:transparent}
+body.commerce-theme .market-buy-page>.design-tabs .active:after{left:30%;right:30%;height:3px}
+body.commerce-theme .market-buy-page>.design-tabs>a{margin-left:auto;font-size:13px;color:var(--commerce-muted);padding:10px 2px}
+/* Procurement owns its search styles so shared mobile search rules cannot deform it. */
+body.commerce-theme .erp-main .market-buy-search{display:flex;align-items:center;gap:8px;width:100%;max-width:680px;min-height:54px;padding:5px 8px 5px 14px;margin:18px 0;border:1px solid #dedbe5;border-radius:14px;background:#ffffffde;box-shadow:inset 0 1px 0 #fff}
+body.commerce-theme .erp-main .market-buy-search:focus-within{border-color:var(--commerce-red-strong);box-shadow:0 0 0 3px #d9092010}
+body.commerce-theme .market-buy-search>svg{width:20px;height:20px;flex:0 0 20px;color:var(--commerce-muted)}
+body.commerce-theme .market-buy-search>input{flex:1;min-width:0;margin:0;padding:8px 0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:14px}
+body.commerce-theme .market-buy-search>input:focus-visible{outline:0}
+body.commerce-theme .erp-main .market-buy-search>button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 72px;width:72px;min-width:72px;min-height:42px;margin:0;padding:8px 12px;border:0;border-radius:10px;background:transparent;box-shadow:none;line-height:1.4;font-size:14px;font-weight:650;white-space:nowrap;color:var(--commerce-red-strong)}
+body.commerce-theme .market-buy-search>button:hover{background:#fff0f3}
+body.commerce-theme .erp-main .market-buy-search>.market-buy-search-clear{flex-basis:48px;width:48px;min-width:48px;color:var(--commerce-muted);font-weight:400}
+body.commerce-theme dialog:has([data-form="market-buy"]){max-width:560px;padding:24px}
+body.commerce-theme .market-acquire-summary{display:flex;align-items:center;gap:14px;margin:12px 0 22px}
+body.commerce-theme .market-acquire-summary>.good-photo{width:72px;height:72px;flex:0 0 72px;border-radius:14px;overflow:hidden}
+body.commerce-theme .market-acquire-summary h3{margin:0 0 7px;font-size:17px}
+body.commerce-theme .market-acquire-summary p{font-size:13px;color:var(--commerce-muted);margin:0 0 5px}
+body.commerce-theme .market-acquire-summary small{font-size:12px;line-height:1.6}
+body.commerce-theme .market-acquire-price{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--commerce-muted)}
+body.commerce-theme .market-acquire-price>input{margin:0;min-height:54px;font-size:23px;font-weight:650;color:var(--commerce-ink)}
+body.commerce-theme .market-acquire-price>small{font-size:12px}
+body.commerce-theme .market-acquire-extra{margin-top:20px;border-top:1px solid var(--commerce-line)}
+body.commerce-theme .market-acquire-extra>summary{cursor:pointer;min-height:44px;padding:12px 0;font-size:13px;color:var(--commerce-muted)}
+body.commerce-theme .market-acquire-extra textarea{min-height:84px;max-height:180px}
+body.commerce-theme .market-acquire-hint{margin:14px 0 18px;color:var(--commerce-muted);font-size:13px;line-height:1.7}
+body.commerce-theme :is(button,.secondary,.work-secondary){border-radius:14px}
+body.commerce-theme :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:12px}
+body.commerce-theme :is(.card,.product-card,.member-rows,.member-shortcuts,.member-wallet,.member-form,.design-member-orders,.design-order-card,.design-acquisition-card,.offer-form-card,.v3-merchant-income,.v3-shipment,.v3-good,.auth-card,.message-card,.message-empty,.mp-self-panel,.mp-industry-grid,.mp-category-group,.report-form,.report-card,.report-product,.pdp-main-card,.pdp-seller-card,.pdp-info-card,.pdp-description,.pdp-details,.chat-product){
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.74));
+  border:1px solid var(--frost-edge);
+  box-shadow:var(--frost-shadow);
+  border-radius:20px;
+}
+body.commerce-theme :is(.mp-home-header,.v3-merchant-head){background:linear-gradient(135deg,#fff6f8ce,#ffffffae);border-bottom:1px solid #ffffffaa}
+body.commerce-theme :is(.bottom-nav,.erp-topbar,.chat-page .trade-heading,.chat-composer,.pdp-actions,.buy-submit){
+  background:rgba(255,255,255,.86);
+  border-color:rgba(230,226,235,.8);
+  box-shadow:0 -4px 24px #4c324908,inset 0 1px 0 #fff;
+  backdrop-filter:blur(16px) saturate(125%);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+body.commerce-theme .bottom-nav{border-radius:0}
+body.commerce-theme .bottom-nav .nav-link{border-radius:14px}
+body.commerce-theme .client-main-nav .publish-nav-icon{border-radius:17px;background:linear-gradient(145deg,#ff4a5c,#f60d2c);box-shadow:0 5px 14px #e51b3233,inset 0 1px 0 #ffffff6b}
+body.commerce-theme .client-main-nav .publish-nav-icon svg{stroke-width:2.3}
+body.commerce-theme :is(.primary,.auth-submit,.v3-lime,.work-primary):not(:disabled){background:linear-gradient(135deg,#de1836,#c90928)!important;box-shadow:0 5px 14px #ec18351c,inset 0 1px 0 #ffffff42}
+body.commerce-theme .secondary{background:#ffffffbf;box-shadow:inset 0 1px 0 #fff;border-color:#eebac3}
+body.commerce-theme .mp-product:not(.mp-product-mini){background:linear-gradient(150deg,#ffffffef,#ffffffb8);border:1px solid #fff;border-radius:18px;box-shadow:0 4px 18px #46324a05;overflow:hidden}
+body.commerce-theme .mp-product .good-photo{overflow:hidden}
+body.commerce-theme .mp-industry-grid button>span{background:linear-gradient(155deg,#ffffff38,transparent 70%),linear-gradient(160deg,var(--category-from),var(--category-to));border:1px solid #ffffff9c;box-shadow:inset 0 1px 0 #ffffffa6,0 5px 12px #6c45661a}
+body.commerce-theme .mp-industry-grid .mp-more-category{background:linear-gradient(150deg,#dacbff,#9979ea)}
+body.commerce-theme .mp-search-launch{background:#ffffffe8;border-width:1.5px;border-radius:15px;box-shadow:inset 0 1px 0 #fff,0 3px 12px #e7384b05}
+body.commerce-theme .mp-search-header{background:#ffffffb8}
+body.commerce-theme .mp-search-header form{border-radius:15px;box-shadow:inset 0 1px 0 #fff}
+body.commerce-theme :is(.mp-result-sort,.mp-search-discovery,.mp-search-goods){background:transparent}
+body.commerce-theme :is(.mp-brand-row>button,.member-page-top button,.inbox-heading>button){display:grid;place-items:center;border-radius:50%;background:#ffffff9e;border:1px solid #ffffffd4;box-shadow:inset 0 1px 0 #fff;min-width:44px;min-height:44px}
+body.commerce-theme .mp-brand-row{min-height:44px;height:44px}
+body.commerce-theme .inbox-system{background:linear-gradient(140deg,#fff,#ffffffa6);border:1px solid #fff;box-shadow:var(--frost-shadow);border-radius:20px}
+body.commerce-theme :is(.inbox-system>span,.conversation-avatar,.message-symbol){border-radius:16px;background:linear-gradient(140deg,#fff4f6,#ffe5eb);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 4px 12px #c9496810}
+body.commerce-theme .customer-inbox #conversation-list{background:#ffffffb3;border:1px solid #fff;border-radius:20px;box-shadow:var(--frost-shadow)}
+body.commerce-theme .customer-inbox .conversation-row{background:transparent;border-radius:0;border-bottom-color:#eae6ed8a}
+body.commerce-theme .conversation-row{background:#ffffffc7}
+body.commerce-theme .chat-page{background:radial-gradient(ellipse at 0 0,#ffe8ee75,transparent 55%),#f5f4f8}
+body.commerce-theme .chat-message>p{border-radius:18px;border:1px solid #ffffffee;background:#ffffffde;box-shadow:0 3px 14px #49354b07}
+body.commerce-theme .chat-message.is-mine>p{border-radius:18px;background:linear-gradient(145deg,#fff0f3,#ffe3e9);border-color:#fff6f8;color:#61333f}
+body.commerce-theme :is(.trade-heading>button,.message-title-row>button,.publish-page-back){display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;min-width:44px;min-height:44px;padding:11px;border:1px solid #ffffffb8;border-radius:50%;background:#ffffff9e;color:var(--commerce-red-strong);box-shadow:inset 0 1px 0 #fff}
+body.commerce-theme .offer-page-header>.publish-page-back{grid-column:1;grid-row:1;justify-self:start}
+body.commerce-theme :is(.trade-heading>button,.message-title-row>button) svg{width:22px;height:22px}
+body.commerce-theme .trade-heading .chat-refresh{color:#646874}
+body.commerce-theme .message-title-row{display:flex;align-items:center;gap:10px}
+body.commerce-theme .message-title-row h1{margin:0;font-size:25px;line-height:1.4}
+body.commerce-theme .message-center:has(.message-title-row) .message-heading{margin:8px 0 18px;align-items:flex-start}
+body.commerce-theme .message-center:has(.message-title-row) .message-heading>div{min-width:0}
+body.commerce-theme .message-center:has(.message-title-row) .message-heading p{margin:12px 0 0}
+body.commerce-theme .pdp-overlay{background:linear-gradient(#ffffff21,transparent)}
+body.commerce-theme .pdp-nav button{border-radius:50%;background:#ffffffd9;border:1px solid #ffffffee;box-shadow:0 3px 16px #161c2410;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.commerce-theme .pdp-actions>.pdp-contact,body.commerce-theme .pdp-actions>.pdp-report{border-radius:15px;background:#ffffff85}
+body.commerce-theme .pdp-actions>.pdp-contact svg,body.commerce-theme .pdp-actions>.pdp-report svg{width:24px;height:24px;stroke-width:1.8}
+body.commerce-theme .buy-sheet{background:#ffffffef;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -12px 50px #3a233b1a}
+body.commerce-theme #dialog{background:#ffffffed;border:1px solid #fff;border-radius:24px;box-shadow:0 18px 70px #30203826,inset 0 1px 0 #fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.commerce-theme #dialog::backdrop{background:#25213938;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.commerce-theme #toast{background:#3f354be8;border:1px solid #ffffff33;border-radius:16px;box-shadow:0 10px 35px #35253d24;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.commerce-theme.erp-desktop .erp-sidebar{background:#ffffffe0;border-color:#fff;box-shadow:5px 0 30px #4c324909;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.commerce-theme .erp-workbench-vue{--work-bg:transparent;--work-line:#e9e5ed;--work-muted:#65606d}
+body.commerce-theme :is(.erp-table-panel,.erp-task-detail,.erp-metric,.erp-workbench-vue .work-panel,.erp-workbench-vue .work-stat,.erp-workbench-vue .work-detail,.erp-workbench-vue .work-filter){background:linear-gradient(145deg,#ffffffed,#ffffffba);border-color:#fff;box-shadow:var(--frost-shadow);border-radius:20px}
+body.commerce-theme :is(.erp-table-filter,.erp-workbench-vue th){background:#f8f5fa9e}
+body.commerce-theme :is(.erp-workbench-vue .work-icon,.erp-sidebar svg){stroke-linecap:round;stroke-linejoin:round}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body.commerce-theme{--frost-surface:#fff}
+  body.commerce-theme :is(.bottom-nav,.erp-topbar,.chat-composer,.pdp-actions,.buy-sheet,#dialog){background:#fff}
+}
+@media(max-width:359px){
+  body.commerce-theme .message-title-row{gap:6px}
+  body.commerce-theme .message-title-row h1{font-size:23px}
+  body.commerce-theme .message-bell{padding:9px 6px}
+}
+@media(prefers-reduced-transparency:reduce){
+  body.commerce-theme{background:#f5f4f8;--frost-surface:#fff}
+  body.commerce-theme :is(.card,.product-card,.member-rows,.member-shortcuts,.member-wallet,.member-form,.design-member-orders,.design-order-card,.offer-form-card,.v3-merchant-income,.v3-shipment,.auth-card,.message-card,.message-empty,.mp-self-panel,.mp-industry-grid,.mp-category-group,.customer-inbox #conversation-list,.inbox-system,.report-form,.report-card,.pdp-main-card,.pdp-seller-card,.pdp-info-card,.pdp-description,.pdp-details,.chat-product,.bottom-nav,.erp-sidebar,.erp-topbar,.chat-composer,.pdp-actions,.buy-sheet,#dialog,.erp-workbench-vue .work-panel,.erp-workbench-vue .work-stat){background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+/* Secondary text remains readable on the light glass surface. */
+body.commerce-theme :is(.conversation-row small,.customer-inbox .conversation-row p,.chat-product small,.chat-message>small,.message-meta){color:#686f7a}
+body.commerce-theme .chat-message>small{font-size:11px}
+body.commerce-theme .nav-link:not(.active):not(.nav-publish){color:#6b707b}
+
+body.commerce-theme .photo-empty{background:radial-gradient(ellipse at 25% 20%,#ffffffd6,transparent 65%),linear-gradient(135deg,#f5edf2,#edf0f7);color:#686f7a}
+body.commerce-theme .photo-empty svg{color:#817889;stroke:currentColor}
+
+body.commerce-theme .v3-merchant-todos button{background:linear-gradient(145deg,#ffffffed,#ffffffb8);border:1px solid #fff;border-radius:18px;box-shadow:var(--frost-shadow)}
+
+body.commerce-theme .pdp-hero{max-height:55dvh;border-radius:0 0 22px 22px}
+body.commerce-theme .pdp-nav>strong{background:#ffffffe0;border:1px solid #fffffff0;border-radius:14px;box-shadow:0 3px 16px #161c2408}
+body.commerce-theme .pdp-price-banner{margin:10px 12px 0;border:1px solid #ffffff5c;border-radius:18px;background:linear-gradient(125deg,#de1836,#cf1230);box-shadow:0 6px 18px #c6253f1a,inset 0 1px 0 #ffffff4a}
+
+body.commerce-theme #dialog .dialog-head>button{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:8px;border:1px solid #fff;border-radius:50%;background:#ffffff9c;color:#626670}
+
+body.commerce-theme .pdp-price-banner>small{color:#fff}
+body.commerce-theme :is(.message-tabs button.active,.tab.active,.design-categories button.active,.design-setting-tabs button.active,.offer-mode-picker a.active){background:linear-gradient(135deg,#de1836,#c90928);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 #ffffff42}
+body.commerce-theme .mp-source{color:#d90920}
+body.commerce-theme .mp-source.is-platform{background:#d90920;color:#fff}
+
+/* ERP reminders stay in the existing glass surface and never steal focus. */
+body.commerce-theme .erp-top-actions .v3-message{position:relative;min-width:44px;min-height:44px;overflow:visible}
+body.commerce-theme .erp-unread-badge{position:absolute;right:0;top:0;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border:1px solid #fff;border-radius:12px;background:var(--commerce-red-strong);color:#fff;font:600 10px/1 system-ui}
+body.commerce-theme .erp-unread-badge[hidden],body.commerce-theme .erp-inbox-update[hidden]{display:none}
+body.commerce-theme .erp-inbox-update{margin:0 0 14px;padding:4px 12px;border:1px solid #f0cdd4;border-radius:14px;background:#fff6f8cc}
+body.commerce-theme .erp-inbox-update>button{min-height:44px;border:0;background:transparent;color:var(--commerce-red-strong);font-size:13px}
+
+/* Brand artwork and account-owned chat identities share fixed, stable image slots. */
+body.commerce-theme .software-brand{display:flex;align-items:center;flex:0 0 auto}
+body.commerce-theme .software-logo{display:block;width:108px;height:38px;object-fit:contain;flex-shrink:0}
+body.commerce-theme .software-logo.is-wordmark{object-fit:cover}
+body.commerce-theme .mp-brand-row{gap:8px}
+body.commerce-theme .mp-brand-row>span{min-width:0}
+body.commerce-theme .desktop-brand>.software-logo{width:112px;height:38px}
+body.commerce-theme .identity-avatar{position:relative;display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;overflow:hidden;border-radius:50%;background:#fff0f3;border:1px solid #fff;box-shadow:0 2px 8px #c9435c0d;color:#a65164}
+body.commerce-theme .identity-avatar-fallback{display:grid;place-items:center;width:100%;height:100%}
+body.commerce-theme .identity-avatar-fallback svg{width:22px;height:22px}
+body.commerce-theme .identity-avatar>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+body.commerce-theme .identity-avatar>img[hidden]{display:none}
+body.commerce-theme .trade-title-identity{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+body.commerce-theme .trade-title-identity h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body.commerce-theme .trade-title-identity .identity-avatar{width:30px;height:30px;flex-basis:30px}
+body.commerce-theme .chat-message{flex-direction:row;align-items:flex-start;gap:10px}
+body.commerce-theme .chat-message.is-mine{flex-direction:row-reverse;align-items:flex-start}
+body.commerce-theme .chat-message-avatar{width:36px;height:36px;flex-basis:36px}
+body.commerce-theme .chat-message-content{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:calc(100% - 46px)}
+body.commerce-theme .chat-message.is-mine .chat-message-content{align-items:flex-end}
+body.commerce-theme .chat-message-content>small{font-size:11px;line-height:1.5;color:#686f7a;margin-bottom:5px;overflow-wrap:anywhere}
+body.commerce-theme .chat-message-content>p{margin:0;padding:11px 13px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:4px 17px 17px 17px;border:1px solid #ffffffee;background:#ffffffde;box-shadow:0 3px 14px #49354b07;font-size:14px;line-height:1.8;color:#30343b}
+body.commerce-theme .chat-message.is-mine .chat-message-content>p{border-radius:17px 4px 17px 17px;background:linear-gradient(145deg,#fff0f3,#ffe3e9);border-color:#fff6f8;color:#61333f}
+@media(max-width:359px){body.commerce-theme .software-logo{width:94px;height:34px}body.commerce-theme .mp-brand-row{gap:5px}}
+
+/* 商品合规审核：提交内容只读、长说明可换行，窄屏依次核对。 */
+.product-review-versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0}
+.product-review-version{padding:16px;border:1px solid var(--line,#e6e7e9);border-radius:16px;background:rgba(255,255,255,.7);min-width:0}
+.product-review-version img{width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#f7f7f7}
+.product-review-version dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;margin:16px 0}.product-review-version dt{color:#666}.product-review-version dd{margin:0;overflow-wrap:anywhere}.product-review-description{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -1,0 +1,221 @@
+/* Linglong's native reader: an ink-paper volume from a mountain library.
+   Chapter measurements, reading size, spread breakpoint and navigation remain native. */
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] {
+  --reader-accent: #bea16a;
+  --novel-copper-dim: #867149;
+  --novel-ancient: var(--font-ancient, "Tiannan Kai"), "KaiTi", "STKaiti", serif;
+  --novel-reading: var(--font-reading, "Noto Serif CJK SC"), "Songti SC", SimSun, serif;
+}
+
+/* The paper edge and centre fold sit in the existing empty page margins. */
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-spread {
+  position: relative;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-leaf:first-child {
+  background: linear-gradient(270deg, #08080638, transparent 25px), var(--reader-paper);
+  box-shadow: inset -1px 0 #bea16a24;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-leaf + .e1-book-leaf {
+  background: linear-gradient(90deg, #08080638, transparent 25px), var(--reader-paper);
+  border-left-color: #bea16a2e;
+  box-shadow: inset 1px 0 #0c0c0970;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-sheet-heading {
+  position: relative;
+  text-align: center;
+  gap: 7px;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-sheet-heading h2 {
+  font-family: var(--novel-ancient);
+  font-size: 30px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: .065em;
+  color: #e5cf9e;
+  text-wrap: balance;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-sheet-heading > p {
+  font-family: var(--novel-ancient);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: .09em;
+  color: var(--reader-muted);
+}
+
+/* A very small water-line between chapter matter and prose, never behind text. */
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-sheet-heading::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: -8px;
+  height: 5px;
+  background:
+    linear-gradient(90deg, transparent, #bea16a70 25%, #bea16a70 75%, transparent) center / 100% 1px no-repeat,
+    repeating-radial-gradient(ellipse at 50% 140%, transparent 0 8px, #bea16a2e 8px 9px, transparent 9px 14px) center / 35px 5px repeat-x;
+  pointer-events: none;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-novel-prose {
+  font-family: var(--novel-reading);
+  font-weight: 400;
+  color: var(--reader-ink);
+  text-shadow: none;
+  /* --e1-reader-size and the measured line-height are deliberately untouched. */
+}
+
+/* Contents use an inset copper hairline, with generous real text as the target. */
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-novel-paper[data-e1-mode="directory"] .e1-sheet-heading {
+  text-align: left;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-novel-paper[data-e1-mode="directory"] .e1-sheet-heading::after {
+  left: 0;
+  right: 40%;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-directory-title {
+  position: relative;
+  min-height: 56px;
+  padding: 17px 12px 17px 18px !important;
+  border-bottom-color: #65563d !important;
+  font-family: var(--novel-ancient);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .025em;
+  color: var(--reader-ink);
+  text-decoration: none;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-directory-title::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  width: 2px;
+  height: 17px;
+  background: var(--novel-copper-dim);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-directory-title:hover:not(:disabled) {
+  background: #bea16a0d !important;
+  color: #efdcaf;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-directory-title:hover::before {
+  background: #cfb27c;
+}
+
+/* One book-wide navigation rail, styled as the edge of the binding. */
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar {
+  border-top: 1px solid #867149;
+  background: linear-gradient(#bea16a0d, transparent 8px), #29261e;
+  box-shadow: inset 0 3px #171610;
+  color: var(--reader-muted);
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-ink-action {
+  min-height: 44px;
+  border-color: #716044 !important;
+  border-radius: 2px;
+  background: #24221c !important;
+  font-family: var(--novel-ancient);
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  font-weight: 400;
+  letter-spacing: .055em;
+  color: #e4d5b6;
+  text-decoration: none;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-ink-action:hover:not(:disabled) {
+  border-color: #bea16a !important;
+  background: #3b3425 !important;
+  color: #f3e3be;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-ink-action:disabled {
+  opacity: .4;
+  background: #24221c !important;
+  color: #b9a787;
+  cursor: default;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-page-navigation > span {
+  font-family: var(--novel-ancient);
+  font-size: 16px;
+  letter-spacing: .025em;
+  color: #c8b590;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions > span {
+  font-family: var(--novel-ancient);
+  font-size: 15px;
+  letter-spacing: .025em;
+  color: var(--reader-muted);
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar :is([data-e1-action="book-next"], [data-e1-action="book-continue"]):not(:disabled) {
+  border-color: #ad915e !important;
+  background: #3c3423 !important;
+  color: #efdcaf;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar [data-e1-action="book-directory"] {
+  color: #d7ba81;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-ending h2 {
+  color: #c7ab74;
+  font-family: var(--novel-ancient);
+  font-size: 32px;
+}
+
+.env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-ending .e1-sheet-body > p {
+  font-family: var(--novel-ancient);
+  color: var(--reader-muted);
+  font-size: 20px;
+  text-align: center;
+  text-indent: 0;
+}
+
+@media (max-width: 540px) {
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-sheet-heading h2 {
+    font-size: 28px;
+    letter-spacing: .035em;
+  }
+
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-ink-action {
+    padding-inline: 8px !important;
+    font-size: 16px !important;
+    letter-spacing: .015em;
+  }
+
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 440px) {
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar {
+    padding-inline: 12px;
+  }
+
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-ink-action {
+    padding-inline: 6px !important;
+    font-size: 15px !important;
+    letter-spacing: 0;
+  }
+
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions { gap: 5px; }
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions > span { font-size: 14px; }
+  .env-reader-overlay[data-realm="linglong"] .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-page-navigation > span { font-size: 15px; }
+}

@@ -1,0 +1,136 @@
+/* Dark wood and aged copper for the existing playlist. No player logic. */
+.instrument-music-dialog{
+  --music-paper:#24221c;--music-soft:#302c23;--music-ink:#e4d5b6;
+  --music-muted:#b9a787;--music-rule:#65563d;--music-jade:#bea16a;
+  background:#0a0c0bd9;color:var(--music-ink);backdrop-filter:blur(11px);
+  font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+.instrument-music-dialog .instrument-music-window{
+  width:min(960px,100%);height:min(700px,100%);border:1px solid #65563d;border-radius:8px;
+  background:linear-gradient(110deg,#bfa16a08,transparent 45%),repeating-linear-gradient(0deg,#e4d5b603 0 1px,transparent 1px 5px),#24221c;
+  box-shadow:0 22px 64px #00000080,inset 0 1px 0 #e4d5b60d;
+}
+.instrument-music-dialog .music-window-header{
+  position:relative;padding:21px 30px 19px;background:transparent;border-bottom:1px solid #65563d70;
+}
+.instrument-music-dialog .music-window-header:after{
+  content:"";position:absolute;left:30px;bottom:-4px;width:62px;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#bea16a44 0 1px,transparent 1px 3px);opacity:.5;
+}
+.instrument-music-dialog .music-window-header p{margin:0 0 3px;color:#b9a787;font-size:11px;line-height:1.5;letter-spacing:.02em}
+.instrument-music-dialog .music-window-header h2{
+  margin:0;color:#e4d5b6;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;
+  font-size:27px;font-weight:500;line-height:1.4;letter-spacing:.065em;
+}
+.instrument-music-dialog .music-window-close{
+  width:44px;height:44px;border:0;border-radius:5px;background:transparent;color:#b9a787;
+}
+.instrument-music-dialog .music-window-close:hover{background:#302c23;color:#e4d5b6}
+.instrument-music-dialog .music-window-body{
+  display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;padding:27px 30px 26px;background:transparent;
+}
+.instrument-music-dialog .music-current-panel{padding-right:1px;scrollbar-width:thin;scrollbar-color:#bea16a59 transparent}
+.instrument-music-dialog .music-current-cover{
+  width:100%;max-width:212px;align-self:flex-start;aspect-ratio:1;object-fit:cover;filter:none;
+  padding:4px;border:1px solid #65563d;border-radius:3px;background:#302c23;
+  box-shadow:0 5px 15px #00000040;
+}
+.instrument-music-dialog .music-current-info{padding-top:18px}
+.instrument-music-dialog .music-current-status{margin:0 0 6px;color:#bea16a;font-size:11px;line-height:1.6;letter-spacing:.025em}
+.instrument-music-dialog .music-current-title{
+  margin:0;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:29px;font-weight:500;
+  line-height:1.4;letter-spacing:.035em;color:#e4d5b6;
+}
+.instrument-music-dialog .music-current-artist{margin:7px 0 0;color:#b9a787;font-size:14px;line-height:1.6;letter-spacing:0}
+.instrument-music-dialog .music-current-progress{margin-top:20px}
+.instrument-music-dialog .music-current-progress>div{color:#b9a787;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+.instrument-music-dialog input[type=range]{height:40px;min-height:40px;accent-color:#bea16a;background:transparent;cursor:pointer}
+.instrument-music-dialog input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:#7c6c50}
+.instrument-music-dialog .music-popup-seek::-webkit-slider-runnable-track{background:linear-gradient(to right,#bea16a 0 var(--progress,0%),#7c6c50 var(--progress,0%) 100%)}
+.instrument-music-dialog input[type=range]::-webkit-slider-thumb{
+  width:15px;height:15px;margin-top:-5.5px;border:2px solid #bea16a;border-radius:50%;background:#302c23;box-shadow:none;
+}
+.instrument-music-dialog input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 3px #bea16a24}
+.instrument-music-dialog input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:#7c6c50}
+.instrument-music-dialog input[type=range]::-moz-range-progress{height:4px;background:#bea16a}
+.instrument-music-dialog input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #bea16a;border-radius:50%;background:#302c23}
+.instrument-music-dialog .music-current-transport{gap:9px;margin:8px 0 13px}
+.instrument-music-dialog .music-current-transport button,.instrument-music-dialog .music-current-volume button{
+  width:44px;min-height:44px;padding:8px;border:0;border-radius:5px;background:transparent;box-shadow:none;color:#b9a787;
+}
+.instrument-music-dialog .music-current-transport button:hover:not(:disabled),.instrument-music-dialog .music-current-volume button:hover{background:#302c23;color:#ead9b5}
+.instrument-music-dialog .music-current-transport .music-popup-play{
+  width:64px;height:64px;min-height:64px;border:1px solid #9b8157;border-radius:50%;background:#54412c;box-shadow:none;color:#ead9b5;
+}
+.instrument-music-dialog .music-current-transport .music-popup-play:hover,.instrument-music-dialog .music-current-transport .music-popup-play:hover:not(:disabled){background:#685035;border-color:#bea16a;color:#ead9b5}
+.instrument-music-dialog .music-current-transport .music-popup-play svg{width:27px;height:27px}
+.instrument-music-dialog .music-current-transport button[aria-pressed=true]:not(.music-popup-play){background:#3c3224;color:#d9bf8d}
+.instrument-music-dialog .music-current-transport button:disabled{opacity:.32}
+.instrument-music-dialog .music-current-volume{grid-template-columns:44px minmax(0,1fr) 38px;gap:8px;padding-top:9px;border-top:1px solid #65563d70}
+.instrument-music-dialog .music-popup-volume-value{color:#b9a787;font-size:12px;font-variant-numeric:tabular-nums}
+.instrument-music-dialog .music-library-panel{padding-left:28px;border-left:1px solid #65563d70;background:transparent}
+.instrument-music-dialog .music-library-heading{align-items:center;gap:16px}
+.instrument-music-dialog .music-library-heading h3{
+  margin:0;color:#e4d5b6;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:21px;font-weight:500;line-height:1.5;letter-spacing:.045em;
+}
+.instrument-music-dialog .music-library-count{margin-top:4px;color:#b9a787;font-size:12px;line-height:1.6}
+.instrument-music-dialog .music-library-add{
+  min-height:44px;padding:9px 13px;border:1px solid #65563d;border-radius:4px;background:transparent;color:#d1b889;font-size:13px!important;box-shadow:none;
+}
+.instrument-music-dialog .music-library-add:hover{background:#302c23;border-color:#a38a5d;color:#f1dfb6}
+.instrument-music-dialog .music-library-search{
+  margin:18px 0 12px;padding:0 12px;border:1px solid #65563d9c;border-radius:4px;
+  background:#302c2370;color:#b9a787;box-shadow:none;
+}
+.instrument-music-dialog .music-library-search input{height:42px;min-height:42px;border:0;background:transparent;color:#e4d5b6;font-size:14px!important}
+.instrument-music-dialog .music-library-search input::placeholder{color:#b9a787;opacity:1}
+.instrument-music-dialog .music-library-search:focus-within{outline:2px solid #bea16a;outline-offset:1px}
+.instrument-music-dialog .instrument-score{color:#e4d5b6;background:transparent}
+.instrument-music-dialog .instrument-track-list{scrollbar-width:thin;scrollbar-color:#bea16a59 transparent}
+.instrument-music-dialog .instrument-track{
+  min-height:72px;padding:12px 13px;gap:5px;border:0;border-bottom:1px solid #65563d50;
+  border-radius:0;background:transparent;box-shadow:none;color:#e4d5b6;font-size:16px;line-height:1.45;
+}
+.instrument-music-dialog .instrument-track>span{
+  color:#e4d5b6;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:18px;font-weight:500;line-height:1.4;letter-spacing:.015em;
+}
+.instrument-music-dialog .instrument-track small{color:#b9a787;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.5}
+.instrument-music-dialog .instrument-track[data-selected=true]{background:#302c23;box-shadow:inset 2px 0 #bea16a;color:#e4d5b6}
+.instrument-music-dialog .instrument-track[data-selected=true]>span{color:#e4d5b6;font-weight:600}
+.instrument-music-dialog .instrument-track[data-selected=true] small{color:#c9b695}
+.instrument-music-dialog .instrument-track:hover{background:#302c2380}
+.instrument-music-dialog .instrument-track:hover small{color:#d0bd9c}
+.instrument-music-dialog .instrument-track[data-selected=true]:hover{background:#3a3327}
+.instrument-music-dialog .instrument-score-foot{margin-top:9px;padding-top:7px;border-color:#65563d80;color:#b9a787;font-size:12px}
+.instrument-music-dialog .instrument-score-foot button{min-height:44px;padding:8px 0;border:0;background:transparent;color:#d1b889;font-size:13px}
+.instrument-music-dialog .instrument-score-foot button:hover:not(:disabled){color:#e4d5b6;text-decoration:underline;text-underline-offset:5px}
+.instrument-music-dialog .instrument-score-foot:before{color:#b9a787;font-size:11px}
+.instrument-music-dialog .instrument-score-message{color:#b9a787;font-size:12px;line-height:1.6}
+.instrument-music-dialog .instrument-list-empty{color:#b9a787;font-size:14px;line-height:1.8}
+.instrument-music-dialog :is(button,input):focus-visible{outline:2px solid #bea16a;outline-offset:3px;box-shadow:none}
+@media(min-width:701px) and (max-height:760px){
+  .instrument-music-dialog .music-window-body{padding-top:22px;padding-bottom:20px}
+  .instrument-music-dialog .music-current-cover{max-width:184px}
+  .instrument-music-dialog .music-current-info{padding-top:12px}
+  .instrument-music-dialog .music-current-progress{margin-top:14px}
+  .instrument-music-dialog .music-current-transport{margin-top:6px;margin-bottom:8px}
+}
+@media(max-width:700px){
+  .instrument-music-dialog{padding:10px}
+  .instrument-music-dialog .instrument-music-window{height:100%;max-height:calc(100dvh - 20px);border-radius:7px}
+  .instrument-music-dialog .music-window-header{padding:15px 20px 14px}
+  .instrument-music-dialog .music-window-header:after{left:20px;width:48px}
+  .instrument-music-dialog .music-window-header h2{font-size:24px}
+  .instrument-music-dialog .music-window-body{display:flex;flex-direction:column;padding:20px;gap:22px;overflow:auto}
+  .instrument-music-dialog .music-current-panel{display:grid;grid-template-columns:81px minmax(0,1fr);gap:9px 15px;overflow:visible}
+  .instrument-music-dialog .music-current-cover{width:81px;max-width:81px;padding:3px;align-self:start}
+  .instrument-music-dialog .music-current-info{padding-top:1px}
+  .instrument-music-dialog .music-current-title{font-size:25px}
+  .instrument-music-dialog .music-current-artist{font-size:13px;margin-top:5px}
+  .instrument-music-dialog .music-current-status{font-size:11px;margin-bottom:4px}
+  .instrument-music-dialog .music-current-progress{margin-top:6px}
+  .instrument-music-dialog .music-current-transport{gap:11px;margin:2px 0 5px}
+  .instrument-music-dialog .music-current-volume{padding-top:5px}
+  .instrument-music-dialog .music-library-panel{padding:20px 0 0;border-left:0;border-top:1px solid #65563d80}
+  .instrument-music-dialog .music-library-heading h3{font-size:20px}
+}

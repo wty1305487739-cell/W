@@ -1,0 +1,68 @@
+{
+  "users": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "wallets": {
+    "count": 22,
+    "original_columns_equal": true
+  },
+  "orders": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "products": {
+    "count": 20,
+    "original_columns_equal": true
+  },
+  "batches": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "market_acquisitions": {
+    "count": 1,
+    "original_columns_equal": true
+  },
+  "ledger": {
+    "count": 141,
+    "original_columns_equal": true
+  },
+  "messages": {
+    "count": 63,
+    "original_columns_equal": false,
+    "original_rows_retained": true,
+    "added_rows": 1,
+    "changed_original_columns": {}
+  },
+  "settings": {
+    "count": 57,
+    "original_columns_equal": true
+  },
+  "conversations": {
+    "count": 2,
+    "original_columns_equal": false,
+    "original_rows_retained": true,
+    "added_rows": 0,
+    "changed_original_columns": {
+      "last_message_id": 1,
+      "updated_at": 1
+    }
+  },
+  "conversation_messages": {
+    "count": 3,
+    "original_columns_equal": false,
+    "original_rows_retained": true,
+    "added_rows": 1,
+    "changed_original_columns": {}
+  },
+  "foreign_key_issues": [],
+  "concurrent_activity": {
+    "new_chat_messages_by_portal": [
+      [
+        "erp",
+        1
+      ]
+    ],
+    "note": "核对期间原预览产生新聊天记录；本轮助手仅在3036虚构库发送消息，未在真实库发信。原有聊天行保留，关联摘要/时间随新消息更新。"
+  }
+}

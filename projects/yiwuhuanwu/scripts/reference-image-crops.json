@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "home": [941, 1672],
+    "detail": [941, 1672],
+    "orders": [941, 1672],
+    "v3": [850, 1851],
+    "erp": [1672, 941]
+  },
+  "bleed": 2,
+  "crops": [
+    {"id":"home-banner","source":"home","rect":[0,178,941,327],"label":"原首页横幅"},
+    {"id":"home-coffee-legacy","source":"home","rect":[34,749,420,381],"label":"兼容保留的旧咖啡区域"},
+    {"id":"home-rice-cooker","source":"home","rect":[486,749,421,381],"label":"电饭煲"},
+    {"id":"detail-coffee","source":"detail","rect":[0,142,941,535],"label":"咖啡详情大图"},
+    {"id":"orders-speaker","source":"orders","rect":[56,1169,195,168],"label":"蓝牙音箱"},
+    {"id":"v3-camera","source":"v3","rect":[30,441,790,355],"label":"相机"},
+    {"id":"v3-backpack","source":"v3","rect":[434,1048,385,358],"label":"双肩包"},
+    {"id":"v3-coffee","source":"v3","rect":[31,1048,386,358],"label":"咖啡套装"},
+    {"id":"erp-coffee-wide","source":"erp","rect":[1168,401,456,138],"label":"ERP咖啡横图"},
+    {"id":"erp-tea","source":"erp","rect":[295,601,49,50],"label":"ERP陶瓷茶具"},
+    {"id":"erp-lamp","source":"erp","rect":[295,674,49,50],"label":"ERP阅读台灯"},
+    {"id":"erp-speaker","source":"erp","rect":[295,746,49,50],"label":"ERP便携音箱"}
+  ]
+}

@@ -1,0 +1,12 @@
+品牌：淘佰
+日期：2026-11-01
+制作方式：内置 image_gen，以原 Logo 设计稿为参考编辑。
+用途：正方形品牌头像，去除横排文字，保留交换图形，深绿底、米白与浅青柠色图形，预留圆形头像裁切边距。
+文件：淘佰-logo-头像版-v1.png
+未替换三端软件现有标识。
+生成提示词：
+Use case: logo-brand. Edit the supplied 淘佰 logo into a finished square avatar image, 1:1 aspect ratio.
+The reference image contains an interlocking two-person exchange symbol on the left and Chinese lettering on the right. Preserve the recognizable shape and flowing silhouette of the LEFT SYMBOL, including its two circular heads and interlocking curved bands. Remove all lettering.
+Create a single centered enlarged emblem on an edge-to-edge SOLID deep forest green #123C30 square background. Recolor the original green upper person/ribbon in warm ivory white #FAFCF4 and the lower person/ribbon in light citron #DDEC9C. Maintain clear green negative-space channels between the two ribbons. Bold, crisp, flat solid color vector-style geometry; no gradients, no shadows, no lighting, no texture, no 3D.
+Layout specifically for social profile avatar use: the entire symbol and both heads must fit comfortably inside a central circular safe zone with diameter 72 percent of canvas; optically centered; generous balanced margins, very clear at 48px. Full-bleed square background with no rounded outer corners, no border, no frame, no surrounding whitespace. The platform can circularly crop it without cutting the emblem.
+Deliver ONLY the single square avatar artwork, no presentation board, no alternate versions, no wordmark, no letters, no extra objects, no watermark.

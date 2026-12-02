@@ -1,0 +1,112 @@
+{
+  "users": {
+    "before": {
+      "count": 7,
+      "sha256": "7b7727450b0988dd6b828ed73ac1fb8c522dac68bb0f2039bafc9c26f794ca25"
+    },
+    "after": {
+      "count": 7,
+      "sha256": "7b7727450b0988dd6b828ed73ac1fb8c522dac68bb0f2039bafc9c26f794ca25"
+    },
+    "same": true
+  },
+  "products": {
+    "before": {
+      "count": 14,
+      "sha256": "64bb9dd739b95a4e4bfca96e342bad80e95e54baa987e27546e63cd4d149d35c"
+    },
+    "after": {
+      "count": 14,
+      "sha256": "64bb9dd739b95a4e4bfca96e342bad80e95e54baa987e27546e63cd4d149d35c"
+    },
+    "same": true
+  },
+  "offers": {
+    "before": {
+      "count": 14,
+      "sha256": "76da0199b2b2abc4ab76ff93a2a39409c06c9c53c1d4a8564e415f989a1c0e4b"
+    },
+    "after": {
+      "count": 14,
+      "sha256": "76da0199b2b2abc4ab76ff93a2a39409c06c9c53c1d4a8564e415f989a1c0e4b"
+    },
+    "same": true
+  },
+  "batches": {
+    "before": {
+      "count": 7,
+      "sha256": "c0448487a8fb619f29be4119c33573bc35758aa1af2c6ba8e7333ea53c30d2ae"
+    },
+    "after": {
+      "count": 7,
+      "sha256": "c0448487a8fb619f29be4119c33573bc35758aa1af2c6ba8e7333ea53c30d2ae"
+    },
+    "same": true
+  },
+  "acquisitions": {
+    "before": {
+      "count": 7,
+      "sha256": "68d32cc1f3b8d24d200c76388970b8523dd8d618c6b7bad6d8e6bce0c780259c"
+    },
+    "after": {
+      "count": 7,
+      "sha256": "68d32cc1f3b8d24d200c76388970b8523dd8d618c6b7bad6d8e6bce0c780259c"
+    },
+    "same": true
+  },
+  "orders": {
+    "before": {
+      "count": 8,
+      "sha256": "3c5c0f5f8b44bfde273e9b4e2fd8a2f6d6c22074b24e16f624bddbd57b3e9b4f"
+    },
+    "after": {
+      "count": 8,
+      "sha256": "3c5c0f5f8b44bfde273e9b4e2fd8a2f6d6c22074b24e16f624bddbd57b3e9b4f"
+    },
+    "same": true
+  },
+  "ledger": {
+    "before": {
+      "count": 114,
+      "sha256": "19c2f6ae31770ab2590a5eaf59b4486b9bfb66ba87ff754c0a7706a3b58d4dc2"
+    },
+    "after": {
+      "count": 114,
+      "sha256": "19c2f6ae31770ab2590a5eaf59b4486b9bfb66ba87ff754c0a7706a3b58d4dc2"
+    },
+    "same": true
+  },
+  "refunds": {
+    "before": {
+      "count": 4,
+      "sha256": "3fcfee90571537720945711e25b0bf51db3c22b9ef1072cbe25126a419951ae7"
+    },
+    "after": {
+      "count": 4,
+      "sha256": "3fcfee90571537720945711e25b0bf51db3c22b9ef1072cbe25126a419951ae7"
+    },
+    "same": true
+  },
+  "wallets": {
+    "before": {
+      "count": 14,
+      "sha256": "c623d18daaa569e2bb3ffbdb20d25e6fedb39726b25a9f5c2e09bda1e3b58f0f"
+    },
+    "after": {
+      "count": 14,
+      "sha256": "c623d18daaa569e2bb3ffbdb20d25e6fedb39726b25a9f5c2e09bda1e3b58f0f"
+    },
+    "same": true
+  },
+  "settings": {
+    "before": {
+      "count": 45,
+      "sha256": "5c781c0ea90db170ced33ce9875399d1a9f6fb9d8b0f4ff9cc0f006a628aa3fc"
+    },
+    "after": {
+      "count": 45,
+      "sha256": "5c781c0ea90db170ced33ce9875399d1a9f6fb9d8b0f4ff9cc0f006a628aa3fc"
+    },
+    "same": true
+  }
+}

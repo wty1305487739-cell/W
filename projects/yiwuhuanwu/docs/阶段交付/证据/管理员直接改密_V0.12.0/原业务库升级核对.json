@@ -1,0 +1,30 @@
+{
+  "backup": "backups/管理员直接改密前_20261029/2026-10-29T10-56-23-946Z/",
+  "tables": {
+    "users": {
+      "rows": 10,
+      "original_columns_equal": true
+    },
+    "wallets": {
+      "rows": 20,
+      "original_columns_equal": true
+    },
+    "orders": {
+      "rows": 8,
+      "original_columns_equal": true
+    },
+    "products": {
+      "rows": 17,
+      "original_columns_equal": true
+    },
+    "ledger": {
+      "rows": 117,
+      "original_columns_equal": true
+    },
+    "account_help_threads": {
+      "rows": 1,
+      "original_columns_equal": true
+    }
+  },
+  "foreign_key_violations": 0
+}

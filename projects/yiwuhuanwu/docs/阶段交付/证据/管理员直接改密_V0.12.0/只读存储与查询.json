@@ -1,0 +1,46 @@
+{
+  "scope": "小规模只读SQL，非接口或KDF性能测试",
+  "metadata": {
+    "users": 7,
+    "temporary_password_ciphertexts_after_receipt": 0,
+    "foreign_key_violations": 0
+  },
+  "queries": [
+    {
+      "query": "手机号定位",
+      "plan": [
+        "SEARCH users USING COVERING INDEX sqlite_autoindex_users_1 (phone=?)"
+      ],
+      "returned": 1,
+      "mean_ms": 0.0018,
+      "iterations": 200
+    },
+    {
+      "query": "用户名定位",
+      "plan": [
+        "SEARCH users USING COVERING INDEX users_username_unique (username=?)"
+      ],
+      "returned": 1,
+      "mean_ms": 0.0016,
+      "iterations": 200
+    },
+    {
+      "query": "旧密码副本撤销定位",
+      "plan": [
+        "SEARCH account_help_messages USING INDEX account_help_credential_user (credential_user_id=?)"
+      ],
+      "returned": 0,
+      "mean_ms": 0.0014,
+      "iterations": 200
+    },
+    {
+      "query": "一次性密码归属定位",
+      "plan": [
+        "SEARCH account_help_messages USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      "returned": 1,
+      "mean_ms": 0.0014,
+      "iterations": 200
+    }
+  ]
+}

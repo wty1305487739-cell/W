@@ -1,0 +1,99 @@
+{
+  "market_acquisitions": [
+    [
+      1,
+      "canceled",
+      20000,
+      6,
+      null
+    ],
+    [
+      2,
+      "completed",
+      20000,
+      6,
+      32
+    ],
+    [
+      3,
+      "canceled",
+      4000,
+      31,
+      null
+    ]
+  ],
+  "batch": [
+    [
+      "隔离演示商城收购批次",
+      100000,
+      20000,
+      20000
+    ]
+  ],
+  "merchant_credit": [
+    [
+      220000
+    ]
+  ],
+  "new_ledger": [
+    [
+      6,
+      "acquisition_issue",
+      "market-2",
+      20000
+    ]
+  ],
+  "source_and_dest_stock": [
+    [
+      6,
+      6,
+      1,
+      "on",
+      18000
+    ],
+    [
+      31,
+      5,
+      1,
+      "on",
+      5000
+    ],
+    [
+      32,
+      1,
+      1,
+      "on",
+      25000
+    ]
+  ],
+  "settings": [
+    [
+      "service_mode",
+      "\"rate\""
+    ],
+    [
+      "service_value",
+      "0.03"
+    ],
+    [
+      "signin_reward",
+      "3.5"
+    ]
+  ],
+  "foreign_key_issues": [],
+  "performance": {
+    "purpose": "只读SQL检查，非命令功能测试",
+    "rows": 3,
+    "runs": 20,
+    "median_ms": 0.0022,
+    "max_ms": 0.4959,
+    "plan": [
+      [
+        7,
+        0,
+        0,
+        "SEARCH market_acquisitions USING COVERING INDEX market_acquisitions_seller (seller_id=?)"
+      ]
+    ]
+  }
+}

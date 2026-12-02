@@ -1,0 +1,66 @@
+{
+  "users": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "wallets": {
+    "count": 22,
+    "original_columns_equal": true
+  },
+  "orders": {
+    "count": 9,
+    "original_columns_equal": true
+  },
+  "products": {
+    "count": 18,
+    "original_columns_equal": true
+  },
+  "messages": {
+    "count": 47,
+    "original_columns_equal": true
+  },
+  "conversations": {
+    "count": 1,
+    "original_columns_equal": true
+  },
+  "conversation_messages": {
+    "count": 0,
+    "original_columns_equal": true
+  },
+  "ledger": {
+    "count": 128,
+    "original_columns_equal": true
+  },
+  "offers": {
+    "count": 15,
+    "original_columns_equal": true
+  },
+  "acquisitions": {
+    "count": 8,
+    "original_columns_equal": true
+  },
+  "batches": {
+    "count": 8,
+    "original_columns_equal": true
+  },
+  "settings": {
+    "count": 57,
+    "original_columns_equal": true
+  },
+  "new_market_acquisitions": 0,
+  "foreign_key_issues": [],
+  "external_product_groups": [
+    [
+      "off",
+      "approved",
+      "merchant",
+      7
+    ],
+    [
+      "on",
+      "approved",
+      "merchant",
+      1
+    ]
+  ]
+}

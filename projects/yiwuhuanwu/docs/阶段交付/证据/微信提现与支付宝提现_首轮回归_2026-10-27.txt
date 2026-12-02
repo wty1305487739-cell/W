@@ -1,0 +1,195 @@
+✔ 支付宝适配：RSA2请求签名、原始JSON返回验签、转账与查单业务号对应 (75.018304ms)
+✔ 支付宝适配：金额被篡改的返回不能通过验签 (34.68272ms)
+✔ 支付宝适配：未配置独立应用、签名密钥或转账场景时不开通能力 (62.110183ms)
+✔ 金额采用精确分单位，拒绝无效精度 (0.273939ms)
+✔ 订单款预结算，完成后商家获得易货额及运费，两级计佣 (31.993756ms)
+✔ 订单重复请求只扣款一次，余额不足整体回滚 (28.819249ms)
+✔ 注册仅增加直推人数，不产生佣金 (43.068439ms)
+✔ 没有平台服务费的完成订单不产生佣金 (25.999001ms)
+✔ 部分退款按实际服务费冲回佣金，全额退款最终归零 (26.964613ms)
+✔ 已提现佣金冲回保留负向现金余额供后续收入抵扣 (26.524615ms)
+✔ 收购必须经过核实、货主确认、实物验收才发放，不能重复发放 (25.056575ms)
+✔ 同一物品不会被两个批次重复收购 (24.696616ms)
+✔ 回收额度批次预占再投放，不算新增发行 (25.004843ms)
+✔ 签到按北京时间同日只发放一次 (25.763486ms)
+✔ 一单限制由ERP启停，退款后按状态释放 (26.864055ms)
+✔ 普通用户不能发布售卖商品，审核开启后须平台通过 (25.343281ms)
+✔ 修改审核期间继续销售原内容，审批不恢复已售出的库存 (25.513537ms)
+✔ 转让手续费以现金收取，重复提交不重复转账 (26.495387ms)
+✔ 银行卡提现预占、完成及驳回正确，真实收款资料可解密 (26.400264ms)
+✔ 微信提现未开通时不创建申请、不占用余额 (24.337685ms)
+✔ 直属用户统计合计不随当前分页改变，累计获取排除退款 (25.72638ms)
+✔ 批次分段筛选不设置500件业务上限，暂停时不允许发放 (33.076645ms)
+✔ 退费规则使用下单快照，客户端不能绕过不退费配置 (27.989916ms)
+✔ 功能：注册、邀请绑定、密码错误和退出会话 (184.977221ms)
+✔ 功能：商家申请、审核开通、停用及数据归属 (126.511804ms)
+✔ 功能：一级二级分类新增、筛选、停用及保留商品关联 (127.281549ms)
+✔ 功能：图片上传、商品图片读取和商品库存维护 (122.678127ms)
+✔ 功能：审核开启仍可立即下架已上架商品 (115.696113ms)
+✔ 功能：商品审核驳回、重新提交、通过及关闭审核自动上架 (124.612258ms)
+✔ 功能：待审期间停用分类，不得直接审核上架 (113.213831ms)
+✔ 功能：比例服务费、多件运费及完整发货收货流程 (121.160242ms)
+✔ 功能：平台自营成交款进入平台回收账户 (115.886922ms)
+✔ 功能：一单限制商品范围允许另一商品，同商品限制可关闭 (118.142577ms)
+✔ 功能：并行重复下单只扣一次，最后一件库存只售出一次 (116.574358ms)
+✔ 功能：退货退款先等待验收，消息已读及按订单查询 (130.576765ms)
+✔ 功能：不退运费和服务费时退完商品，订单结束并释放限单 (114.760129ms)
+✔ 功能：多件商品部分退货按实际件数恢复库存，不重复补库存 (118.546853ms)
+✔ 功能：ERP退款日期按北京时间自然日筛选，结束日包含当天晚间 (116.72461ms)
+✔ 功能：退款驳回可重申，超时与组合筛选结果正确 (115.610637ms)
+✔ 功能：收购发布、ERP报价核实、货主确认、验收入库全过程 (124.54984ms)
+✔ 功能：回收收购驳回释放预占，批次启停可恢复 (119.626369ms)
+✔ 功能：现金与易货额转账、余额不足回滚及账户手机号入口 (120.103381ms)
+✔ 功能：原生扫码得到完整收款链接后可定位收款人 (108.063156ms)
+✔ 功能：提现审核、完整资料查看、回单登记与驳回释放 (126.921637ms)
+✔ 功能：佣金到期前不结算，取消冻结期后结算不重复 (122.142556ms)
+✔ 功能：签到、创客预留与前后台分销同口径 (115.136526ms)
+✔ 功能：成交记录脱敏，部分退款更新净额，全退后移除 (124.840616ms)
+✔ 功能：分页参数、空列表和外部渠道未接入结果明确 (120.29573ms)
+✔ 功能：退完商品后费用可继续售后，库存不会因退费用重复增加 (122.518525ms)
+✔ 功能：关闭审核不让停用分类待审商品绕过校验，修正分类后可重发 (113.407532ms)
+✔ HTTP 三端共享登录与数据库，普通用户无ERP权限，订单真实写入 (170.225767ms)
+✔ 迁移：旧版数据库增加退款字段，保留账号、余额及已结算运费 (1726.165138ms)
+✔ 渠道适配：商户请求签名和微信响应验签，JSAPI及H5参数由现金费用生成 (30.546674ms)
+✔ 渠道适配：通知验签及AES-GCM解密，篡改通知不被接收 (106.012207ms)
+✔ 渠道适配：转账姓名加密及场景参数；未配置场景报告不开启通道 (47.975969ms)
+✔ 审查 J03：不可用微信提现返回503且账户和申请表完全不变 (89.63409ms)
+✔ 审查 J03：用户撤销未审核申请仅释放一次，进入银行打款后不可撤销 (99.005286ms)
+✔ 审查 J05：仓库可看收购但不能发行、改配置、查看收款资料或处理退款 (138.113118ms)
+✔ 审查 J05：管理员调整岗位立即生效，取消岗位后ERP权限失效 (146.140491ms)
+✔ 审查 J07：多件单价、报价变化、货主重新确认、入库数量与总发放一致 (126.008223ms)
+✔ 审查 J07：收购驳回释放回收额度和批次额度 (91.287264ms)
+✔ 审查 J08/J09：延期商家结算与售后暂停，任务重复执行不重复结算 (104.335019ms)
+✔ 审查 J08：自动收货到期处理，售后暂停后解除可补处理 (100.138932ms)
+✔ 审查 J08/J09：结算前部分退款从托管退回，后续仅结净额 (96.864762ms)
+✔ 审查 J10：流水、佣金、提现支持第二页和筛选，不暴露银行卡密文 (146.999093ms)
+✔ 审查 J11：确认报价含具体费用、总扣除、余额不足与费率变更重确认 (105.075587ms)
+✔ 审查 J12：期初加变动等于期末，预占分列，篡改余额产生可见差异 (104.846641ms)
+✔ 审查 J13：提现费用预占及释放、每日上限、现金转账费用与上限 (125.146732ms)
+✔ 审查 J14：退货地址、买家物流及关联订单状态可查 (128.270236ms)
+✔ 审查 J17：地址和银行卡归属、默认项与订单提现快照 (134.761186ms)
+✔ 审查 J18：未读计数随已读更新，帮助展示ERP费率与客服资料 (129.75573ms)
+✔ 审查 J01：模拟微信费用支付不依赖现金余额，查单仅入账一次 (109.579439ms)
+✔ 审查 J01/J08：未支付订单到期释放易货额和库存，不能重复释放 (114.412002ms)
+✔ 审查 J01：模拟原路退款处理中不误记到账，渠道成功才冲账且只一次 (118.078006ms)
+✔ 审查 J02：短信模拟验证绑定已有账户，无新增重复资产；实名状态真实取决于网关返回 (108.350639ms)
+✔ 审查 J03：模拟微信提现待确认、成功仅结算一次，失败释放预占 (98.34278ms)
+✔ 审查 J08：启动后的定时任务自动补收货与结算，无需调用任务接口 (127.747902ms)
+✔ 审查 J05：客服订单读取权限不能用来代买家确认收货和结算 (141.522825ms)
+✔ 审查 J13：原始成交展示不能公开未完成就取消退款的订单 (98.390233ms)
+✔ 审查 J13：计佣项目关闭影响新单，历史规则快照保持计佣 (101.31333ms)
+✔ 审查 J13：退款可从审核开始计时或在审核结束停止，旧申请保留口径 (104.420631ms)
+✔ 审查 J13：现金和易货额按月额度分别配置并实际限制 (95.391841ms)
+✔ 审查 J12：期间收入、支出和预占变动分别核对 (93.31016ms)
+✔ 微信提现默认入口：省略渠道不再误走银行卡，未开通不产生申请或占款 (89.794339ms)
+✔ 支付宝提现：未开通明确503，不能降级成银行卡申请 (91.409161ms)
+✖ 支付宝提现：姓名账号校验、加密脱敏和重复申请只占用一次 (91.96295ms)
+✖ 支付宝提现：审核发送一次，处理中只查原单，成功后费用及本金只结算一次 (103.926253ms)
+✖ 支付宝提现：明确失败和未审核撤销均释放本金与手续费 (103.304348ms)
+✖ 支付宝提现：渠道未明保持占款，补查成功，不重复发送且他人无权查询 (88.920159ms)
+✖ 电子提现：财务核实未打款须有说明及凭据，完成后不可重复释放 (88.981463ms)
+ℹ tests 90
+ℹ suites 0
+ℹ pass 85
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9946.715848
+
+✖ failing tests:
+
+test at tests/review.test.mjs:54:1
+✖ 支付宝提现：姓名账号校验、加密脱敏和重复申请只占用一次 (91.96295ms)
+  AssertionError [ERR_ASSERTION]: /withdrawals: {"error":"请填写收款户名、银行卡和开户行"}
+  
+  400 !== 200
+  
+      at Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:11:79)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:54:443)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review.test.mjs:55:1
+✖ 支付宝提现：审核发送一次，处理中只查原单，成功后费用及本金只结算一次 (103.926253ms)
+  AssertionError [ERR_ASSERTION]: /withdrawals: {"error":"请填写收款户名、银行卡和开户行"}
+  
+  400 !== 200
+  
+      at Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:11:79)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:55:185)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review.test.mjs:56:1
+✖ 支付宝提现：明确失败和未审核撤销均释放本金与手续费 (103.304348ms)
+  AssertionError [ERR_ASSERTION]: /withdrawals: {"error":"请填写收款户名、银行卡和开户行"}
+  
+  400 !== 200
+  
+      at Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:11:79)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:56:259)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review.test.mjs:57:1
+✖ 支付宝提现：渠道未明保持占款，补查成功，不重复发送且他人无权查询 (88.920159ms)
+  AssertionError [ERR_ASSERTION]: /withdrawals: {"error":"请填写收款户名、银行卡和开户行"}
+  
+  400 !== 200
+  
+      at Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:11:79)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:57:140)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/review.test.mjs:58:1
+✖ 电子提现：财务核实未打款须有说明及凭据，完成后不可重复释放 (88.981463ms)
+  AssertionError [ERR_ASSERTION]: /withdrawals: {"error":"请填写收款户名、银行卡和开户行"}
+  
+  400 !== 200
+  
+      at Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:11:79)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/review.test.mjs:58:137)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

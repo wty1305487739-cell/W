@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "new_preview": "http://localhost:3002/mobile-preview.html",
+  "preview_database": "data/review-preview-0.2.0.sqlite",
+  "new_service": "fulfilled",
+  "old_service": "fulfilled",
+  "old_service_health": "ok",
+  "original_wallets_unchanged": true,
+  "original_users": 7,
+  "original_orders": 0,
+  "original_ledger": 9,
+  "time": "2026-10-26T15:07:08.673Z"
+}

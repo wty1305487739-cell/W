@@ -1,0 +1,27 @@
+[
+  {
+    "path": "public/assets/brand/taobai-logo-red-v1.png",
+    "size": [
+      1774,
+      887
+    ],
+    "bytes": 550785,
+    "mode": "RGBA",
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "c4543815b900d0c235eb9839ecab62d99daee39a50465d4f3242b1dbbc18421c"
+  },
+  {
+    "path": "public/assets/brand/taobai-support-red-v1.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "bytes": 1219573,
+    "mode": "RGB",
+    "alpha_range": null,
+    "sha256": "aa8d2a5ff7db8803a99bd4c7d3fa9e0e0e74c7bb7510c3faa19836695b0db749"
+  }
+]

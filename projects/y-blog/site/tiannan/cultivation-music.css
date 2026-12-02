@@ -1,0 +1,352 @@
+/* 百巧院：真正的播放控件，铜弦与暗玉只作为材质。 */
+.instrument-music-dialog {
+  --music-bronze: #c5aa75;
+  --music-bronze-soft: #89734d;
+  --music-jade-inset: #26332e;
+  --music-jade-light: #35463d;
+  --music-control-ink: #f0dfbd;
+}
+
+.instrument-music-dialog .music-window-body {
+  background:
+    radial-gradient(ellipse at 12% 8%, #c5aa750a, transparent 48%),
+    linear-gradient(90deg, #0000000d, transparent 36%);
+}
+
+.instrument-music-dialog .music-current-panel {
+  position: relative;
+  min-width: 0;
+  padding-right: 2px;
+}
+
+.instrument-music-dialog .music-current-cover {
+  border-color: #a58c5d;
+  border-radius: 2px;
+  padding: 5px;
+  background: linear-gradient(135deg, #3b392b, #171e1a 58%, #353022);
+  outline: 1px solid #d2ba8750;
+  outline-offset: -9px;
+  box-shadow: 0 9px 18px #00000055, inset 0 0 0 2px #171d18;
+}
+
+.instrument-music-dialog .music-current-info {
+  padding-top: 16px;
+}
+
+.instrument-music-dialog .music-current-title {
+  color: #eddfbf;
+  font-family: var(--font-ancient, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  font-size: 31px;
+  line-height: 1.25;
+  letter-spacing: .045em;
+}
+
+.instrument-music-dialog .music-current-status {
+  color: #d0b983;
+  letter-spacing: .075em;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.instrument-music-dialog .music-current-artist {
+  margin-top: 6px;
+  color: #c6b596;
+}
+
+.instrument-music-dialog .music-current-progress {
+  margin-top: 16px;
+}
+
+.instrument-music-dialog .music-current-progress > div {
+  color: #cabb9f;
+  letter-spacing: .035em;
+}
+
+.instrument-music-dialog input[type=range] {
+  height: 44px;
+  min-height: 44px;
+  touch-action: pan-y;
+  accent-color: var(--music-bronze);
+}
+
+.instrument-music-dialog input[type=range]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #897858;
+  box-shadow: 0 1px 0 #090d0a, 0 -1px 0 #c5aa7520;
+}
+
+.instrument-music-dialog .music-popup-seek::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #d2b97c 0 var(--progress, 0%), #897858 var(--progress, 0%) 100%);
+}
+
+.instrument-music-dialog input[type=range]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 2px solid #d0b983;
+  border-radius: 50%;
+  background: #26332e;
+  box-shadow: inset 0 1px 0 #82938166, 0 1px 3px #000000b3;
+}
+
+.instrument-music-dialog input[type=range]:hover::-webkit-slider-thumb {
+  background: #35463d;
+  box-shadow: 0 0 0 4px #c5aa7524, inset 0 1px 0 #82938166;
+}
+
+.instrument-music-dialog input[type=range]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #897858;
+  box-shadow: 0 1px 0 #090d0a;
+}
+
+.instrument-music-dialog input[type=range]::-moz-range-progress {
+  height: 4px;
+  background: #d2b97c;
+}
+
+.instrument-music-dialog input[type=range]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #d0b983;
+  border-radius: 50%;
+  background: #26332e;
+  box-shadow: inset 0 1px 0 #82938166, 0 1px 3px #000000b3;
+}
+
+.instrument-music-dialog .music-current-transport {
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+
+.instrument-music-dialog .music-current-transport button,
+.instrument-music-dialog .music-current-volume button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #89734d;
+  border-radius: 50%;
+  color: #e1cc9f;
+  background: linear-gradient(145deg, #303c33, #202922);
+  box-shadow: inset 0 1px 0 #d6c69324, 0 2px 3px #00000040;
+  transition: color .14s, border-color .14s, background-color .14s, box-shadow .14s;
+}
+
+.instrument-music-dialog .music-current-transport button:hover:not(:disabled),
+.instrument-music-dialog .music-current-volume button:hover {
+  color: #f0dfbd;
+  border-color: #c5aa75;
+  background: linear-gradient(145deg, #3d4b3e, #2b352c);
+  box-shadow: inset 0 1px 0 #d6c69340, 0 2px 4px #00000055;
+}
+
+.instrument-music-dialog .music-current-transport .music-popup-play {
+  width: 64px;
+  height: 64px;
+  min-height: 64px;
+  padding: 16px;
+  border: 1px solid #c5aa75;
+  color: var(--music-control-ink);
+  background: radial-gradient(circle at 37% 28%, #465343, #27382d 64%, #1c271f);
+  box-shadow: inset 0 0 0 3px #c5aa752e, inset 0 1px 0 #e0c58b6b, 0 4px 8px #00000059;
+}
+
+.instrument-music-dialog .music-current-transport .music-popup-play:hover,
+.instrument-music-dialog .music-current-transport .music-popup-play:hover:not(:disabled) {
+  color: #fff0cb;
+  border-color: #e0c58b;
+  background: radial-gradient(circle at 37% 28%, #53624d, #314434 64%, #253328);
+  box-shadow: inset 0 0 0 3px #c5aa7540, inset 0 1px 0 #e0c58b80, 0 5px 10px #00000066;
+}
+
+.instrument-music-dialog .music-current-transport button:active:not(:disabled),
+.instrument-music-dialog .music-current-volume button:active {
+  box-shadow: inset 0 2px 5px #00000080, inset 0 0 0 2px #c5aa752e;
+}
+
+.instrument-music-dialog .music-current-transport button[aria-pressed=true]:not(.music-popup-play) {
+  border-color: #c5aa75;
+  background: #514329;
+  color: #f0dfbd;
+  box-shadow: inset 0 0 0 2px #d0b98326;
+}
+
+.instrument-music-dialog .music-current-transport button:disabled {
+  opacity: .38;
+  background: #252a23;
+  box-shadow: none;
+}
+
+.instrument-music-dialog .music-current-volume {
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #89734d70;
+  background: linear-gradient(90deg, transparent, #bea16a29 50%, transparent) left 3px / 100% 1px no-repeat;
+}
+
+.instrument-music-dialog .music-popup-volume-value {
+  color: #cfbc96;
+}
+
+.instrument-music-dialog .music-library-panel {
+  border-left-color: #8d774a73;
+  background: url('assets/fanren-ui/cloud-scroll.svg') right bottom / 180px auto no-repeat;
+}
+
+.instrument-music-dialog .music-library-heading h3 {
+  font-family: var(--font-ancient, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  font-size: 23px;
+  color: #e8d7b3;
+  letter-spacing: .08em;
+}
+
+.instrument-music-dialog .music-library-count {
+  color: #c3b18f;
+}
+
+.instrument-music-dialog .music-library-add {
+  border-color: #89734d;
+  color: #ead6ae;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #33382c, #242a22);
+  box-shadow: inset 0 1px 0 #d6c6931c;
+}
+
+.instrument-music-dialog .music-library-add:hover {
+  color: #fff0cb;
+  border-color: #c5aa75;
+  background: #3a4232;
+}
+
+.instrument-music-dialog .music-library-search {
+  border-color: #7b6a48;
+  border-radius: 3px;
+  background: #191e19b3;
+  box-shadow: inset 0 2px 5px #00000040;
+  color: #c3b18f;
+}
+
+.instrument-music-dialog .music-library-search input {
+  color: #e8d7b3;
+}
+
+.instrument-music-dialog .music-library-search input::placeholder {
+  color: #b9aa8d;
+}
+
+.instrument-music-dialog .music-library-search:focus-within {
+  outline-color: #d0b983;
+  border-color: #c5aa75;
+}
+
+.instrument-music-dialog .instrument-track-list {
+  padding: 2px;
+  scrollbar-color: #a18b5c66 transparent;
+}
+
+.instrument-music-dialog .instrument-track {
+  position: relative;
+  min-width: 0;
+  min-height: 72px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-bottom-color: #65563d66;
+  border-radius: 3px;
+  background: #24221c8c;
+}
+
+.instrument-music-dialog .instrument-track > span {
+  font-family: var(--font-ancient, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  color: #e8d7b3;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: .03em;
+}
+
+.instrument-music-dialog .instrument-track small {
+  color: #c3b18f;
+  font-size: 12px;
+}
+
+.instrument-music-dialog .instrument-track:hover {
+  border-color: #89734d66;
+  background: #353326;
+}
+
+.instrument-music-dialog .instrument-track:hover small {
+  color: #d5c39f;
+}
+
+.instrument-music-dialog .instrument-track[data-selected=true],
+.instrument-music-dialog .instrument-track[data-selected=true]:hover {
+  border-color: #9f875a;
+  color: #f0dfbd;
+  background: linear-gradient(100deg, #344033, #2a3026 72%, #333025);
+  box-shadow: inset 3px 0 #d0b983, inset 0 1px 0 #e0c58b1c;
+}
+
+.instrument-music-dialog .instrument-track[data-selected=true] > span {
+  color: #f0dfbd;
+  font-weight: 500;
+}
+
+.instrument-music-dialog .instrument-track[data-selected=true] small {
+  color: #d5c39f;
+}
+
+.instrument-music-dialog .instrument-score-foot {
+  border-top-color: #89734d73;
+  background: url('assets/fanren-ui/cultivation-divider.svg') center top / 100px 8px no-repeat;
+}
+
+.instrument-music-dialog .instrument-score-foot button {
+  color: #dfc697;
+  min-width: 44px;
+}
+
+.instrument-music-dialog .instrument-score-foot button:hover:not(:disabled) {
+  color: #fff0cb;
+}
+
+.instrument-music-dialog :is(button, input):focus-visible {
+  outline: 2px solid #e2c990;
+  outline-offset: 3px;
+}
+
+/* Keep every current-track control inside the 720px desktop window. */
+@media (min-width: 701px) and (max-height: 760px) {
+  .instrument-music-dialog .music-current-cover { max-width: 164px; }
+  .instrument-music-dialog .music-current-info { padding-top: 10px; }
+  .instrument-music-dialog .music-current-title { font-size: 28px; line-height: 1.2; }
+  .instrument-music-dialog .music-current-status { margin-bottom: 4px; }
+  .instrument-music-dialog .music-current-artist { margin-top: 5px; font-size: 13px; line-height: 1.5; }
+  .instrument-music-dialog .music-current-progress { margin-top: 10px; }
+  .instrument-music-dialog .music-current-transport { margin-top: 4px; margin-bottom: 4px; }
+  .instrument-music-dialog .music-current-volume { padding-top: 6px; }
+}
+
+@media (max-width: 700px) {
+  .instrument-music-dialog .music-window-body { overflow-x: hidden; }
+  .instrument-music-dialog .music-current-panel { padding-right: 0; }
+  .instrument-music-dialog .music-current-cover { width: 81px; max-width: 81px; padding: 4px; outline-offset: -7px; }
+  .instrument-music-dialog .music-current-info { padding-top: 1px; }
+  .instrument-music-dialog .music-current-title { font-size: 26px; line-height: 1.3; }
+  .instrument-music-dialog .music-current-status { font-size: 11px; letter-spacing: .03em; }
+  .instrument-music-dialog .music-current-artist { margin-top: 5px; font-size: 13px; }
+  .instrument-music-dialog .music-current-progress { margin-top: 6px; }
+  .instrument-music-dialog .music-current-transport { gap: 12px; margin: 2px 0 5px; }
+  .instrument-music-dialog .music-library-panel { border-left: 0; background-size: 130px auto; }
+  .instrument-music-dialog .music-library-heading { gap: 10px; }
+  .instrument-music-dialog .music-library-heading h3 { font-size: 22px; }
+  .instrument-music-dialog .music-library-add { padding-inline: 10px; }
+  .instrument-music-dialog .instrument-track { padding-inline: 14px; }
+  .instrument-music-dialog .instrument-track > span { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument-music-dialog .music-current-transport button,
+  .instrument-music-dialog .music-current-volume button { transition: none; }
+}

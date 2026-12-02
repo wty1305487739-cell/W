@@ -1,0 +1,252 @@
+/* Shared with the approved main blog: moonlit blue / Luoyun jade glass. */
+:root,html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#081323;
+  --sidebar:rgba(11,27,46,.79);
+  --panel:rgba(12,32,44,.82);
+  --panel-high:rgba(29,49,70,.9);
+  --ink:#f1f3ec;
+  --muted:#cfdee7;
+  --jade:#d0e3c9;
+  --jade-dark:rgba(51,85,67,.67);
+  --gold:#d6bf86;
+  --gold-text:#eeddb6;
+  --line:rgba(174,196,218,.31);
+  --line-soft:rgba(174,196,218,.21);
+  --danger:#f0c4ac;
+  --serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",STSong,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --control:rgba(7,23,38,.88);
+  --control-border:#7b969a;
+  --placeholder:#adc2c7;
+  --surface-solid:#11273b;
+  --header-bg:linear-gradient(100deg,rgba(14,29,49,.87),rgba(19,36,60,.76));
+  --fr-rim:rgba(199,182,128,.51);
+  --fr-inlay:rgba(144,191,162,.19);
+  --fr-reflection:rgba(228,243,224,.24);
+  --fr-shadow:rgba(1,13,24,.4);
+  --fr-jade:rgba(98,169,139,.13);
+  --fr-sheen:rgba(187,225,212,.12);
+  --fr-etch:url('../assets/fanren-glass/bottle-etch-dark-soft.svg');
+  --surface-hover:rgba(51,80,92,.65);
+  --status-bg:rgba(33,65,61,.68);
+  --status-ink:#d6e7ce;
+  --status-line:#839e7d;
+  --draft-bg:rgba(73,64,41,.68);
+  --draft-ink:#ead4a3;
+  --draft-line:#a4946c;
+  --trash-bg:rgba(75,48,41,.68);
+  --trash-ink:#efc3ad;
+  --trash-line:#ad8370;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#d6e3df;
+  --sidebar:rgba(235,247,237,.83);
+  --panel:rgba(241,251,243,.85);
+  --panel-high:rgba(224,239,224,.94);
+  --ink:#183e34;
+  --muted:#36594f;
+  --jade:#315c46;
+  --jade-dark:rgba(212,235,210,.85);
+  --gold:#67542d;
+  --gold-text:#67542d;
+  --line:rgba(87,123,111,.4);
+  --line-soft:rgba(87,123,111,.25);
+  --danger:#864c38;
+  --control:rgba(252,255,247,.94);
+  --control-border:#6c8672;
+  --placeholder:#597568;
+  --surface-solid:#e9f3e8;
+  --header-bg:linear-gradient(115deg,rgba(245,251,242,.9),rgba(221,238,229,.83) 65%,rgba(240,246,230,.88));
+  --fr-rim:rgba(130,149,100,.55);
+  --fr-inlay:rgba(119,159,124,.23);
+  --fr-reflection:rgba(255,255,241,.88);
+  --fr-shadow:rgba(33,68,49,.28);
+  --fr-jade:rgba(117,174,137,.1);
+  --fr-sheen:rgba(255,255,246,.24);
+  --fr-etch:url('../assets/fanren-glass/bottle-etch-light-soft.svg');
+  --surface-hover:rgba(211,232,215,.76);
+  --status-bg:rgba(215,234,210,.82);
+  --status-ink:#365541;
+  --status-line:#718968;
+  --draft-bg:rgba(245,233,196,.86);
+  --draft-ink:#735b2e;
+  --draft-line:#a48c52;
+  --trash-bg:rgba(247,225,211,.86);
+  --trash-ink:#854b39;
+  --trash-line:#b2876d;
+}
+body{min-width:0;isolation:isolate;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.admin-wallpaper{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+.admin-wallpaper-poster,.admin-wallpaper-shade{position:absolute;inset:0}
+.admin-wallpaper-poster{background-position:center;background-repeat:no-repeat;background-size:cover;filter:saturate(.92)}
+.admin-wallpaper-shade{background:linear-gradient(180deg,rgba(4,12,27,.18),rgba(4,12,27,.07) 45%,rgba(3,10,21,.3))}
+html[data-theme="light"] .admin-wallpaper-poster{filter:brightness(1.04) saturate(.9)}
+html[data-theme="light"] .admin-wallpaper-shade{background:linear-gradient(180deg,rgba(235,247,233,.13),rgba(225,242,230,.04) 50%,rgba(202,224,213,.19))}
+.app-shell{position:relative;grid-template-columns:240px minmax(0,1fr);gap:0}
+.sidebar{top:16px;height:calc(100dvh - 32px);margin:16px 0 16px 16px;padding:24px 15px 18px;border:1px solid var(--fr-rim);border-radius:22px;background:var(--sidebar);box-shadow:inset 0 1px var(--fr-reflection),inset 0 0 0 1px var(--fr-inlay),0 18px 42px -27px var(--fr-shadow);backdrop-filter:blur(24px) saturate(115%);-webkit-backdrop-filter:blur(24px) saturate(115%);scrollbar-color:var(--line) transparent}
+.brand{gap:10px;margin:0 9px 28px;color:var(--ink);font:23px/1.4 var(--serif);font-weight:600;letter-spacing:1px;white-space:nowrap}
+.brand-mark{width:38px;height:44px;border-color:var(--fr-rim);border-radius:12px;background:rgba(169,202,158,.09);box-shadow:inset 0 1px var(--fr-reflection),inset 0 0 0 3px rgba(161,190,151,.08)}
+.brand-mark img{width:25px;height:29px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(9,30,25,.17))}
+.brand small{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:3px}
+.side-caption,.nav-caption{color:var(--muted);font-size:10px;opacity:.9;letter-spacing:2px}
+#admin-nav a{min-height:44px;color:var(--muted);border-radius:11px;font-size:13px;gap:12px;padding:8px 13px}
+#admin-nav a img{width:23px;height:23px;opacity:1;filter:drop-shadow(0 2px 2px rgba(13,38,30,.15))}
+#admin-nav a[aria-current="page"]{color:var(--ink);border-color:var(--fr-rim);background:linear-gradient(135deg,var(--fr-sheen),transparent),var(--jade-dark);box-shadow:inset 0 1px var(--fr-reflection),inset 0 0 0 1px var(--fr-inlay)}
+#admin-nav a:hover{color:var(--ink);background:var(--surface-hover)}
+.sidebar-bottom{border-color:var(--line-soft);background:url('../assets/fanren-glass/spirit-divider.svg') center top/120px 14px no-repeat;padding-top:21px}
+.sidebar-bottom a{color:var(--gold);font-size:12px}
+.sidebar-bottom p{color:var(--muted);font-family:var(--serif);font-size:11px}
+.topbar{position:relative;margin:16px 32px 0;height:65px;padding:0 24px;min-width:0;border:1px solid var(--fr-rim);border-radius:20px;background:var(--header-bg);box-shadow:inset 0 1px var(--fr-reflection),0 8px 32px rgba(9,29,20,.12);backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%)}
+.breadcrumb{color:var(--muted);font-size:12px}
+.breadcrumb strong{color:var(--ink);font-weight:600}
+.crumb-divider{color:var(--muted);opacity:.6}
+.header-tools{gap:11px}
+.save-indicator{color:var(--muted);font-size:11px}
+.save-indicator:before{background:var(--jade)}
+.owner-avatar{border:1px solid var(--fr-rim);background:var(--panel-high);color:var(--ink);box-shadow:inset 0 1px var(--fr-reflection);font-family:var(--serif)}
+.icon-button,.quiet-button{color:var(--gold)}
+.icon-button:hover,.quiet-button:hover{color:var(--ink);background:var(--surface-hover)}
+.admin-theme-toggle{width:44px;height:44px;border:1px solid transparent}
+.admin-theme-toggle .theme-sun{display:none}
+html[data-theme="dark"] .admin-theme-toggle .theme-moon{display:none}
+html[data-theme="dark"] .admin-theme-toggle .theme-sun{display:block}
+#workspace{padding:34px 32px;min-height:calc(100vh - 158px)}
+.workspace-footer{margin:0 32px 20px;padding:14px 22px;border:1px solid var(--fr-rim);border-radius:16px;background:var(--panel);color:var(--muted);backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%);box-shadow:inset 0 1px var(--fr-reflection)}
+.page-heading h1,.welcome-title,.dialog-header h2,.confirm-dialog h2,.locked h1,.empty-state h2{font-family:var(--serif);color:var(--ink);font-weight:600;letter-spacing:.06em}
+.page-heading>div:first-child{min-width:0}
+.eyebrow{color:var(--gold);font-family:var(--serif);letter-spacing:.12em;font-size:11px}
+.page-heading p,.welcome-copy{color:var(--muted);font-size:12px}
+.primary-button{border:1px solid rgba(209,225,177,.7);border-radius:14px;background:linear-gradient(140deg,#507958,#315c46);color:#fff9e6;box-shadow:inset 0 1px 2px rgba(255,255,222,.36),0 3px 9px rgba(10,38,22,.18);font-size:13px;letter-spacing:.05em;font-weight:500}
+.primary-button:hover{background:linear-gradient(140deg,#4c7959,#2e5943);border-color:#d6dca8;color:#fffde8;box-shadow:inset 0 1px 2px rgba(255,255,222,.42),0 4px 14px rgba(10,38,22,.24)}
+.primary-button:active{background:#31543d;box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.secondary-button{border-color:var(--fr-rim);border-radius:13px;background:linear-gradient(135deg,var(--fr-sheen),transparent),var(--panel-high);color:var(--ink);box-shadow:inset 0 1px var(--fr-reflection);font-size:12px}
+.secondary-button:hover{background:var(--surface-hover);border-color:var(--gold);color:var(--ink)}
+.danger-button{border-color:var(--trash-line);color:var(--danger);border-radius:12px;background:var(--trash-bg)}
+.danger-button:hover{background:var(--trash-bg);color:var(--danger)}
+:is(.welcome,.panel,.table-panel,.stat-card,.community-item,.locked,.editor-dialog,.confirm-dialog){position:relative;border-color:var(--fr-rim);background-color:var(--panel);background-image:radial-gradient(ellipse at 0 0,var(--fr-jade),transparent 64%),linear-gradient(135deg,var(--fr-sheen),transparent 65%);box-shadow:inset 0 1px var(--fr-reflection),inset 0 0 0 1px var(--fr-inlay),0 18px 42px -27px var(--fr-shadow);backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%)}
+:is(.welcome,.panel,.table-panel,.locked,.editor-dialog,.confirm-dialog){border-radius:22px}
+:is(.welcome,.panel,.table-panel,.locked,.editor-dialog,.confirm-dialog)::after{content:"";position:absolute;inset:5px;z-index:2;border-radius:inherit;background-image:url('../assets/fanren-glass/corner-tl.svg'),url('../assets/fanren-glass/corner-tr.svg'),url('../assets/fanren-glass/corner-br.svg'),url('../assets/fanren-glass/corner-bl.svg');background-position:left top,right top,right bottom,left bottom;background-size:27px 27px;background-repeat:no-repeat;opacity:.7;pointer-events:none}
+.welcome{isolation:isolate;padding:32px;min-height:207px;border-radius:24px;overflow:hidden}
+.welcome:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(90deg,rgba(9,24,43,.99),rgba(9,24,43,.96) 28%,rgba(9,24,43,.6) 52%,rgba(9,24,43,.12) 76%),var(--admin-profile-art);background-position:center,right 34%;background-size:cover,cover;background-repeat:no-repeat;opacity:.65;pointer-events:none}
+html[data-theme="light"] .welcome:before{background-image:linear-gradient(90deg,rgba(238,246,232,.99),rgba(238,246,232,.96) 28%,rgba(238,246,232,.7) 52%,rgba(238,246,232,.12) 76%),var(--admin-profile-art);opacity:.68}
+.welcome:after{width:auto;height:auto;top:5px;right:5px;bottom:5px;left:5px;opacity:.8}
+.welcome-title{font-size:30px;margin:8px 0 9px;line-height:1.45}
+.welcome-copy{line-height:1.95;max-width:480px}
+.welcome-actions{margin-top:22px;gap:12px}
+.welcome-seal{margin-right:10px;color:var(--gold);border-left-color:var(--fr-rim);background:var(--panel);padding:12px 11px;font-size:18px;letter-spacing:5px;border-radius:0 8px 8px 0;box-shadow:inset 0 1px var(--fr-reflection)}
+.stat-grid{gap:17px;margin-bottom:27px}
+.stat-card{border-radius:18px;padding:21px 24px;gap:7px}
+.stat-card .stat-label{color:var(--muted);font-size:12px}
+.stat-card strong{color:var(--ink);font-family:var(--serif);font-size:30px;font-weight:600}
+.stat-card small{color:var(--muted);font-size:11px}
+.panel-head{padding:22px 25px;border-color:var(--line-soft);background:url('../assets/fanren-glass/spirit-divider.svg') center bottom/135px 15px no-repeat}
+.panel-head h2{font-family:var(--serif);color:var(--ink);font-size:20px;font-weight:600;letter-spacing:.06em}
+.text-link{color:var(--jade);font-size:12px}
+.text-link:hover{color:var(--gold)}
+.recent-list{padding:0 25px}
+.recent-item{border-color:var(--line-soft);padding:20px 0}
+.recent-item img{border:1px solid var(--fr-rim);border-radius:9px}
+.recent-body h3{color:var(--ink);font-size:14px;line-height:1.7}
+.recent-body p{color:var(--muted);font-size:11px}
+.work-list{padding:7px 25px}
+.work-item{border-color:var(--line-soft);padding:20px 0}
+.work-item h3{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600}
+.work-item p{color:var(--muted);font-size:11px}
+.work-count{color:var(--gold);font-size:26px}
+.notice{border-color:var(--fr-rim);color:var(--muted);font-size:12px;background:var(--panel);padding:11px 16px;border-radius:0 10px 10px 0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.status-pill{border-color:var(--status-line);background:var(--status-bg);color:var(--status-ink);border-radius:7px;font-size:11px;padding:2px 8px}
+.status-pill.draft{border-color:var(--draft-line);background:var(--draft-bg);color:var(--draft-ink)}
+.status-pill.trash{border-color:var(--trash-line);background:var(--trash-bg);color:var(--trash-ink)}
+.filter-tabs{padding:3px;border:1px solid var(--fr-rim);border-radius:13px;background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.filter-tabs button{color:var(--muted);border-radius:10px;font-size:12px;padding:9px 14px}
+.filter-tabs button[aria-pressed="true"]{color:var(--ink);background:var(--jade-dark);box-shadow:inset 0 1px var(--fr-reflection)}
+.filter-tabs button:hover,.editor-tabs button:hover{color:var(--ink);background:var(--surface-hover)}
+.search-input{border-color:var(--control-border);border-radius:14px;background:var(--control);box-shadow:inset 0 1px var(--fr-reflection);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.search-input input{color:var(--ink);font-size:13px}
+.search-input input::placeholder{color:var(--placeholder);opacity:1}
+.search-input svg{color:var(--muted)}
+.content-table th{background:var(--panel-high);border-color:var(--line);color:var(--muted);font-size:11px;padding-top:17px;padding-bottom:17px}
+.content-table td{color:var(--ink);border-color:var(--line-soft);font-size:13px;padding-top:20px;padding-bottom:20px}
+.content-table tbody tr:hover{background:var(--surface-hover)}
+.row-title img{border:1px solid var(--fr-rim);background:var(--panel-high);border-radius:9px}
+.row-title strong{font-size:13px;font-weight:500;color:var(--ink)}
+.row-title small,.table-date{color:var(--muted);font-size:11px}
+.row-action{color:var(--jade);font-size:12px;border-radius:9px;min-height:40px}
+.row-action:hover{background:var(--surface-hover);color:var(--ink)}
+.row-action.danger{color:var(--danger)}
+.table-footer{border-color:var(--line-soft);color:var(--muted);font-size:11px;padding:14px 20px}
+.empty-state .empty-symbol{border-color:var(--fr-rim);color:var(--gold);background:var(--panel-high)}
+.empty-state p,.loading-state,.locked p{color:var(--muted)}
+.empty-state h2,.loading-state h1{color:var(--ink)}
+.loading-line{background:var(--line)}
+.loading-line:after{background:var(--gold)}
+.locked{padding:42px;max-width:680px;overflow:hidden}
+.locked p{font-size:14px;line-height:2}
+.error-panel,.form-error{background:var(--trash-bg);border-color:var(--trash-line);color:var(--trash-ink)}
+.settings-form .panel{padding:28px 30px 32px}
+.settings-form h2{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:22px}
+.settings-form .intro,.settings-actions span{color:var(--muted);font-size:12px}
+.field label,.field-label{color:var(--ink);font-size:13px}
+.field small{color:var(--muted);font-size:11px}
+.field input,.field textarea,.field select,.nested-row input,.nested-row textarea{border:1px solid var(--control-border);background:var(--control);color:var(--ink);border-radius:11px;min-height:46px;box-shadow:inset 0 1px var(--fr-reflection),inset 0 -1px 2px rgba(2,28,20,.04)}
+.field input:focus,.field textarea:focus,.field select:focus,.nested-row input:focus,.nested-row textarea:focus{border-color:var(--gold);outline-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder,.nested-row input::placeholder,.nested-row textarea::placeholder{color:var(--placeholder);opacity:1}
+.field input:read-only{background:var(--panel-high);color:var(--muted)}
+.field textarea.prose{font-family:var(--serif);font-size:15px;line-height:1.95;background:var(--control)}
+.field-checkbox input{accent-color:var(--jade);min-height:16px;border-radius:4px}
+.editor-dialog{color:var(--ink);width:min(980px,calc(100vw - 48px));max-height:calc(100dvh - 48px)}
+.editor-dialog::backdrop,.confirm-dialog::backdrop{background:rgba(3,15,28,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+html[data-theme="light"] .editor-dialog::backdrop,html[data-theme="light"] .confirm-dialog::backdrop{background:rgba(26,54,43,.38)}
+.dialog-header{padding:24px 30px 18px}
+.dialog-header h2{font-size:26px;line-height:1.6}
+.editor-tabs{border-color:var(--line);background:url('../assets/fanren-glass/spirit-divider.svg') right 26px bottom/120px 14px no-repeat}
+.editor-tabs button{color:var(--muted);font-size:13px;border-radius:8px 8px 0 0}
+.editor-tabs button[aria-pressed="true"]{color:var(--jade);border-bottom-color:var(--jade);background:var(--jade-dark)}
+.editor-fields{scrollbar-color:var(--line) transparent}
+.editor-preview{color:var(--ink);font-family:var(--serif);background:var(--control)}
+.editor-preview>h1,.editor-preview h2,.editor-preview h3{color:var(--ink);font-family:var(--serif)}
+.editor-preview h2{border-color:var(--line)}
+.editor-preview .preview-description{color:var(--muted)}
+.editor-preview .preview-meta{color:var(--gold)}
+.editor-preview blockquote{border-left-color:var(--gold);color:var(--muted)}
+.editor-preview pre{background:var(--panel-high);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.dialog-footer{border-color:var(--line);background:var(--panel-high)}
+.dialog-footer>span{color:var(--muted);font-size:11px}
+.preset-button{border-color:var(--fr-rim);border-radius:7px}
+.preset-button:hover{outline-color:var(--gold)}
+.nested-section{border-color:var(--line)}
+.nested-header h3{color:var(--ink);font-family:var(--serif);font-weight:600}
+.nested-header p{color:var(--muted);font-size:11px}
+.nested-row{border-color:var(--line);border-radius:14px;background:var(--panel-high);box-shadow:inset 0 1px var(--fr-reflection)}
+.nested-row header strong{color:var(--gold);font-size:12px}
+.nested-controls button{color:var(--ink);background:var(--control);border:1px solid var(--line);border-radius:8px}
+.nested-controls button:hover{color:var(--ink);background:var(--surface-hover)}
+.nested-empty{border-color:var(--line);color:var(--muted);font-size:12px;background:var(--control)}
+.confirm-dialog{background-color:var(--surface-solid);color:var(--ink)}
+.confirm-dialog p{color:var(--muted);font-size:13px}
+.toast{border:1px solid var(--fr-rim);background:var(--surface-solid);color:var(--ink);box-shadow:inset 0 1px var(--fr-reflection),0 16px 36px var(--fr-shadow);border-radius:15px;font-size:13px;left:calc(50% + 120px)}
+.community-item{border-radius:18px;padding:23px 25px}
+.community-item.is-hidden{border-color:var(--trash-line)}
+.comment-avatar{border:1px solid var(--fr-rim);background:var(--panel-high);color:var(--jade);font-family:var(--serif)}
+.community-item header strong{color:var(--ink);font-size:13px}
+.community-item header small,.community-item footer{color:var(--muted);font-size:11px}
+.community-item p{color:var(--ink);font-family:var(--serif);font-size:15px}
+.account-table td:last-child{color:var(--muted)}
+.photo-tabs{border-color:var(--line)}
+.photo-tabs button{color:var(--muted);font-size:13px}
+.photo-tabs button[aria-pressed="true"]{color:var(--jade);border-bottom-color:var(--jade)}
+.readonly-note,.section-count{color:var(--muted);font-size:12px}
+.noscript{background:var(--surface-solid);color:var(--ink)}
+@media(min-width:1600px){.app-shell{grid-template-columns:250px minmax(0,1fr)}.sidebar{margin-left:20px}.topbar{margin-right:40px;margin-left:40px}#workspace{padding:40px}.workspace-footer{margin-left:40px;margin-right:40px}.welcome{padding:36px 40px;min-height:220px}.welcome-title{font-size:34px}.stat-card{padding:24px 28px}.toast{left:calc(50% + 125px)}}
+@media(max-width:1100px){.app-shell{grid-template-columns:218px minmax(0,1fr)}.sidebar{padding:23px 12px 17px;margin-left:12px}.brand{font-size:21px;gap:9px;margin-left:6px;margin-right:4px}.brand-mark{width:35px;height:41px}.brand small{letter-spacing:2px}.topbar{margin:16px 24px 0;padding:0 20px}#workspace{padding:29px 24px}.workspace-footer{margin-left:24px;margin-right:24px}.welcome{padding:29px}.welcome-title{font-size:28px}.stat-grid{gap:12px}.stat-card{padding:18px}.stat-card strong{font-size:27px}.toast{left:calc(50% + 109px)}}
+@media(max-width:760px){.app-shell{display:block}.sidebar{top:12px;left:12px;bottom:12px;margin:0;width:244px;height:calc(100dvh - 24px);padding:24px 15px 18px;border-radius:21px;background:var(--surface-solid);transform:translateX(calc(-100% - 20px))}.sidebar.is-open{transform:translateX(0)}.brand{font-size:23px}.nav-scrim:not([hidden]){background:rgba(3,15,27,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.topbar{height:65px;margin:12px 16px 0;padding:0 16px;border-radius:18px;gap:10px}.header-tools{gap:5px}.breadcrumb{gap:8px;min-width:0}.breadcrumb strong{white-space:nowrap}.owner-avatar{width:31px;height:31px;flex-shrink:0}#workspace{padding:25px 20px;min-height:calc(100dvh - 155px)}.page-heading h1{font-size:27px}.page-heading p{font-size:12px}.page-heading .heading-actions{flex-shrink:0}.workspace-footer{margin:0 16px 16px;padding:13px 17px;font-size:10px}.welcome{padding:25px;min-height:205px;border-radius:23px}.welcome-title{font-size:27px}.welcome-copy{font-size:12px;line-height:1.9}html[data-theme] .welcome:before{opacity:.18}.welcome-actions{gap:9px}.welcome-actions .primary-button{font-size:12px}.stat-grid{gap:11px;margin-bottom:22px}.stat-card{padding:17px 19px;border-radius:17px}.stat-card .stat-label{font-size:12px}.stat-card strong{font-size:28px}.stat-card small{font-size:10px}.panel-head{padding:20px}.panel-head h2{font-size:19px}.panel-head .eyebrow{font-size:10px;letter-spacing:0}.recent-list{padding:0 20px}.recent-item{gap:10px}.recent-body h3{font-size:13px}.recent-body p{font-size:10px}.status-pill{font-size:10px;padding:2px 6px}.work-list{padding:6px 20px}.work-item h3{font-size:15px}.work-item p{font-size:11px}.work-count{font-size:25px}.filter-tabs{gap:1px;width:auto;max-width:100%;flex-wrap:wrap}.filter-tabs button{padding:8px 12px;font-size:12px}.list-toolbar .filter-tabs:first-child{width:auto}.list-toolbar .search-input{flex-basis:100%}.content-table td{padding:0;font-size:12px}.content-table tbody tr{padding:19px 18px;border-color:var(--line-soft)}.row-title strong{font-size:13px}.row-title small{font-size:11px}.row-action{font-size:11px;padding:7px}.table-footer{padding:14px 18px;font-size:10px}.locked{padding:30px 25px}.locked p{font-size:13px}.editor-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:20px}.dialog-header{padding:22px 20px 16px}.dialog-header h2{font-size:24px}.editor-tabs{padding:0 20px;background-size:90px 12px;background-position:right 17px bottom}.editor-tabs button{font-size:12px;padding:12px 16px}.editor-fields{padding:23px 20px}.editor-preview{padding:26px 22px}.dialog-footer{padding:15px 20px}.dialog-footer>span{font-size:10px}.form-grid{gap:19px}.field label{font-size:13px}.field small{font-size:11px}.settings-form .panel{padding:27px 23px}.community-item{padding:21px}.community-item header small{font-size:10px}.community-item footer{font-size:10px;align-items:center}.toast{left:50%;font-size:12px}.readonly-note{font-size:12px}.notice{font-size:12px}}
+@media(max-width:480px){.topbar{margin-left:12px;margin-right:12px;padding:0 13px;gap:5px}.header-tools{gap:2px}.header-tools .save-indicator,.header-tools .owner-avatar{display:none}.breadcrumb{gap:6px}.breadcrumb strong{font-size:12px}#workspace{padding:25px 16px}.workspace-footer{margin-left:12px;margin-right:12px;gap:10px}.workspace-footer span:last-child{max-width:170px}.welcome{padding:25px 22px}.welcome-title{font-size:25px;letter-spacing:.03em}.welcome-copy{font-size:12px}.primary-button,.secondary-button{padding:10px 13px}.page-heading{gap:10px}.page-heading h1{font-size:25px}.page-heading p{font-size:11px}.heading-actions .primary-button{font-size:12px;padding:10px 11px;gap:5px}.heading-actions .primary-button svg{width:14px}.stat-card{padding:16px}.stat-card .stat-label{font-size:11px}.stat-card small{font-size:10px}.recent-item img{width:45px;height:42px}.recent-body h3{font-size:12px}.recent-item .status-pill{display:none}.panel-head{padding:20px 19px}.panel-head .eyebrow{max-width:120px}.content-table tbody tr{padding:18px 17px}.row-actions{max-width:155px}.table-footer{font-size:10px}.community-item footer{flex-wrap:wrap;gap:10px}.settings-actions span{font-size:11px}.dialog-footer .primary-button,.dialog-footer .secondary-button{font-size:12px}.nested-row{padding:14px}.nested-header{gap:10px}.nested-header h3{font-size:18px}.nested-header .secondary-button{padding:8px 10px;font-size:11px}.nested-controls button{font-size:10px;padding:5px 7px}}
+@supports not (backdrop-filter:blur(1px)){:root,html[data-theme="dark"]{--panel:rgba(12,32,44,.96);--sidebar:rgba(11,27,46,.97)}html[data-theme="light"]{--panel:rgba(241,251,243,.97);--sidebar:rgba(235,247,237,.97)}}
+@media(forced-colors:active){.admin-wallpaper{display:none}:is(.welcome,.panel,.table-panel,.locked,.editor-dialog,.confirm-dialog)::after{display:none}.primary-button,.secondary-button,.sidebar,.topbar,.field input,.field textarea,.field select{border:1px solid CanvasText}}
+@media(prefers-reduced-motion:reduce){.admin-wallpaper-poster{transition:none}}
+
+/* Small textual inlays use a brighter gold than the decorative bronze rim. */
+.eyebrow,.sidebar-bottom a,.nested-row header strong,.editor-preview .preview-meta{color:var(--gold-text)}
+.quiet-button,.text-link:hover{color:var(--gold-text)}

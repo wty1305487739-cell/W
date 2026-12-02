@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "authentication": "Password-authenticated HttpOnly fanren_auth_session with a registered database account whose accounts.is_owner=1. Anonymous fanren_session is never sufficient for owner access; browser-local records are not authorization.",
+  "state": {
+    "field": "_state",
+    "values": [
+      "draft",
+      "published",
+      "trash"
+    ],
+    "notes": "projects.status preserves its original project stage; every collection uses _state for visibility. Restoring from trash always creates a draft and requires explicit publishing."
+  },
+  "concurrency": "Every mutation requires the latest integer revision from GET /api/admin. A stale value receives HTTP 409.",
+  "endpoints": {
+    "GET /api/content": "Published seed-compatible content plus settings/revision. No session creation.",
+    "GET /api/admin": "Owner snapshot: overview,collections,settings,revision,accounts,profile.",
+    "POST /api/admin/content": {
+      "collection": "collection name",
+      "id": "optional existing integer id",
+      "data": "editable fields, optional _state=draft|published",
+      "revision": "integer"
+    },
+    "POST /api/admin/content/state": {
+      "collection": "collection name",
+      "id": "integer",
+      "action": "draft|publish|trash|restore",
+      "revision": "integer"
+    },
+    "PATCH /api/admin/settings": {
+      "data": [
+        "siteName",
+        "description",
+        "about",
+        "footer"
+      ],
+      "revision": "integer"
+    },
+    "GET /api/admin/community?kind=forum|comment|chatterComment": "Optional kind. Returns entries (flat; hidden and parentHidden flags) and revision.",
+    "POST /api/admin/community/state": {
+      "kind": "forum|comment|chatterComment",
+      "id": "integer",
+      "hidden": "boolean",
+      "revision": "integer"
+    },
+    "GET /api/admin/export": "Content/settings/community JSON, including recoverable trash; no account credentials or sessions."
+  },
+  "collections": {
+    "posts": [
+      "category",
+      "content",
+      "cover",
+      "description",
+      "is_pinned",
+      "published_at",
+      "slug",
+      "tags",
+      "title"
+    ],
+    "chatters": [
+      "content",
+      "images",
+      "mood"
+    ],
+    "categories": [
+      "description",
+      "name",
+      "slug",
+      "sort"
+    ],
+    "bookmarks": [
+      "description",
+      "icon",
+      "name",
+      "sites",
+      "sort"
+    ],
+    "projects": [
+      "cover_image",
+      "description",
+      "is_featured",
+      "link_docs",
+      "link_gitee",
+      "link_github",
+      "link_live",
+      "long_description",
+      "name",
+      "slug",
+      "sort",
+      "status",
+      "status_label",
+      "tech_stack"
+    ],
+    "friends": [
+      "avatar",
+      "description",
+      "is_approved",
+      "name",
+      "sort",
+      "url"
+    ],
+    "albums": [
+      "cover",
+      "description",
+      "sort",
+      "title"
+    ],
+    "photos": [
+      "album_id",
+      "caption",
+      "orientation",
+      "sort",
+      "url"
+    ],
+    "books": [
+      "author",
+      "bookUrl",
+      "chapters",
+      "coverUrl",
+      "intro",
+      "name"
+    ]
+  },
+  "nested": {
+    "bookmarks.sites": {
+      "fields": [
+        "id",
+        "name",
+        "url",
+        "icon",
+        "description",
+        "platforms",
+        "sort"
+      ],
+      "limit": 100
+    },
+    "books.chapters": {
+      "fields": [
+        "title",
+        "content"
+      ],
+      "limit": 500,
+      "notes": "Array order defines index. Server derives bookUrl and url, totalChapterNum, wordCount."
+    }
+  },
+  "limits": {
+    "requestBytes": 2100000,
+    "contentCharacters": 200000,
+    "chapterContentCharacters": 200000,
+    "externalUrlSchemes": [
+      "http",
+      "https"
+    ],
+    "slug": "1-120 ASCII letters,digits,underscore,hyphen; unique including trash"
+  },
+  "storage": "cms_content/cms_meta/cms_moderation/cms_audit tables in existing blog.sqlite3; original account tables remain intact.",
+  "relationships": {
+    "categories": "Category names are unique. Renaming cascades posts.category in every state; public posts with a non-public category project as 未分类, with synthetic category id 0 when needed.",
+    "albums": "Public photos require both their own published state and a published parent album.",
+    "books": "Only published books expose chapters. Existing bookUrl is immutable to preserve reading progress."
+  }
+}

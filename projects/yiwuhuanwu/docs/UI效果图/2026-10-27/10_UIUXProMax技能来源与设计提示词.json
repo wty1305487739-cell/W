@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-27",
+  "skill": "UI UX Pro Max",
+  "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "skill_source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md",
+  "purpose": "用户要求在GitHub寻找设计skill并按项目规则生成一张效果图；本次为ERP收购验收页",
+  "tool": "UI UX Pro Max 规则检索与人工取舍；内置 image_gen 制作视觉稿",
+  "image": "10_ERP收购验收_UIUXProMax.png",
+  "verified_design_search": {
+    "query": "Inventory & Stock Management",
+    "category": "Inventory & Stock Management",
+    "style": "Minimalism & Swiss Style",
+    "spacing": [
+      "4px",
+      "8px",
+      "16px",
+      "24px",
+      "32px"
+    ]
+  },
+  "domain_queries": [
+    {
+      "query": "focus not obscured",
+      "domain": "ux",
+      "found": 3
+    },
+    {
+      "query": "mobile primary action touch spacing",
+      "domain": "ux",
+      "found": 3
+    }
+  ],
+  "selection_decisions": {
+    "accepted": [
+      "信息层级清晰",
+      "触摸目标留足间距",
+      "按钮不被固定导航遮挡",
+      "统一线性图标",
+      "状态以文字和颜色共同表达",
+      "突出一个主要业务操作"
+    ],
+    "adapted": [
+      "保留用户项目的深森林绿与暖白，不采用工具默认灰蓝主色",
+      "中文界面使用易读无衬线字，不采用不适合中文ERP的学术衬线字体",
+      "收购业务页不采用营销落地页的宣传区、社会证明及转化结构"
+    ],
+    "rejected_search": "第一次混合查询误匹配到IoT；已放弃，改以明确的库存管理类别查询后核对。"
+  },
+  "project_constraints": [
+    "手机版H5 ERP",
+    "易货额与现金不互兑",
+    "资料核实和实物验收分别记录",
+    "货主先确认报价，实物验收入库后发放易货额",
+    "不新增额外审批层",
+    "费率、奖励、额度、时限与开关通过ERP配置"
+  ],
+  "review": {
+    "visual": "已检查文字、任务阶段、金额单位、主操作和底部导航间距",
+    "scope": "仅静态视觉稿；不代表触摸、键盘、读屏、真机或对比度测试已通过；未修改软件代码"
+  },
+  "prompt": "Use case: ui-mockup.\nAsset type: ONE high-fidelity mobile H5 ERP UI concept for the real Chinese barter platform 易物.\nDesign direction derives from GitHub skill nextlevelbuilder/ui-ux-pro-max-skill: Inventory & Stock Management, Minimalism & Swiss Style, functional high-contrast hierarchy, 4/8 spacing rhythm, clear text labels, a single primary action, visible safe-area clearance, consistent outline icon language, and meaningful statuses. This is a deliberate redesign of the physical acquisition acceptance screen, more functional and restrained than a decorative dashboard.\n\nCANVAS: one perfectly straight-on tall mobile screenshot, around 1080x1920 portrait, edge-to-edge interface, absolutely no phone hardware, angled phone, poster frame or captions outside the app. Readable Simplified Chinese UI typography as if using Noto Sans SC. Base body type visually corresponds to 16 CSS pixels at 390-pixel phone width, supporting labels at least 12-14, strong title around 24, numbers around 28. No serif fonts, no tiny pale text. No dense desktop tables, no lateral scrolling. Be precise, balanced and premium rather than flashy.\n\nVISUAL TOKENS: preserve this project's forest-green brand #174E3B, ivory #F7F6F0 page, white functional surfaces, text #202D27, readable secondary #56635B, pale sage #EAF1EB and warm-gray dividers. Use modest 12-16px card corners, thin borders and almost no shadow; no glossy green gradients, no giant decorative statistics, no repeated nested rounded cards, no marketing hero, no English slogans, no emoji icons. One consistent set of crisp thin outline icons. Green active states, neutral pending states, text labels together with colors. The memorable design is the clear four-step acquisition timeline, with everything else quiet and highly usable.\n\nPAGE TITLE AND CHROME:\nSmall iOS-like 9:41 status bar, signal/Wi-Fi/battery, clean ivory top app bar with minimal exchange-arrows mark and 易物 ERP at left, message icon and simple circular 运 avatar at right.\nBelow a back chevron and title 收购验收, at right a small muted badge 示例数据. Subheading 核实资料与实物验收分别记录.\nA compact thin-divided metadata row showing 批次 十月好物收购 and source 新增发行. Do not enlarge it into a hero card.\n\nMAIN TASK:\nA clean main white task panel, enough breathing room, clearly aligned.\nTop row 任务 #A1028 and readable pale sage status 待实物验收.\nProduct row with a small elegant realistic thumbnail of a cream ceramic pour-over filter beside a clear glass coffee jug, title 手冲咖啡套装, secondary 数量 2 件 and 货主 陈＊＊.\nA thin divider, then strong confirmed quote, label 已确认收购总价, amount 300 易货额; do not put ¥ before 300. At right a small quiet label 待入库 2 件. No cash payment or conversion controls.\n\nPROCESS:\nSection heading 处理进度, no giant step-number labels.\nFour evenly spaced steps connected with a thin line and readable labels: 资料核实, 货主确认, 实物验收, 入库发放.\nFirst two steps show small solid forest-green check circles, third is the active outlined green circle, fourth is neutral pending. All four labels must fit horizontally and stay legible, no clipping. This is process status, not four extra approvals.\n\nACCEPTANCE FORM:\nHeading 实物验收 with one sentence 请核对实际收货情况.\nTwo clear full-width check rows, each with a square checkbox and both readable labels and values:\nchecked 收货数量, value 2 件，与确认数量一致.\nchecked 成色与功能, value 与申报说明一致.\nBelow a properly labeled shallow textarea 验收备注（选填）, visible placeholder 可记录外观、配件及验收情况. Keep placeholder text moderate gray and large enough to read, not tiny.\nUse simple white-space grouping and dividers, not more cards.\n\nBOTTOM ACTION:\nA focused fixed action area ABOVE the bottom navigation. A small summary row 本次入库 2 件 at left and 待发放 300 易货额 at right.\nExactly ONE prominent full-width deep forest-green primary button labeled 确认入库并发放.\nA short readable helper line 验收通过并入库后，向货主发放易货额.\nThe button, helper and all four rounded corners of the content must be entirely visible. Leave at least 24 physical image pixels of ivory clearance above the fixed bottom navigation. The action bar must not cover the textarea or any input. Fit all content with efficient spacing rather than shrinking fonts or cutting the bottom.\n\nBOTTOM NAVIGATION:\nThe same five tab labels 工作台, 收购, 自营订单, 配置, 运营, with consistent thin line icons and 收购 selected forest green. Reserve safe-area space and keep labels horizontally readable. No extra tabs.\n\nUSER BUSINESS RULES TAKE PRECEDENCE:\nThis is the authorized ERP employee's acquisition work screen, not a consumer shopping page. Real physical acceptance must happen before inventory intake and before giving the owner barter credit. Materials verification is a distinct previous step; no instant issuance at quotation. No cash recharge, no credit-to-cash exchange, no invented risk scores, blockchain or extra approval layer. 300 易货额 and 2 件 are sample UI data only. The underlying platform fee/rate/limit/time settings stay in ERP; this screen does not hardcode new prices or rules. This is only a static visual proposal, not a claim of implemented or verified interactive behavior.\nDeliver an exceptionally polished, realistic, accessible-looking Chinese mobile ERP screen that a platform warehouse operator can understand immediately."
+}

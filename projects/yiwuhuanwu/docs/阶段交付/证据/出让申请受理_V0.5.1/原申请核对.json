@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-10-27T11:34:55.833349+00:00",
+  "database": "data/forms-preview-0.3.1.sqlite",
+  "backup": "data/出让申请受理修复前_20261027",
+  "preview": "http://localhost:3012/erp/preview#offer-applications",
+  "application": {
+    "id": 8,
+    "user_id": 4,
+    "title": "54564654654",
+    "status": "acquired",
+    "acquisition_id": 1,
+    "acquisition_status": "completed",
+    "price": 13200,
+    "product_id": 9,
+    "spent": 13200
+  },
+  "pending_applications": 1,
+  "note": "核对只读取真实记录；受理与报价等状态按用户在页面中的实际操作更新。自动测试使用隔离内存库。",
+  "final_checked_at": "2026-10-27T11:36:58.947268+00:00",
+  "issuance_ledger": [
+    {
+      "id": 85,
+      "user_id": 4,
+      "asset": "credit",
+      "amount": 13200,
+      "kind": "acquisition_issue",
+      "ref": "1",
+      "created_at": "2026-10-27T11:31:40.440Z"
+    }
+  ]
+}

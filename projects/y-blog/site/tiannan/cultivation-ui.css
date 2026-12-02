@@ -1,0 +1,42 @@
+@font-face{font-family:"Tiannan Kai";src:url('assets/fonts/tiannan-kai-ui.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+:root{--font-ancient:"Tiannan Kai","AR PL UKai CN","KaiTi","STKaiti",serif;--font-reading:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+
+/* The scenery is the target; never paint a yellow rectangle over the object. */
+.env-viewport .object-hotspot,.env-viewport .object-hotspot:hover,.env-viewport .object-hotspot:focus-visible,.env-viewport .object-hotspot[aria-pressed=true]{outline:0!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+.env-object-caption{font-family:var(--font-ancient);font-size:18px;letter-spacing:.12em;padding:5px 24px;color:#f0dfb3;background:radial-gradient(ellipse,#131a17b8,transparent 75%);text-shadow:0 2px 7px #000}
+
+/* A dark engraved realm slip, without bottle, arrow, or pointed speech tail. */
+#map-tooltip{width:240px;padding:21px 22px 0;border:1px solid #9f8856b3;border-radius:2px;background:url('assets/fanren-ui/cloud-scroll.svg') right bottom/240px 96px no-repeat,radial-gradient(ellipse at 12% 0,#6a765c29,transparent 76%),linear-gradient(145deg,#242a22,#1d211b);box-shadow:0 12px 30px #050a085e,inset 0 0 0 4px #b6a3730c,inset 0 0 0 5px #b6a3731c}
+#map-tooltip::before{inset:5px;border-color:#9d8b5c4d;background:url('assets/fanren-ui/corner-tl.svg') left top/31px 31px no-repeat,url('assets/fanren-ui/corner-br.svg') right bottom/31px 31px no-repeat}
+#map-tooltip::after{content:none!important;display:none!important}
+.map-tip-heading{gap:16px}
+#tooltip-name{font-family:var(--font-ancient);font-size:31px;line-height:1.4;font-weight:400;letter-spacing:.08em;color:#e8d4a4;text-shadow:0 1px 1px #0d1511}
+#tooltip-label{font-family:var(--font-ancient);font-size:17px;line-height:1.1;letter-spacing:.04em;padding:7px 7px;border:1px solid #9f885577;color:#c8c2a0;background:linear-gradient(135deg,#48544655,#20372e2b);box-shadow:inset 0 0 0 2px #9c865114}
+.map-tip-footer{justify-content:center;position:relative;margin-top:14px;padding:15px 0 16px;border:0;font-family:var(--font-ancient);font-size:16px;line-height:1.3;letter-spacing:.22em;color:#c4b68f;background:url('assets/fanren-ui/cultivation-divider.svg') center top/100% 14px no-repeat}
+
+/* Environment-specific lacquer and inlaid bronze frame. */
+.env-reader-overlay[data-realm=anying]{--realm-panel-art:url('assets/immersive/anying-clean.png')}
+.env-reader-overlay[data-realm=tiantian]{--realm-panel-art:url('assets/immersive/tiantian-clean.png')}
+.env-reader-overlay[data-realm=huayi]{--realm-panel-art:url('assets/immersive/huayi-clean.png')}
+.env-reader-overlay[data-realm=linglong]{--realm-panel-art:url('assets/immersive/linglong-clean.png')}
+.env-reader-overlay[data-realm=guiling]{--realm-panel-art:url('assets/immersive/guiling.png')}
+.env-reader-overlay[data-realm=yuling]{--realm-panel-art:url('assets/immersive/yuling-clean.png')}
+.env-reader-overlay[data-realm=moyan]{--realm-panel-art:url('assets/immersive/moyan.png')}
+.env-reader-overlay[data-realm=luoyun]{--realm-panel-art:url('assets/immersive/luoyun.png')}
+.env-reader-overlay[data-realm=gujian]{--realm-panel-art:url('assets/immersive/gujian.png')}
+.env-reader-overlay[data-realm=haoran]{--realm-panel-art:url('assets/immersive/haoran.png')}
+.env-reader-overlay .env-reader-book,.instrument-music-dialog .instrument-music-window{border:1px solid #a08753a3;border-radius:3px;box-shadow:0 24px 80px #020907b3,inset 0 0 0 4px #24261c,inset 0 0 0 5px #b19a6240}
+.env-reader-overlay .env-reader-book::after,.instrument-music-dialog .instrument-music-window::after{inset:3px;background:url('assets/fanren-ui/cultivation-corners.svg') center/100% 100% no-repeat;opacity:.92}
+.env-reader-overlay .env-reader-header{min-height:88px;padding:17px 56px;border-bottom:1px solid #a890574f;background:linear-gradient(90deg,#17231bf5,#1d2c22e8 45%,#20261bdd),var(--realm-panel-art) 50% 48%/cover;box-shadow:inset 0 -4px 0 #b79a5020,inset 0 3px 0 #d6ba7421}
+.env-reader-overlay .env-reader-header h2{font-family:var(--font-ancient);font-size:28px;font-weight:400;letter-spacing:.1em;padding-left:45px;color:#e7d4a4}
+.env-reader-overlay .env-reader-header h2::before{width:30px;height:38px;filter:drop-shadow(0 2px 4px #0007)}
+.env-reader-overlay .env-reader-close{font-family:var(--font-ancient);font-size:17px;padding:8px 14px;border:1px solid #a78c4b55;border-radius:2px;background:linear-gradient(#55634a20,#14251a50);box-shadow:inset 0 0 0 2px #a78c4b10;color:#d4c09a}
+.env-reader-overlay .env-reader-close:hover{border-color:#d1b47199;background:#41544166;color:#f4dfb1}
+.env-reader-overlay .reader-world.env-world{background-image:url('assets/fanren-ui/cloud-scroll.svg'),radial-gradient(ellipse at 0 0,#6c755516,transparent 70%);background-position:right bottom,center;background-size:420px 168px,auto;background-repeat:no-repeat}
+.env-reader-overlay .reader-world :is(button,[role=button]){font-family:var(--font-ancient)!important}
+.env-reader-overlay .reader-world :is(h2,h3){font-family:var(--font-ancient);font-weight:400}
+.instrument-music-dialog .music-window-header h2{font-family:var(--font-ancient);font-size:30px;font-weight:400;letter-spacing:.12em}
+#nav-place{font-family:var(--font-ancient);font-size:21px}
+#return-map,#replay-flight{font-family:var(--font-ancient);font-size:16px}
+@media(max-width:700px){.env-reader-overlay .env-reader-header{min-height:76px;padding:13px 22px;gap:8px}.env-reader-overlay .env-reader-header h2{font-size:23px;letter-spacing:.03em;padding-left:31px}.env-reader-overlay .env-reader-header h2::before{width:23px;height:29px}.env-reader-overlay .env-reader-close{font-size:15px;padding:7px 10px}.env-reader-overlay .reader-world.env-world{background-size:300px 120px,auto}}
+@media(max-width:650px){#map-tooltip{width:228px;padding:19px 20px 0}#tooltip-name{font-size:29px}#tooltip-label{font-size:16px}.map-tip-footer{font-size:15px;padding:14px 0}.env-object-caption{font-size:16px}}

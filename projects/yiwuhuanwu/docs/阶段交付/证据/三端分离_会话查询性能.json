@@ -1,0 +1,34 @@
+{
+  "scope": "本机 Node.js 24 + SQLite 独立内存库，10万条合成会话；按实际服务每次 prepare + get 测量数据库查询，不包括密码验证、网络和浏览器。不是生产容量或登录接口并发承诺。",
+  "session_rows": 100000,
+  "plan": [
+    {
+      "id": 4,
+      "parent": 0,
+      "notused": 47,
+      "detail": "SEARCH t USING INDEX sqlite_autoindex_sessions_1 (token=?)"
+    },
+    {
+      "id": 15,
+      "parent": 0,
+      "notused": 45,
+      "detail": "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+    }
+  ],
+  "results": [
+    {
+      "name": "本端有效会话",
+      "iterations": 2000,
+      "returned_rows": 1,
+      "median_ms": 0.0126,
+      "p95_ms": 0.0144
+    },
+    {
+      "name": "其他端令牌拒绝",
+      "iterations": 2000,
+      "returned_rows": 0,
+      "median_ms": 0.0093,
+      "p95_ms": 0.0115
+    }
+  ]
+}

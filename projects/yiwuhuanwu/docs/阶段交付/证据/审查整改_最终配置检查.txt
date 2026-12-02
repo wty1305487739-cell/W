@@ -1,0 +1,198 @@
+Browser tab: 7, Title: "易物 · 让好物循环", URL: "http://localhost:3002/erp#settings".
+1 AXWebArea 易物 · 让好物循环, URL: localhost:3002/erp#settings
+	2 container app
+		3 container
+			4 link Description: ⇄ 易物 GOOD THINGS, AGAIN., Value: localhost:3002/erp
+			5 link Description: 客户端, Value: localhost:3002/client
+			6 button 站内信
+			7 button 规则与帮助
+			8 button 平台运营
+		9 text 本地体验环境 · 余额及商品为示例数据
+		10 link Description: ERP ↗, Value: localhost:3002/erp
+		11 container
+			12 heading 业务配置, Value: 2
+				13 text 业务配置
+			14 text 参数修改后按新规则执行，历史订单保留下单时的计费规则；比例填小数，例如 0.1 = 10%
+			15 heading 商品与收购, Value: 3
+				16 text 商品与收购
+			17 checkbox (settable, integer) Description: 商品上架审核, Value: 0
+			18 container
+				19 text 平台商品售价 / 收购价
+				20 stepper (settable, float) 平台商品售价 / 收购价, Value: 0.5
+			21 container
+				22 text 平台收购物品交接指引
+				23 text field (settable) 平台收购物品交接指引
+			24 heading 费用与结算, Value: 3
+				25 text 费用与结算
+			26 container
+				27 text 订单服务费方式
+				28 pop up button (collapsed, settable) 订单服务费方式, Value: 固定金额, Secondary Actions: Expand
+					29 menu
+						30 (selected) 固定金额
+						31 比例
+			32 container
+				33 text 服务费：固定元 / 比例
+				34 stepper (settable, integer) 服务费：固定元 / 比例, Value: 2
+			35 container
+				36 text 易货额转让手续费方式
+				37 pop up button (collapsed, settable) 易货额转让手续费方式, Value: 固定金额, Secondary Actions: Expand
+					38 menu
+						39 (selected) 固定金额
+						40 比例
+			41 container
+				42 text 转让手续费：固定元 / 比例
+				43 stepper (settable, integer) 转让手续费：固定元 / 比例, Value: 0
+			44 container
+				45 text 佣金结算等待天数
+				46 stepper (settable, integer) 佣金结算等待天数, Value: 0
+			47 container
+				48 text 现金转账每月累计上限元（0不限）
+				49 stepper (settable, integer) 现金转账每月累计上限元（0不限）, Value: 0
+			50 container
+				51 text 易货额转让每月累计上限（0不限）
+				52 stepper (settable, integer) 易货额转让每月累计上限（0不限）, Value: 0
+			53 container
+				54 text 收货后商家结算等待天数
+				55 stepper (settable, integer) 收货后商家结算等待天数, Value: 0
+			56 container
+				57 text 现金转账手续费方式
+				58 pop up button (collapsed, settable) 现金转账手续费方式, Value: 固定金额, Secondary Actions: Expand
+					59 menu
+						60 (selected) 固定金额
+						61 比例
+			62 container
+				63 text 现金转账手续费：固定元/比例
+				64 stepper (settable, integer) 现金转账手续费：固定元/比例, Value: 0
+			65 container
+				66 text 现金转账每日累计上限元（0不限）
+				67 stepper (settable, integer) 现金转账每日累计上限元（0不限）, Value: 0
+			68 container
+				69 text 易货额转让每日累计上限（0不限）
+				70 stepper (settable, integer) 易货额转让每日累计上限（0不限）, Value: 0
+			71 heading 分销与签到, Value: 3
+				72 text 分销与签到
+			73 container
+				74 text 一级佣金比例
+				75 stepper (settable, float) 一级佣金比例, Value: 0.10000000149011612, Details: 0.1
+			76 container
+				77 text 二级佣金比例
+				78 stepper (settable, float) 二级佣金比例, Value: 0.05000000074505806, Details: 0.05
+			79 container
+				80 text 每日签到奖励易货额
+				81 stepper (settable, integer) 每日签到奖励易货额, Value: 5
+			82 checkbox (settable, integer) Description: 创客预留开关（不限制分销）, Value: 0
+			83 container
+				84 text 直属用户易货额统计
+				85 pop up button (collapsed, settable) 直属用户易货额统计, Value: 当前余额, Secondary Actions: Expand
+					86 menu
+						87 (selected) 当前余额
+						88 累计获取
+			89 container
+				90 text 参与计佣的订单手续费项目
+				91 pop up button (collapsed, settable) 参与计佣的订单手续费项目, Value: 实收订单服务费, Secondary Actions: Expand
+					92 menu
+						93 (selected) 实收订单服务费
+						94 不参与计佣
+			95 heading 订单与退款, Value: 3
+				96 text 订单与退款
+			97 checkbox (settable, integer) Description: 启用一单限制, Value: 0
+			98 container
+				99 text 一单限制范围
+				100 pop up button (collapsed, settable) 一单限制范围, Value: 全平台, Secondary Actions: Expand
+					101 menu
+						102 (selected) 全平台
+						103 同一商家
+						104 同一商品
+			105 container
+				106 text 一单限制时段
+				107 pop up button (collapsed, settable) 一单限制时段, Value: 当前有效订单, Secondary Actions: Expand
+					108 menu
+						109 (selected) 当前有效订单
+						110 北京时间当日
+						111 全部时间
+			112 container
+				113 text 占用限制的订单状态（逗号分隔）
+				114 text field (settable) 占用限制的订单状态（逗号分隔）, Value: paid,shipped
+			115 container
+				116 text 退款处理超时小时数
+				117 stepper (settable, integer) 退款处理超时小时数, Value: 48
+			118 checkbox (settable, integer) Description: 默认退还运费, Value: 1
+			119 checkbox (settable, integer) Description: 默认退还服务费, Value: 1
+			120 container
+				121 text 退款超时计时起点
+				122 pop up button (collapsed, settable) 退款超时计时起点, Value: 退款申请提交, Secondary Actions: Expand
+					123 menu
+						124 (selected) 退款申请提交
+						125 审核完成
+			126 container
+				127 text 退款超时结束节点
+				128 pop up button (collapsed, settable) 退款超时结束节点, Value: 退款结束, Secondary Actions: Expand
+					129 menu
+						130 审核完成
+						131 (selected) 退款结束
+			132 container
+				133 text 未付款订单关闭分钟数
+				134 stepper (settable, integer) 未付款订单关闭分钟数, Value: 30
+			135 container
+				136 text 发货后自动收货天数（0关闭）
+				137 stepper (settable, integer) 发货后自动收货天数（0关闭）, Value: 7
+			138 container
+				139 text 平台自营商品退货地址与联系人
+				140 text field (settable) 平台自营商品退货地址与联系人
+			141 heading 提现, Value: 3
+				142 text 提现
+			143 container
+				144 text 最低提现金额（元）
+				145 stepper (settable, integer) 最低提现金额（元）, Value: 1
+			146 container
+				147 text 单笔提现上限（元）
+				148 stepper (settable, integer) 单笔提现上限（元）, Value: 5000
+			149 container
+				150 text 提现手续费方式
+				151 pop up button (collapsed, settable) 提现手续费方式, Value: 固定金额, Secondary Actions: Expand
+					152 menu
+						153 (selected) 固定金额
+						154 比例
+			155 container
+				156 text 提现手续费：固定元/比例
+				157 stepper (settable, integer) 提现手续费：固定元/比例, Value: 0
+			158 container
+				159 text 提现每日累计上限元（0不限）
+				160 stepper (settable, integer) 提现每日累计上限元（0不限）, Value: 0
+			161 container
+				162 text 提现每月累计上限元（0不限）
+				163 stepper (settable, integer) 提现每月累计上限元（0不限）, Value: 0
+			164 container
+				165 text 提现预计处理小时数
+				166 stepper (settable, integer) 提现预计处理小时数, Value: 48
+			167 heading 公开与帮助, Value: 3
+				168 text 公开与帮助
+			169 container
+				170 text 退款订单公开展示
+				171 pop up button (collapsed, settable) 退款订单公开展示, Value: 退款后净额, Secondary Actions: Expand
+					172 menu
+						173 (selected) 退款后净额
+						174 退款后隐藏
+						175 原始成交金额
+			176 container
+				177 text 平台名称
+				178 text field (settable) 平台名称, Value: 易物
+			179 container
+				180 text 平台Logo图片路径
+				181 text field (settable) 平台Logo图片路径
+			182 container
+				183 text ICP备案号
+				184 text field (settable) ICP备案号
+			185 container
+				186 text 客服及账号找回联系方式
+				187 text field (settable) 客服及账号找回联系方式
+			188 button 保存业务配置
+		189 container
+			190 link Description: 概览, Value: localhost:3002/erp#dashboard
+			191 link Description: 收购, Value: localhost:3002/erp#acquisitions
+			192 link Description: 自营订单, Value: localhost:3002/erp#orders
+			193 link Description: 配置, Value: localhost:3002/erp#settings
+			194 link Description: 运营, Value: localhost:3002/erp#operations
+	195 text 操作成功
+
+The focused UI element is 1 AXWebArea 易物 · 让好物循环, URL: localhost:3002/erp#settings

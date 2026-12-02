@@ -1,0 +1,9 @@
+[Unit]
+Description=Check Zhenzhu relay, certificate, and storage
+After=zhenzhu-relay.service zhenzhu-relay-edge.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/zhenzhu-relay/health-check.sh
+PrivateTmp=true
+NoNewPrivileges=true

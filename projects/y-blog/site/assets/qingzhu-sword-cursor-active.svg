@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="jade" x1="-2" y1="12" x2="2" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0ffcf"/>
+      <stop offset=".43" stop-color="#a6efb2"/>
+      <stop offset=".55" stop-color="#43b27c"/>
+      <stop offset="1" stop-color="#22714c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="-6" y1="27" x2="6" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff7c5"/>
+      <stop offset=".5" stop-color="#e9cf87"/>
+      <stop offset="1" stop-color="#af8c43"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 4) rotate(-45)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Matching geometry and hotspot keep interaction targets precise. -->
+    <path d="M0 0 2.15 5.4v21.2h-4.3V5.4Z" fill="url(#jade)" stroke="#123b2e" stroke-width="1.7"/>
+    <path d="M0 0 2.15 5.4v21.2h-4.3V5.4Z" stroke="#f4dfa0" stroke-width=".65"/>
+    <path d="M0 4.5v21" stroke="#fff5cb" stroke-width=".8"/>
+    <path d="m.7 6 1.1 1.7v17.1" stroke="#f5ffe5" stroke-width=".55" opacity=".9"/>
+    <path d="M-1.75 28h3.5v10.5h-3.5Z" fill="#3d9e68" stroke="#173c2b" stroke-width="1.5"/>
+    <path d="M-1.75 28h3.5v10.5h-3.5Z" stroke="#ead08b" stroke-width=".65"/>
+    <path d="M-1.9 31.2h3.8m-3.8 3.5h3.8" stroke="#f9e3ab" stroke-width=".85"/>
+    <path d="M-.7 29.2v8.3" stroke="#c3eaaa" stroke-width=".6"/>
+    <ellipse cx="0" cy="27.1" rx="5.7" ry="1.65" fill="url(#gold)" stroke="#29482e" stroke-width="1.2"/>
+    <path d="M-4.5 26.7h9" stroke="#fffad8" stroke-width=".65"/>
+    <path d="m-1.7 38.1-1 2.5 2.7.8 2.7-.8-1-2.5Z" fill="#62a96b" stroke="#20432f" stroke-width="1.2"/>
+    <path d="m-1.8 40.1 1.8.5 1.8-.5" stroke="#ead28f" stroke-width=".75"/>
+  </g>
+</svg>

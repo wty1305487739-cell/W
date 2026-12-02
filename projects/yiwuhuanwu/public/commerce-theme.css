@@ -1,0 +1,317 @@
+/* 京东参考图的红白视觉覆盖。只调整主题，不改变三端业务布局和状态含义。 */
+body.commerce-theme{
+  --commerce-red:#ff1022;
+  --commerce-red-strong:#d90920;
+  --commerce-red-soft:#fff0f2;
+  --commerce-page:#f5f6fa;
+  --commerce-ink:#202124;
+  --commerce-muted:#626670;
+  --commerce-line:#e9eaf0;
+  --green:var(--commerce-red-strong);
+  --dark:#202124;
+  --light:var(--commerce-red-soft);
+  --paper:var(--commerce-page);
+  --ink:var(--commerce-ink);
+  --muted:var(--commerce-muted);
+  --line:var(--commerce-line);
+  --v3-forest:var(--commerce-red);
+  --v3-deep:var(--commerce-red);
+  --v3-lime:#ffe4e8;
+  --v3-ink:var(--commerce-ink);
+  --v3-muted:var(--commerce-muted);
+  --v3-bg:var(--commerce-page);
+  --v3-line:var(--commerce-line);
+  --glass-surface:#fff;
+  --glass-edge:var(--commerce-line);
+  --glass-shadow:0 2px 10px #20212404;
+  background:var(--commerce-page);
+  background-attachment:scroll;
+  color:var(--commerce-ink);
+  color-scheme:light;
+}
+body.commerce-theme :is(h1,h2,h3,h4){color:var(--commerce-ink)}
+body.commerce-theme :is(.shell,.v3-market,.v3-market-body,.v3-merchant-body,.design-product,.design-product-info,.design-checkout,.erp-main,.erp-content){background:transparent!important}
+body.commerce-theme :is(.card,.product-card,.member-rows,.member-shortcuts,.design-member-orders,.design-order-card,.design-acquisition-card,.offer-form-card,.v3-merchant-income,.v3-shipment,.design-good,.v3-good,.v3-feature,.auth-card,.erp-table-panel,.erp-task-detail,.erp-metric,.message-card,.message-empty){
+  background:#fff;
+  border-color:var(--commerce-line);
+  box-shadow:0 2px 10px #20212404;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+body.commerce-theme :is(.topbar,.design-top-title,.offer-page-header,.erp-topbar){background:#fff;border-color:var(--commerce-line);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme :is(.brand,.brand-mark,.v3-logo svg,.icon-btn,.user-chip,.design-top-title button,.offer-page-header>a){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.brand-mark,.app-merchant .brand-mark,.app-erp .brand-mark){background:transparent}
+body.commerce-theme :is(.icon-btn,.user-chip){background:#fff;border-color:var(--commerce-line);box-shadow:none}
+body.commerce-theme .topbar .user-chip{color:var(--commerce-red-strong)}
+body.commerce-theme :is(.bottom-nav,.v3-mobile .bottom-nav){background:#fff;border-color:var(--commerce-line);box-shadow:0 -2px 12px #20212404;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme :is(.nav-link,.v3-mobile .nav-link){color:#737780}
+body.commerce-theme :is(.nav-link.active,.v3-mobile .nav-link.active){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.nav-link.active svg,.v3-mobile .nav-link.active svg){background:transparent;box-shadow:none}
+body.commerce-theme :is(.primary,.auth-submit,.v3-lime,.work-primary,.work-detail-actions .work-primary){background:var(--commerce-red)!important;border-color:var(--commerce-red)!important;color:#fff!important;box-shadow:none}
+body.commerce-theme :is(.primary,.auth-submit,.v3-lime,.work-primary,.work-detail-actions .work-primary):hover:enabled{background:var(--commerce-red-strong)!important;border-color:var(--commerce-red-strong)!important}
+body.commerce-theme :is(.secondary,.erp-desktop .secondary){background:#fff;border-color:#f1bfc6;color:var(--commerce-red-strong);box-shadow:none}
+body.commerce-theme .secondary:hover:enabled{background:var(--commerce-red-soft);border-color:#ea99a5}
+body.commerce-theme :is(.text-button,.erp-desktop .text-button){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.primary,.auth-submit,.v3-lime,.work-primary):disabled{background:#e7e8ed!important;border-color:#e7e8ed!important;color:#717681!important;opacity:1}
+body.commerce-theme :where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--commerce-red-strong);outline-offset:3px}
+body.commerce-theme :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background-color:#fff;border-color:#dfe1e8;color:var(--commerce-ink)}
+body.commerce-theme :is(input,textarea)::placeholder{color:#8c9098}
+body.commerce-theme :is(input,select,textarea):disabled{background:#f3f4f7;color:#8b8e97}
+body.commerce-theme :is(input[type=checkbox],input[type=radio]){accent-color:var(--commerce-red)}
+body.commerce-theme :is(label,.card p,.design-description,.design-description-block p,.design-address p,.design-checkout-item p,.design-order-card p){color:var(--commerce-muted)}
+body.commerce-theme :is(.hint,.page-intro p,.design-rules,.design-withdraw-status,.design-back,.member-page-top>a,.member-group h2,.member-identity-main small,.member-row-copy small,.member-row-value,.member-footnote){color:var(--commerce-muted)}
+body.commerce-theme :is(.tab,.design-categories button,.design-setting-tabs button,.offer-mode-picker a,.direct-sales-nav a){background:#fff;border-color:var(--commerce-line);color:#4f535d}
+body.commerce-theme :is(.tab.active,.design-categories .active,.design-setting-tabs button.active,.offer-mode-picker a.active,.direct-sales-nav a[aria-current]){background:var(--commerce-red);border-color:var(--commerce-red);color:#fff}
+body.commerce-theme :is(.tabs,.design-tabs,.design-order-counts,.acquisition-sections,.design-segments){border-color:var(--commerce-line);background:transparent}
+body.commerce-theme :is(.design-tabs button,.design-order-counts span,.acquisition-sections a,.design-segments span){color:var(--commerce-muted)}
+body.commerce-theme :is(.design-tabs .active,.acquisition-sections a.active){color:var(--commerce-red-strong);background:#fff}
+body.commerce-theme .design-tabs .active:after{background:var(--commerce-red)}
+body.commerce-theme .acquisition-sections b{background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+body.commerce-theme .design-segments input:checked+span{background:var(--commerce-red);color:#fff}
+body.commerce-theme :is(.price,.design-price,.design-good-price>div,.design-paybar b,.design-paybar strong,.offer-application-card .design-acquisition-main>p>strong){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.condition-tag,.product-badge,.pill,.member-cert-tag){background:#f2f3f6;border-color:var(--commerce-line);color:#626670}
+body.commerce-theme :is(.photo-empty,.offer-photo-preview,.reference-photo){background:#f1f2f6;color:#838792}
+body.commerce-theme :is(.design-description-block,.design-address,.design-fees #order-quote>section,.design-input-unit,.design-input-unit button,.design-setting-notice,.design-task-strip,.code){background:#f7f8fa;border-color:var(--commerce-line);color:#555b66;box-shadow:none}
+body.commerce-theme :is(.design-detail-lines>div,.design-recipient,.design-order-fees,.design-order-fees>span+span,.design-input-unit button:first-child,.design-input-unit button:last-child,.member-row+.member-row,.member-ledger-row+.member-ledger-row){border-color:var(--commerce-line)}
+body.commerce-theme :is(.design-paybar,.offer-page-submit,.design-settings-save){background:#fff;border-color:var(--commerce-line);box-shadow:0 -2px 10px #20212404;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme :is(.design-paybar span,.design-paybar small,.design-item-bottom>span,.design-detail-lines>div,.design-seller,.design-setting-field,.design-setting-field label,.design-input-unit>span){color:var(--commerce-muted)}
+body.commerce-theme .design-payment-choice>span{background:#fff;border-color:#dfe1e8;color:#555b66}
+body.commerce-theme .design-payment-choice input:checked+span{background:var(--commerce-red-soft);border-color:var(--commerce-red);color:var(--commerce-red-strong)}
+body.commerce-theme :is(.design-seller>span,.design-round-arrow,.v3-round-arrow){background:var(--commerce-red);color:#fff}
+body.commerce-theme :is(.notice,.demo-note,.auth-channel-note,.design-address-note,.offer-draft-note){background:#fff8eb;border-color:#f2dfbe;color:#806029;box-shadow:none}
+
+/* 账号和钱包：白卡加少量淡粉，账户数字与操作保持清晰。 */
+body.commerce-theme :is(.member-wallet,.design-member .member-wallet,.balance-card,.balance-card.cash){background:linear-gradient(120deg,#fff 35%,#fff2f4);border:1px solid #f5dce1;color:var(--commerce-ink);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme .member-wallet:after{border-color:#ff102208}
+body.commerce-theme :is(.member-wallet-top h2,.design-member .member-wallet-top h2){color:var(--commerce-ink)}
+body.commerce-theme :is(.member-wallet-top>a,.member-cash small,.member-wallet-bottom small,.member-reserved,.balance-card small,.balance-card.cash small,.design-member-balances small){color:var(--commerce-muted)}
+body.commerce-theme :is(.member-cash strong,.member-wallet-bottom strong,.design-member-balances strong,.balance-number){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.member-wallet-bottom,.member-wallet-bottom>div+div,.design-member-balances>div+div,.design-pending-cash){border-color:#f1dce0}
+body.commerce-theme .design-pending-cash{color:#585d66;background:transparent}
+body.commerce-theme .design-pending-cash strong{color:var(--commerce-red-strong)}
+body.commerce-theme :is(.member-withdraw,.member-photo,.member-signin){background:var(--commerce-red-soft);border-color:#f5dce1;color:var(--commerce-red-strong)}
+body.commerce-theme :is(.member-avatar,.design-member .member-avatar){background:#fff0f2;border-color:#f5dce1;color:var(--commerce-red-strong);box-shadow:none}
+body.commerce-theme :is(.member-shortcuts,.design-member .member-shortcuts){background:#fff;border-color:var(--commerce-line);box-shadow:none}
+body.commerce-theme :is(.member-shortcuts>button,.member-shortcuts>a,.design-member .member-shortcuts>button,.design-member .member-shortcuts span,.design-member-orders button,.design-member-orders svg,.member-row,.member-row-icon,.design-member .member-row-icon){color:var(--commerce-ink)}
+body.commerce-theme :is(.member-shortcuts>button,.member-shortcuts>a):hover{background:#fff5f6}
+body.commerce-theme .design-member .member-shortcuts>button+button{border-color:var(--commerce-line)}
+body.commerce-theme :is(.design-member-orders header>a,.member-group-heading>a,.member-chevron){color:#777c86}
+body.commerce-theme :is(.member-logout,.design-member .member-logout,.member-heading .member-logout-top){background:#fff!important;border-color:var(--commerce-line);color:#555b66}
+
+/* 商家及发布页保留原有内容层级，移除深绿大底。 */
+body.commerce-theme :is(.v3-discover,.v3-merchant-head){background:#fff;color:var(--commerce-ink);border-color:var(--commerce-line);box-shadow:none}
+body.commerce-theme :is(.v3-discover,.v3-merchant-head):after{background:none;border:0}
+body.commerce-theme :is(.v3-discover h1,.v3-shop-title h1,.v3-shop-title p,.v3-brand-row small){color:var(--commerce-ink)}
+body.commerce-theme :is(.v3-search,.design-search){background:#fff;border:2px solid var(--commerce-red);box-shadow:none;color:var(--commerce-red-strong)}
+body.commerce-theme :is(.v3-search button,.design-search button){background:var(--commerce-red);color:#fff}
+body.commerce-theme .design-search>svg{color:#777c86}
+body.commerce-theme :is(.v3-discover .v3-categories button,.v3-categories button){color:#555b66}
+body.commerce-theme :is(.v3-discover .v3-categories button.active,.v3-categories button.active){color:var(--commerce-red-strong)}
+body.commerce-theme .v3-categories button:after{background:var(--commerce-red)}
+body.commerce-theme .v3-discover .v3-categories button:focus-visible{outline-color:var(--commerce-red-strong)}
+body.commerce-theme :is(.v3-subcategory,.v3-merchant-todos){background:#fff;color:#555b66}
+body.commerce-theme .v3-merchant-head .v3-brand small{border-color:#f0c6cd;color:var(--commerce-red-strong)}
+body.commerce-theme .v3-merchant-todos button{color:#555b66}
+body.commerce-theme .v3-merchant-todos button+button:before{background:var(--commerce-line)}
+body.commerce-theme .v3-merchant-todos button.active{background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+body.commerce-theme :is(.v3-shipment header,.v3-shipment-product,.v3-shipment-row,.v3-merchant-income>div+div,.v3-merchant-income footer){border-color:var(--commerce-line)}
+body.commerce-theme :is(.v3-shipment footer a,.v3-shipment-row>span,.v3-merchant-income>div>span,.v3-shipment-product p,.v3-shipment-row p){color:var(--commerce-muted)}
+body.commerce-theme :is(.v3-merchant-income strong,.v3-shipment-product b,.v3-shipment-row strong){color:var(--commerce-ink)}
+body.commerce-theme :is(.design-overview,.design-batch,.merchant-task-hero,.offer-page-intro){background:linear-gradient(120deg,#fff,#fff0f2);border:1px solid #f5dce1;color:var(--commerce-ink);box-shadow:none}
+body.commerce-theme :is(.design-overview h2,.design-batch h2,.merchant-task-hero h2,.offer-page-intro h2,.merchant-task-hero button){color:var(--commerce-ink)}
+body.commerce-theme :is(.design-overview>div:first-child>a,.design-overview small,.design-batch small,.design-batch>div:first-child>span,.design-batch-controls button,.offer-page-intro p){color:var(--commerce-muted)}
+body.commerce-theme :is(.offer-page-intro>span,.design-task-strip>svg,.design-task-strip b){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.design-todos button>span,.design-menu-icon){background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+body.commerce-theme :is(.design-todos p,.design-todos button>svg,.offer-form-card label,.offer-form-card h2 small){color:var(--commerce-muted)}
+body.commerce-theme .offer-photo-input{background:#fafafa;border-color:#cfd2db}
+body.commerce-theme :is(.offer-photo-input>span,.offer-photo-input small){color:#777c86}
+body.commerce-theme .design-batch .badge{background:#fff;border-color:#d4e9da;color:#186d49}
+
+/* 登录、恢复与客服消息使用不透明白卡，输入和焦点保持可辨认。 */
+body.commerce-theme .auth-shell{background:var(--commerce-page)!important}
+body.commerce-theme .auth-page{--auth-deep:var(--commerce-red-strong);--auth-accent:#fff;--auth-line:var(--commerce-line);--auth-muted:var(--commerce-muted);background:transparent}
+body.commerce-theme :is(.auth-brand,.auth-card-title,.auth-heading>span){color:var(--commerce-red-strong)}
+body.commerce-theme .auth-brand>span{background:var(--commerce-red);color:#fff}
+body.commerce-theme .auth-heading h1{color:var(--commerce-ink)}
+body.commerce-theme :is(.auth-heading p,.auth-mobile-top,.auth-field,.auth-help-label,.auth-contact-panel>p,.auth-invite,.auth-footer,.auth-demo p,.auth-demo small,.auth-key-panel p,.auth-recovery p){color:var(--commerce-muted)}
+body.commerce-theme :is(.auth-card,.erp-login .auth-card){background:#fff;border-color:var(--commerce-line);box-shadow:0 4px 24px #20212405;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme .auth-mode-tabs>button{color:#737780}
+body.commerce-theme .auth-mode-tabs>button[aria-pressed=true]{color:var(--commerce-red-strong)}
+body.commerce-theme .auth-mode-tabs>button:after{background:var(--commerce-red)}
+body.commerce-theme .auth-input{background:#fff;border-color:#dfe1e8;box-shadow:none}
+body.commerce-theme .auth-input:focus-within{outline-color:var(--commerce-red-strong)}
+body.commerce-theme :is(.auth-key-panel textarea,.auth-recovery .auth-contact,.auth-contact-panel .auth-contact-value){background:#f7f8fa;border-color:#dfe1e8;color:var(--commerce-ink)}
+body.commerce-theme .auth-footer>span{background:#e6e8ee}
+body.commerce-theme .account-help-message{background:#f6f7fa;border-color:var(--commerce-line);color:var(--commerce-ink)}
+body.commerce-theme .account-help-message.from-admin{background:#fff4f5;border-color:#f6d8de}
+body.commerce-theme :is(.account-help-message small,.account-help-admin .eyebrow){color:var(--commerce-muted)}
+body.commerce-theme .account-help-admin th{background:#f7f8fa;color:#747984}
+body.commerce-theme :is(.account-help-admin th,.account-help-admin td){border-color:var(--commerce-line)}
+
+/* 我的消息：红色只表示当前分类和未读提示。 */
+body.commerce-theme :is(.message-eyebrow,.message-heading p,.message-bell small,.message-tools,.message-toggle,.message-meta,.message-content p,.message-content footer>span,.message-content .message-read,.message-empty p,.message-detail p){color:var(--commerce-muted)}
+body.commerce-theme .message-bell{background:#fff;border-color:var(--commerce-line);color:var(--commerce-red-strong);box-shadow:none}
+body.commerce-theme .message-tabs button{background:#fff;border-color:var(--commerce-line);color:#555b66}
+body.commerce-theme .message-tabs button.active{background:var(--commerce-red);border-color:var(--commerce-red);color:#fff;box-shadow:none}
+body.commerce-theme .message-toggle>span{background:#b8bbc4}
+body.commerce-theme .message-toggle.active>span{background:var(--commerce-red)}
+body.commerce-theme .message-card.is-unread{background:#fff;border-color:#f2c8cf;box-shadow:0 2px 10px #ff102204}
+body.commerce-theme .message-symbol{background:#f2f3f6;color:#626670}
+body.commerce-theme .message-symbol.product{background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+body.commerce-theme .message-content h2 i{background:var(--commerce-red)}
+body.commerce-theme :is(.message-content footer button,.message-refresh){color:var(--commerce-red-strong)}
+body.commerce-theme .message-content footer .message-read{color:var(--commerce-muted)}
+body.commerce-theme .message-empty>svg{color:#9b9faa}
+
+/* ERP 的导航与表格保持原尺寸，主题改为白色导航和浅红选中态。 */
+body.commerce-theme.erp-desktop .erp-sidebar{background:#fff;border-right:1px solid var(--commerce-line);box-shadow:2px 0 12px #20212403;color:#434853}
+body.commerce-theme .desktop-brand{color:var(--commerce-red-strong)}
+body.commerce-theme :is(.erp-brand-sub,.erp-nav-hint,.erp-sidebar nav small,.erp-sidebar footer small){color:#8b8f99}
+body.commerce-theme .erp-sidebar nav a{color:#555b66;border:1px solid transparent;box-shadow:none}
+body.commerce-theme .erp-sidebar nav a:hover{background:#f8f8fa;color:var(--commerce-ink)}
+body.commerce-theme.erp-desktop .erp-sidebar nav a.active{background:var(--commerce-red-soft);color:var(--commerce-red-strong);border-color:transparent;box-shadow:none}
+body.commerce-theme .erp-sidebar nav a.active:before{background:var(--commerce-red)}
+body.commerce-theme :is(.erp-sidebar footer a,.erp-sidebar footer>.text-button,.erp-sidebar footer>button){color:#555b66;border-color:var(--commerce-line)}
+body.commerce-theme .erp-avatar{background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+body.commerce-theme :is(.erp-breadcrumb,.erp-account,.erp-page-heading p,.erp-example,.erp-stat-date,.erp-detail-owner,.erp-detail-batch>span,.erp-order-information dt){color:var(--commerce-muted)}
+body.commerce-theme :is(.erp-top-actions .v3-message,.erp-menu-toggle){color:#555b66}
+body.commerce-theme :is(.erp-function-search>label,.erp-function-search>nav,.erp-table-filter>label,.erp-table-filter input,.erp-table-filter select){background:#fff;border-color:#dfe1e8}
+body.commerce-theme .erp-function-search input{background:transparent;color:var(--commerce-ink)}
+body.commerce-theme :is(.erp-function-search label svg,.erp-function-search nav p){color:#8b8f99}
+body.commerce-theme .erp-function-search nav a{color:#555b66}
+body.commerce-theme .erp-function-search nav a:is(:hover,:focus){background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+body.commerce-theme :is(.erp-queue-nav a,.erp-status-tabs button,.erp-pagination button){background:#fff;border-color:var(--commerce-line);color:#555b66}
+body.commerce-theme :is(.erp-queue-nav a.active,.erp-status-tabs button.active,.erp-pagination button.active){background:var(--commerce-red-soft);border-color:#f2c8cf;color:var(--commerce-red-strong)}
+body.commerce-theme .erp-status-tabs button.active:after{background:var(--commerce-red)}
+body.commerce-theme :is(.erp-status-tabs,.erp-order-information pre,.erp-task-table th){background:#f7f8fa;color:#747984;border-color:var(--commerce-line)}
+body.commerce-theme :is(.erp-task-table tr.selected,.erp-task-table tbody tr:hover){background:#fff5f6}
+body.commerce-theme .erp-task-table tr.selected td:first-child:before{background:var(--commerce-red)}
+body.commerce-theme :is(.erp-detail-price b,.erp-task-table td>.erp-unit-price,.erp-offer-unit>strong){color:var(--commerce-red-strong)}
+body.commerce-theme .erp-nav-scrim{background:#20212445}
+body.commerce-theme .erp-login{background:var(--commerce-page)!important}
+body.commerce-theme .erp-login>aside{background:linear-gradient(145deg,#fff,#fff0f2);color:var(--commerce-ink);border-right:1px solid #f5dce1}
+body.commerce-theme .erp-login-story h1{color:var(--commerce-ink)}
+body.commerce-theme .erp-login-story .eyebrow{color:var(--commerce-red-strong)}
+body.commerce-theme :is(.erp-login>aside>span,.erp-login-story p,.erp-login>aside>small,.erp-login .login-card label){color:var(--commerce-muted)}
+body.commerce-theme .erp-login .login-emblem{background:var(--commerce-red-soft);color:var(--commerce-red-strong)}
+
+/* Vue 工作台的抽屉 Teleport 到 body，因此独立覆盖，不改图表数据色。 */
+body.commerce-theme :is(.erp-workbench-vue,.work-detail-layer){--work-ink:var(--commerce-ink);--work-muted:var(--commerce-muted);--work-line:var(--commerce-line);--work-brand:var(--commerce-red);--work-bg:var(--commerce-page);color:var(--commerce-ink)}
+body.commerce-theme :is(.erp-workbench-vue .work-panel,.erp-workbench-vue .work-stat,.work-detail-drawer,.work-detail-balances>div){background:#fff;border-color:var(--commerce-line);box-shadow:0 2px 10px #20212404;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme .work-stat:hover{border-color:#f1bfc6}
+body.commerce-theme :is(.work-eyebrow,.work-stat>span,.work-stat small,.work-stat em,.work-panel header p,.work-todos>button,.work-todos b:not(.pending),.work-chart-note,.work-empty-note,.work-list-toolbar,.work-data-note,.work-loading,.record-filters label,.work-detail-content dt,.work-detail-content>p,.work-detail-drawer header small,.work-detail-balances span,.work-detail-balances small,.work-related-record small){color:var(--commerce-muted)}
+body.commerce-theme :is(.work-panel h2,.work-stat>strong,.erp-workbench-vue td,.erp-workbench-vue td b,.work-record-title,.work-detail-drawer h2,.work-detail-content>h3,.work-detail-content dd,.work-detail-balances strong){color:var(--commerce-ink)}
+body.commerce-theme :is(.work-range,.work-filter-note){background:#f5f6fa;color:var(--commerce-muted)}
+body.commerce-theme :is(.work-range button.active,.work-count){background:var(--commerce-red-soft);color:var(--commerce-red-strong);box-shadow:none}
+body.commerce-theme :is(.work-range button,.work-text-button,.work-date-fields label,.work-filters>label,.work-pagination){color:var(--commerce-muted)}
+body.commerce-theme :is(.work-icon-button,.work-search,.work-filters input,.work-filters select,.work-pagination select,.work-pagination button,.record-filters input,.record-filters select,.work-detail-actions button,.work-table-empty>button){background:#fff;border-color:#dfe1e8;color:#555b66}
+body.commerce-theme :is(.work-search svg,.work-todos svg){color:#9398a3}
+body.commerce-theme :is(.work-filters input,.work-filters select):focus{outline-color:var(--commerce-red-strong)}
+body.commerce-theme .erp-workbench-vue th{background:#f7f8fa;color:#747984;border-color:var(--commerce-line)}
+body.commerce-theme :is(.erp-workbench-vue td,.work-detail-drawer>header,.work-detail-content>h3,.work-related-record,.work-todos>button){border-color:var(--commerce-line)}
+body.commerce-theme .erp-workbench-vue td small{color:var(--commerce-muted)}
+body.commerce-theme .erp-workbench-vue tbody tr:hover{background:#fff8f9}
+body.commerce-theme :is(.work-link,.work-panel>header>button,.work-filter-note button,.work-related-record){color:var(--commerce-red-strong)}
+body.commerce-theme :is(.work-link,.work-record-title):hover{color:var(--commerce-red-strong)}
+body.commerce-theme :is(.work-list-toolbar b,.work-pagination b,.work-chart-legend b,.work-chart-legend>button){color:#555b66}
+body.commerce-theme .work-chart-legend>button:hover span{color:var(--commerce-ink)}
+body.commerce-theme .work-detail-scrim{background:#20212445}
+body.commerce-theme .work-product-picture{background:#f6f7fa}
+body.commerce-theme .work-pagination button:disabled{background:#fafafa;border-color:#eceef2;color:#a3a7b0}
+
+/* 保留成功、警示、失败、实名和图表的独立业务色，不用品牌红重染。 */
+body.commerce-theme .positive{color:#186d49}
+body.commerce-theme .negative{color:#ad2e25}
+body.commerce-theme :is(.badge:not(.warn),.erp-desktop .badge:not(.warn)){background:#eaf6ee;border-color:#d4e9da;color:#186d49}
+body.commerce-theme .badge.warn{background:#fff2df;border-color:#f4cf93;color:#94520c}
+body.commerce-theme .v3-shipment .badge{background:transparent;border-color:transparent;color:#186d49}
+body.commerce-theme :is(.form-error,.auth-page .form-error){color:#b32532}
+
+/* 普通弹窗为白色；看图面板和头尾空区透明，磨砂仅作用于其背景遮罩。 */
+body.commerce-theme #dialog{background:#fff;border-color:var(--commerce-line);color:var(--commerce-ink);box-shadow:0 24px 80px #2021242b;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme #dialog::backdrop{background:#20212466;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme #toast{background:#292c33;border-color:#ffffff26;box-shadow:0 8px 28px #20212426;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.commerce-theme dialog.product-image-viewer,
+body.commerce-theme .product-image-viewer :is(.piv-header,.piv-footer,.piv-stage,.piv-toolbar){background:transparent!important;border-color:transparent;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.commerce-theme .product-image-viewer::backdrop{background:rgba(233,236,242,.86)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){body.commerce-theme .product-image-viewer::backdrop{background:rgba(35,38,45,.28)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}}
+body.commerce-theme .product-image-viewer :is(.piv-header>div,button,.piv-loading,.piv-caption,.piv-scale,.piv-hint){background:transparent!important;border:0;color:var(--piv-ink,#243b55);box-shadow:none}
+body.commerce-theme .product-image-viewer :is(.piv-header h2,button,.piv-scale){color:var(--piv-accent,#173e68)}
+body.commerce-theme .product-image-viewer :is(.piv-header span,.piv-hint){color:var(--piv-muted,#3e526b)}
+body.commerce-theme .product-image-viewer button:hover:enabled,body.commerce-theme .product-image-viewer button:active:enabled{background:transparent!important;color:var(--commerce-red-strong)}
+body.commerce-theme .product-image-viewer button:disabled{color:#65768b}
+body.commerce-theme .product-image-viewer :is(button,.piv-stage):focus-visible{outline-color:var(--piv-accent,#173e68);outline-offset:3px}
+@media(prefers-reduced-transparency:reduce){
+  body.commerce-theme .product-image-viewer::backdrop{background:rgba(233,236,242,.94)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  body.commerce-theme :is(.card,.product-card,.member-rows,.member-shortcuts,.design-member-orders,.design-order-card,.design-acquisition-card,.offer-form-card,.v3-merchant-income,.v3-shipment,.v3-good,.v3-feature,.auth-card,.message-card,.erp-workbench-vue .work-panel,.erp-workbench-vue .work-stat,.bottom-nav,.erp-topbar,#dialog){background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+/* 独立页面不显示顶部返回箭头，统一从底部栏目切换。 */
+body.commerce-theme :is(.app-client,.app-merchant){--mobile-nav-height:calc(72px + env(safe-area-inset-bottom,0px))}
+body.commerce-theme :is(.app-client,.app-merchant) .bottom-nav{display:flex;height:var(--mobile-nav-height);min-height:var(--mobile-nav-height);padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px))}
+body.commerce-theme :is(.app-client,.app-merchant) .nav-link svg{width:26px;height:26px;padding:0;box-sizing:border-box}
+body.commerce-theme :is(.app-client,.app-merchant).design-detail-shell{padding-bottom:calc(var(--mobile-nav-height) + 20px)}
+body.commerce-theme .app-client:has(.design-product,.design-checkout){padding-bottom:calc(var(--mobile-nav-height) + 92px)}
+body.commerce-theme .app-client .design-paybar{bottom:var(--mobile-nav-height);padding-bottom:8px}
+body.commerce-theme .app-client:has(.mp-search-page) main{padding-bottom:calc(var(--mobile-nav-height) + 16px)}
+body.commerce-theme .app-client.auth-shell .auth-page{padding-bottom:calc(var(--mobile-nav-height) + 28px)}
+body.commerce-theme .offer-page-header h1{grid-column:2;grid-row:1}
+body.commerce-theme .offer-page-header>a{grid-column:3;grid-row:1;justify-content:flex-end}
+body.commerce-theme .mp-search-header{padding-left:11px}
+body.commerce-theme .auth-mobile-title{justify-content:flex-end}
+body.commerce-theme .mobile-page-title{font-size:22px;letter-spacing:0;margin:0}
+body.commerce-theme :is(.app-client,.app-merchant) .offer-page-submit{bottom:calc(var(--mobile-nav-height) + 4px)}
+body.commerce-theme :is(.app-client,.app-merchant):has(.offer-publish-page) main{padding-bottom:calc(var(--mobile-nav-height) + 16px)}
+
+/* 手机业务页去掉重复的平台品牌，保留真实页面标题和操作入口。 */
+body.commerce-theme .v3-merchant-head .v3-brand-row{justify-content:space-between}
+
+/* 子页面保留实际上一页返回，主栏目和发布入口不显示返回箭头。 */
+body.commerce-theme .design-top-title .page-back{position:absolute;left:0;right:auto;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;border:0;background:transparent;color:var(--commerce-red-strong)}
+
+body.commerce-theme .message-read-all:disabled{background:#f2f3f6;border-color:#e7e8ed;color:#858b96;opacity:1;cursor:default}
+
+/* 手机订单等列表搜索：白底红字融入输入框，避免窄红色矩形。 */
+body.commerce-theme :is(.app-client,.app-merchant) .design-search{min-height:48px;gap:6px;padding:0 6px 0 12px;border-width:1.5px;border-radius:16px;overflow:hidden}
+body.commerce-theme :is(.app-client,.app-merchant) .design-search>button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:0 8px;background:transparent;color:var(--commerce-red-strong);border:0;box-shadow:none;font-size:14px;line-height:1.3}
+body.commerce-theme :is(.app-client,.app-merchant) .design-search>button[type=submit]{min-width:52px;font-weight:650;border-left:1px solid var(--commerce-line);border-radius:0 12px 12px 0}
+body.commerce-theme :is(.app-client,.app-merchant) .design-search>.text-button{min-width:40px;color:var(--commerce-muted);font-size:12px}
+body.commerce-theme :is(.app-client,.app-merchant) .topbar{min-height:64px;gap:16px}
+body.commerce-theme :is(.app-client,.app-merchant) .top-actions{gap:8px;align-items:center;justify-content:flex-end}
+body.commerce-theme :is(.app-client,.app-merchant) .topbar .icon-btn{position:relative;display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;border:0;border-radius:50%;background:transparent;box-shadow:none}
+body.commerce-theme :is(.app-client,.app-merchant) .topbar .icon-btn svg{width:24px;height:24px;stroke-width:1.8}
+body.commerce-theme :is(.app-client,.app-merchant) .topbar .read-dot{position:absolute;right:8px;top:7px;width:6px;height:6px;margin:0;border-radius:50%;background:var(--commerce-red);box-shadow:0 0 0 2px #fff}
+body.commerce-theme :is(.app-client,.app-merchant) .design-tabs .active{background:transparent}
+
+/* 手机页只保留正文标题；阻止首个标题外边距露出旧的根背景。 */
+body.commerce-theme :is(.app-client,.app-merchant){display:flow-root}
+body.commerce-theme :is(.app-client,.app-merchant) :is(.design-top-title,.offer-page-header){background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* 我的页右上只留轻量通知铃铛，与标题同一行对齐。 */
+body.commerce-theme :is(.app-client,.app-merchant) .design-member .member-heading{align-items:center;gap:16px;margin:16px 0 14px}
+body.commerce-theme :is(.app-client,.app-merchant) .design-member .member-message-button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:10px;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--commerce-ink)}
+body.commerce-theme :is(.app-client,.app-merchant) .member-message-button svg{width:24px;height:24px;stroke-width:1.8}
+body.commerce-theme :is(.app-client,.app-merchant) .member-message-button em{top:8px;right:8px;width:6px;height:6px;background:var(--commerce-red);border-radius:50%;box-shadow:0 0 0 2px var(--commerce-page)}
+
+/* ERP区分客户账号封禁和商家入驻状态。 */
+body.commerce-theme .work-badge.banned{color:var(--commerce-red-strong);background:var(--commerce-red-soft);border-color:#f4c3ca}
+body.commerce-theme .work-badge.account-active{color:#466056;background:#f1f6f3;border-color:#dce7e0}
+body.commerce-theme .work-account-action{color:var(--commerce-red-strong)}
+.account-moderation>p{margin:10px 0;line-height:1.7}.account-moderation textarea{min-height:100px}
+
+/* ERP正常账号与封禁账号拥有独立路由，选中栏目保持明确。 */
+body.commerce-theme .work-account-sections{display:flex;gap:24px;margin:0 0 18px;border-bottom:1px solid var(--commerce-line)}
+body.commerce-theme .work-account-sections a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border-bottom:2px solid transparent;font-size:14px;color:var(--commerce-muted)}
+body.commerce-theme .work-account-sections a[aria-current=page]{color:var(--commerce-red-strong);border-bottom-color:var(--commerce-red);font-weight:650}
+
+/* 三端软件名称，沿用品牌色，不增加额外白色顶栏。 */
+body.commerce-theme .software-brand{display:inline-flex;align-items:center;flex-shrink:0;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:.04em;white-space:nowrap;color:var(--commerce-red,#ff1022)}
+body.commerce-theme .mp-brand-row{height:40px}
+/* 客户端五个固定栏目，中间出让突出，仍保留单一商品发布流程。 */
+body.commerce-theme .app-client .client-main-nav{overflow:visible;isolation:isolate}
+body.commerce-theme .client-main-nav .nav-link{position:relative;flex:1 1 0;min-width:0;justify-content:center}
+body.commerce-theme .client-main-nav .publish-nav-icon{display:grid;place-items:center;flex-shrink:0;width:52px;height:46px;margin-top:-15px;border:3px solid #fff;border-radius:15px;background:var(--commerce-red,#ff1022);box-shadow:0 4px 12px #ff10222b;color:#fff}
+body.commerce-theme .client-main-nav .publish-nav-icon svg{width:29px;height:29px;stroke:#fff;stroke-width:2.5;background:transparent!important}
+body.commerce-theme .client-main-nav .nav-publish{color:var(--commerce-red-strong,#d90920)}
+body.commerce-theme .client-message-badge{position:absolute;top:-2px;left:calc(50% + 7px);display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border:1px solid #fff;border-radius:12px;background:var(--commerce-red,#ff1022);color:#fff;font-size:9px;line-height:14px}
+body.commerce-theme .client-message-badge[hidden]{display:none}

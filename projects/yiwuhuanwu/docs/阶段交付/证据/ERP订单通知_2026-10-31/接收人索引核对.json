@@ -1,0 +1,103 @@
+{
+  "query": "ERP消息接收人查询",
+  "users": 8,
+  "recipients": [
+    [
+      3
+    ],
+    [
+      7
+    ]
+  ],
+  "runs": 100,
+  "median_ms": 0.0056,
+  "max_ms": 0.1034,
+  "plan_before": [
+    [
+      2,
+      0,
+      0,
+      "SCAN users"
+    ],
+    [
+      9,
+      0,
+      0,
+      "LIST SUBQUERY 2"
+    ],
+    [
+      11,
+      9,
+      0,
+      "SCAN staff_roles"
+    ],
+    [
+      14,
+      9,
+      0,
+      "CORRELATED SCALAR SUBQUERY 1"
+    ],
+    [
+      18,
+      14,
+      0,
+      "SCAN json_each VIRTUAL TABLE INDEX 1:"
+    ]
+  ],
+  "plan_after": [
+    [
+      4,
+      0,
+      0,
+      "MULTI-INDEX OR"
+    ],
+    [
+      5,
+      4,
+      0,
+      "INDEX 1"
+    ],
+    [
+      11,
+      5,
+      0,
+      "SEARCH users USING INDEX users_created (role=?)"
+    ],
+    [
+      16,
+      4,
+      0,
+      "INDEX 2"
+    ],
+    [
+      21,
+      16,
+      0,
+      "LIST SUBQUERY 2"
+    ],
+    [
+      23,
+      21,
+      0,
+      "SCAN staff_roles"
+    ],
+    [
+      26,
+      21,
+      0,
+      "CORRELATED SCALAR SUBQUERY 1"
+    ],
+    [
+      30,
+      26,
+      0,
+      "SCAN json_each VIRTUAL TABLE INDEX 1:"
+    ],
+    [
+      55,
+      16,
+      0,
+      "SEARCH users USING INDEX users_staff_role (staff_role=?)"
+    ]
+  ]
+}

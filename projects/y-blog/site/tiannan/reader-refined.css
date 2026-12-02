@@ -1,0 +1,32 @@
+/* Quiet, content-led UI. Realm identity stays in a restrained accent. */
+.env-reader-overlay{--reader-paper:#fafaf8!important;--reader-soft:#f0f2ee!important;--reader-ink:#25312d!important;--reader-muted:#616d66!important;--reader-accent:#365d4e!important;--reader-rule:#dce1dc!important;background:#111c23a8;backdrop-filter:blur(10px);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+.env-reader-overlay[data-realm=tiantian]{--reader-accent:#745737!important;--reader-soft:#f3f0ea!important}
+.env-reader-overlay[data-realm=linglong]{--reader-accent:#675776!important;--reader-soft:#f2eff4!important}
+.env-reader-overlay[data-realm=guiling]{--reader-accent:#466144!important}
+.env-reader-overlay[data-realm=yuling]{--reader-accent:#53643b!important}
+.env-reader-overlay[data-realm=moyan]{--reader-accent:#89533f!important;--reader-soft:#f5efeb!important}
+.env-reader-overlay[data-realm=luoyun]{--reader-accent:#3d6271!important;--reader-soft:#eef3f4!important}
+.env-reader-overlay[data-realm=gujian]{--reader-accent:#4f626d!important;--reader-soft:#eef1f3!important}
+.env-reader-overlay[data-realm=haoran]{--reader-accent:#526244!important}
+.env-reader-overlay .env-reader-book{border:1px solid #ffffff70;border-radius:14px;background:var(--reader-paper);box-shadow:0 20px 70px #101b2640;overflow:hidden}
+.env-reader-overlay .env-reader-header{min-height:76px;padding:16px 30px;background:var(--reader-paper);border-bottom:1px solid var(--reader-rule);color:var(--reader-ink);gap:16px}
+.env-reader-overlay .env-reader-header:before,.env-reader-overlay .env-reader-crest,.env-reader-overlay .env-reader-seal,.env-reader-overlay .env-reader-heading>span{display:none}
+.env-reader-overlay .env-reader-header h2{font-family:inherit;color:var(--reader-ink);font-size:17px;line-height:1.5;font-weight:600;letter-spacing:.02em;margin:0}
+.env-reader-overlay .env-reader-close{font-family:inherit;gap:12px;background:transparent;min-height:44px;padding:9px 12px;border:1px solid transparent;color:var(--reader-muted);font-size:13px;border-radius:7px;letter-spacing:0}
+.env-reader-overlay .env-reader-close:hover{background:var(--reader-soft);border-color:var(--reader-rule)}
+.env-reader-overlay .env-reader-close:focus-visible{outline-color:var(--reader-accent)!important}
+.env-reader-overlay .reader-world.env-world{font-family:inherit;background:var(--reader-paper);color:var(--reader-ink)}
+.env-reader-overlay .reader-world>.reader-surface{font-family:inherit;font-weight:400;color:var(--reader-ink);letter-spacing:0;text-shadow:none!important}
+.env-reader-overlay .reader-world :is(button,input,textarea,select){font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif!important;letter-spacing:0!important;text-shadow:none!important}
+.env-reader-overlay .reader-world button{box-shadow:none!important;text-decoration:none;min-height:44px}
+.env-reader-overlay .reader-world :is(h2,h3){font-family:inherit;font-weight:600;letter-spacing:0}
+.env-reader-overlay .reader-world :is(.e2-ink-action,.e1-sheet-footer .e1-ink-action,.e1-writing-form>.e1-sheet-actions .e1-ink-action){font-size:15px!important;border:1px solid var(--reader-rule)!important;border-radius:7px!important;padding:8px 14px!important;line-height:1.5!important;min-height:44px}
+.env-reader-overlay .reader-world :is(.e2-category-nav,.e2-stage-nav) .e2-ink-action{border-color:transparent!important;background:transparent!important;color:var(--reader-muted);font-size:15px!important}
+.env-reader-overlay .reader-world :is(.e2-category-nav,.e2-stage-nav) .e2-ink-action[aria-pressed=true]{color:var(--reader-ink);background:var(--reader-soft)!important;border-color:var(--reader-rule)!important}
+.env-reader-overlay .reader-world :is(.e2-category-nav,.e2-stage-nav) .e2-ink-action[aria-pressed=true]:hover{color:var(--reader-ink);background:var(--reader-soft)!important}
+.env-reader-overlay .reader-world :is(input:not([type=range]),textarea,select){font-size:17px!important;border-color:#7c8b80!important;background:#fff!important;border-radius:7px!important;padding:10px 12px!important}
+.env-reader-overlay :is(button,a,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--reader-accent)!important;outline-offset:3px;box-shadow:none!important}
+.env-reader-overlay .reader-world .e1-novel-prose{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+.env-reader-overlay .reader-world .e1-novel-prose p{color:#303530}
+.env-reader-overlay .reader-world small{color:var(--reader-muted)}
+@media(max-width:700px){.env-reader-overlay{padding:8px}.env-reader-overlay .env-reader-header{padding:12px 18px;min-height:66px}.env-reader-overlay .env-reader-header h2{font-size:16px}.env-reader-overlay .env-reader-close{font-size:12px;gap:8px}.env-reader-overlay .env-reader-book{border-radius:11px}}

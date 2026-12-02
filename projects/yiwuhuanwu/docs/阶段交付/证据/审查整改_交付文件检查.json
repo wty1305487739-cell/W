@@ -1,0 +1,91 @@
+{
+  "syntax_files": 17,
+  "all_passed": true,
+  "checks": [
+    {
+      "file": "public/app.js",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "public/review-ui.js",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/backup.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/benchmark.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/build-release.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/create-admin.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/functional-benchmark.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/qa-preview.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/recovery-drill.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/review-benchmark.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "scripts/verify-backup.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "server/db.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "server/index.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "server/operations.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "server/providers.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "server/service.mjs",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "server/upgrade.mjs",
+      "ok": true,
+      "error": null
+    }
+  ]
+}

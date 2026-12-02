@@ -1,0 +1,117 @@
+[
+  {
+    "file": "public/account-center.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/account-help.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/auth-ui.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/review-ui.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/shared/app.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "scripts/preview-design.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "scripts/qa-account-controls-preview.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "scripts/qa-email-reset-preview.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/account-credentials.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/account-help.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/auth-limits.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/db.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/email-password-reset.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/index.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/password-auth.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/password-mailer.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/upgrade.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "tests/account-credentials.test.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "tests/account-help.test.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "tests/email-password-reset.test.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "tests/functional.test.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "tests/password-auth.test.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/admin-ui/erp-workspace.js",
+    "ok": true,
+    "error": ""
+  }
+]

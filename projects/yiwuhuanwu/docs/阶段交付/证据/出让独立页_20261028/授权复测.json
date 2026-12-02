@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-28",
+  "authorization": "用户明确允许在可丢弃内存QA上传程序生成PNG并提交1条虚构申请",
+  "environment": "127.0.0.1:3031，独立内存库",
+  "upload": {
+    "complete": true,
+    "naturalHeight": 1,
+    "naturalWidth": 1,
+    "src": "/uploads/d5013ce2e94dd588407b217d02b29668.png"
+  },
+  "publishedCard": "📦 独立页QA收纳盒\n待平台收购\n\n已获用户授权的独立内存QA样本，仅验证上传、发布与跳转。\n数量 2 件 · 期望单价 12.5 易货额\n\n已提交，等待平台受理并安排收购批次；受理前可取消申请。\n\n取消申请",
+  "erpOfferResult": "独立页QA收纳盒\n#O16 · 2 件\n\t林＊＊\t25 易货额\t待平台收购\t查看 →",
+  "offerId": 16,
+  "quantity": 2,
+  "expectedUnitCredit": 12.5,
+  "expectedTotalCredit": 25,
+  "cleanOfferForm": {
+    "category_id": "",
+    "description": "",
+    "image": "",
+    "price": "",
+    "quantity": "1",
+    "title": ""
+  },
+  "result": "图片已上传并成功解码；一条申请发布成功；自动跳到我的出让；ERP可见；重新进入发布页为空白。",
+  "fixture": {
+    "bytes": 68,
+    "sha256": "2a65cfedc7f1ba7240b85bdbbd5fb2cfea6aa8b9e7f19afb554340d8c9959707"
+  },
+  "actualBusinessDatabaseMatchingOffers": 0,
+  "testFileWrittenIntoPublicUploads": false,
+  "qaStoppedAndTemporaryUploadsRemoved": true
+}

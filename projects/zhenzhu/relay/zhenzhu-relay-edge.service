@@ -1,0 +1,21 @@
+[Unit]
+Description=Zhenzhu relay HTTPS gateway
+After=network.target zhenzhu-relay.service
+
+[Service]
+Type=forking
+PIDFile=/run/zhenzhu-relay-nginx.pid
+ExecStartPre=/usr/sbin/nginx -t -q -c /etc/zhenzhu-relay/nginx.conf
+ExecStart=/usr/sbin/nginx -c /etc/zhenzhu-relay/nginx.conf
+ExecReload=/usr/sbin/nginx -c /etc/zhenzhu-relay/nginx.conf -s reload
+ExecStop=/bin/kill -s QUIT $MAINPID
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run /var/log/zhenzhu-relay
+
+[Install]
+WantedBy=multi-user.target

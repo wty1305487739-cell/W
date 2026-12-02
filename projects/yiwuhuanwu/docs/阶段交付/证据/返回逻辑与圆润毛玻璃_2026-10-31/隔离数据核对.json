@@ -1,0 +1,10 @@
+{
+  "scope": "仅隔离演示库，不输出真实业务行",
+  "counts": {
+    "orders": 0,
+    "conversation_messages": 53,
+    "conversations": 3,
+    "messages": 3
+  },
+  "foreign_key_errors": 0
+}

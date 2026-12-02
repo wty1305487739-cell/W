@@ -1,0 +1,426 @@
+/* Editorial content on dark ink paper, with the Tiannan atlas's warm copper ink.
+   This file only styles the four native reading modules; scene geometry stays intact. */
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) {
+  --reader-paper: #24221c;
+  --reader-soft: #302c23;
+  --reader-ink: #e4d5b6;
+  --reader-muted: #b9a787;
+  --reader-rule: #65563d;
+  --reader-accent: #bea16a;
+  --e1-paper-serif: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --e1-paper-sans: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  background: var(--reader-paper);
+  color: var(--reader-ink);
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] { --reader-accent: #c5a477; }
+.env-reader-overlay .reader-world[data-realm="huayi"] { --reader-accent: #b6b78c; }
+.env-reader-overlay .reader-world[data-realm="linglong"] { --reader-accent: #c2a99a; }
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-surface {
+  font-family: var(--e1-paper-sans);
+  font-weight: 400;
+  color: var(--reader-ink);
+  text-shadow: none;
+  scrollbar-color: var(--reader-rule) transparent;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-heading {
+  gap: 9px;
+  min-width: 0;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-heading h2 {
+  margin: 0;
+  font-family: var(--e1-paper-serif);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .015em;
+  color: var(--reader-ink);
+  text-wrap: pretty;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-heading > p {
+  margin: 0;
+  color: var(--reader-muted);
+  font-family: var(--e1-paper-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .025em;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-layout,
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form {
+  max-width: 850px;
+  margin-inline: auto;
+  padding: 32px 42px 22px;
+  gap: 22px;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-heading {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--reader-rule);
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-body {
+  width: 100%;
+  max-width: 710px;
+  margin-inline: auto;
+  padding: 2px 4px 18px;
+  font-family: var(--e1-paper-serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--reader-ink);
+  scrollbar-color: var(--reader-rule) transparent;
+  scrollbar-gutter: stable;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-body > p {
+  margin: 0 0 1.05em;
+  text-indent: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--reader-ink);
+}
+
+/* A quiet, always available reading rail, separate from the prose. */
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-footer {
+  border-top: 1px solid var(--reader-rule);
+  padding-top: 14px;
+  gap: 9px;
+  font-family: var(--e1-paper-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--reader-muted);
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-footer .e1-ink-action {
+  min-height: 44px;
+  padding: 8px 14px !important;
+  border: 1px solid var(--reader-rule) !important;
+  border-radius: 4px;
+  background: transparent !important;
+  color: var(--reader-ink);
+  font-family: var(--e1-paper-sans);
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 1.45 !important;
+  letter-spacing: .01em;
+  text-decoration: none;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-page-navigation > span,
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions > span {
+  font-family: var(--e1-paper-sans);
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--reader-muted);
+  white-space: nowrap;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-footer .e1-ink-action:hover:not(:disabled) {
+  background: var(--reader-soft) !important;
+  border-color: var(--reader-accent) !important;
+  color: var(--reader-ink);
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-footer .e1-ink-action:disabled {
+  opacity: .4;
+  border-color: var(--reader-rule) !important;
+  background: transparent !important;
+  cursor: default;
+}
+
+.env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-actions {
+  column-gap: 10px;
+}
+
+/* Articles: contents read as a table of contents, not a stack of cards. */
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-directory {
+  max-width: none;
+  padding: 0 0 8px;
+  gap: 0;
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-directory-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 75px;
+  padding: 20px 8px !important;
+  border-bottom: 1px solid var(--reader-rule) !important;
+  border-radius: 0;
+  font-family: var(--e1-paper-serif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--reader-ink);
+}
+
+.env-reader-overlay .reader-world[data-realm="anying"] .e1-directory-title small {
+  font-family: var(--e1-paper-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  color: var(--reader-muted);
+}
+
+/* Updates: an editorial date index and a readable, unboxed journal entry. */
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-heading { gap: 18px; }
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-news-date-tabs {
+  gap: 6px 14px;
+  margin-left: -10px;
+  align-items: center;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-news-date-tabs [data-e1-action="news-date"] {
+  min-height: 44px;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-family: var(--e1-paper-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--reader-muted);
+  text-decoration: none;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-news-date-tabs [aria-pressed="true"] {
+  border-bottom-color: var(--reader-accent) !important;
+  background: transparent !important;
+  color: var(--reader-ink);
+  font-weight: 600;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-body {
+  padding-top: 12px;
+  max-width: 680px;
+}
+
+.env-reader-overlay .reader-world[data-realm="tiantian"] .e1-sheet-actions [data-e1-action="news-like"][aria-pressed="true"] {
+  background: var(--reader-soft) !important;
+  border-color: var(--reader-accent) !important;
+  color: var(--reader-accent);
+}
+
+/* Discussion: a letter-sized reading measure and a proper writing workspace. */
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-heading > p:last-child {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--reader-accent);
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-body { padding-top: 10px; }
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields {
+  overflow: auto;
+  gap: 18px;
+  padding: 2px 4px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--reader-rule) transparent;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields label {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  font-family: var(--e1-paper-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--reader-muted);
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields .e1-writing-body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(110px, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  flex: 1 0 160px;
+  min-height: 160px;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields :is(input, textarea) {
+  padding: 10px 13px !important;
+  border: 1px solid var(--reader-rule) !important;
+  border-radius: 3px;
+  background: #2b2921 !important;
+  color: var(--reader-ink);
+  font-family: var(--e1-paper-serif);
+  font-size: 20px !important;
+  font-weight: 400;
+  line-height: 1.75;
+  box-shadow: none !important;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields input { min-height: 46px; }
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-body textarea { height: 100%; }
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields :is(input, textarea):focus {
+  border-color: var(--reader-accent) !important;
+  outline: 2px solid #b6b78c66;
+  outline-offset: 2px;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields :is(input, textarea)::placeholder {
+  color: #a89a80;
+  opacity: 1;
+  font-size: 17px;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form > .e1-sheet-actions {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-actions [data-e1-action="thread-reply"],
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form > .e1-sheet-actions button[type="submit"] {
+  border-color: #7b8362 !important;
+  background: #41483a !important;
+  color: var(--reader-ink) !important;
+}
+
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-forum-note .e1-sheet-actions [data-e1-action="thread-reply"]:hover,
+.env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form > .e1-sheet-actions button[type="submit"]:hover {
+  border-color: #aaad85 !important;
+  background: #4c5542 !important;
+  color: var(--reader-ink) !important;
+}
+
+/* Fiction: retain the measured spread and the user's font-size controls. */
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-electronic-book,
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf {
+  background: var(--reader-paper);
+  color: var(--reader-ink);
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf:first-child {
+  box-shadow: inset -9px 0 14px -16px #0b0b0a66;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf + .e1-book-leaf {
+  border-left-color: var(--reader-rule);
+  box-shadow: inset 9px 0 14px -16px #0b0b0a66;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-sheet-heading h2 { font-size: 27px; }
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-sheet-heading > p { font-size: 13px; }
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-novel-prose {
+  font-family: var(--e1-paper-serif);
+  color: var(--reader-ink);
+  /* Font size and line height remain owned by the live pagination stylesheet. */
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-directory {
+  gap: 0;
+  padding-top: 8px;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-directory-title {
+  padding: 16px 3px !important;
+  border-bottom: 1px solid var(--reader-rule) !important;
+  border-radius: 0;
+  font-family: var(--e1-paper-serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--reader-ink);
+  text-decoration: none;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar {
+  padding: 12px 24px 16px;
+  background: #2b281f;
+  color: var(--reader-muted);
+  gap: 7px;
+}
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions { gap: 16px; }
+
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar [data-e1-action="book-next"]:not(:disabled),
+.env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar [data-e1-action="book-continue"] {
+  border-color: var(--reader-accent) !important;
+  color: var(--reader-accent);
+}
+
+@media (max-width: 899px) {
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-layout,
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form {
+    padding: 24px 24px 18px;
+    gap: 18px;
+  }
+
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-heading h2 { font-size: 27px; }
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-heading { padding-bottom: 16px; }
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-body { font-size: 20px; }
+  .env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-leaf:first-child { box-shadow: none; }
+  .env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar { padding: 10px 16px 12px; }
+}
+
+@media (max-width: 540px) {
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-layout,
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form {
+    padding: 20px 17px 14px;
+    gap: 15px;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="anying"] .e1-directory-title {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 3px !important;
+    font-size: 22px;
+  }
+
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"], [data-realm="linglong"]) .e1-sheet-footer .e1-ink-action {
+    padding: 8px 10px !important;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-sheet-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form > .e1-sheet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields label {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-fields .e1-writing-body { grid-template-columns: minmax(0, 1fr); }
+  .env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions { gap: 8px; }
+  .env-reader-overlay .reader-world[data-realm="linglong"] .e1-book-toolbar .e1-sheet-actions .e1-ink-action { padding-inline: 8px !important; }
+}
+
+@media (max-height: 600px) and (min-width: 541px) {
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-layout,
+  .env-reader-overlay .reader-world[data-realm="huayi"] .e1-writing-form {
+    padding-top: 19px;
+    padding-bottom: 13px;
+    gap: 14px;
+  }
+
+  .env-reader-overlay .reader-world:is([data-realm="anying"], [data-realm="tiantian"], [data-realm="huayi"]) .e1-sheet-heading { padding-bottom: 13px; }
+}

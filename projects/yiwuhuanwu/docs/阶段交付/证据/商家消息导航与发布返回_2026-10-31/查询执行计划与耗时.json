@@ -1,0 +1,29 @@
+{
+  "purpose": "只读SQL性能检查，非命令功能测试",
+  "conversations": 1,
+  "conversation_messages": 55,
+  "runs": 20,
+  "median_ms": 0.0019,
+  "max_ms": 0.0272,
+  "plan": [
+    [
+      7,
+      0,
+      0,
+      "SEARCH t USING COVERING INDEX conversations_seller (seller_id=? AND channel=?)"
+    ],
+    [
+      14,
+      0,
+      0,
+      "SEARCH r USING INDEX sqlite_autoindex_conversation_reads_1 (conversation_id=? AND user_id=? AND portal=?) LEFT-JOIN"
+    ],
+    [
+      26,
+      0,
+      0,
+      "SEARCH x USING INDEX conversation_history (conversation_id=? AND id>?)"
+    ]
+  ],
+  "foreign_key_issues": 0
+}

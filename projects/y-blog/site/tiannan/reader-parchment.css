@@ -1,0 +1,68 @@
+/* Dark ink, aged bronze and warm type, continuous with the atlas hall. */
+.env-reader-overlay[data-realm]{
+  --reader-paper:#24221c!important;--reader-soft:#302c23!important;
+  --reader-ink:#e4d5b6!important;--reader-muted:#b9a787!important;
+  --reader-rule:#65563d!important;--reader-accent:#bea16a!important;
+  background:#13120fd1;backdrop-filter:blur(8px);
+  padding:clamp(14px,3.5vh,36px);
+}
+.env-reader-overlay[data-realm=anying]{--reader-accent:#a4b999!important}
+.env-reader-overlay[data-realm=tiantian]{--reader-accent:#d1a37c!important}
+.env-reader-overlay[data-realm=huayi]{--reader-accent:#a8b89a!important}
+.env-reader-overlay[data-realm=linglong]{--reader-accent:#c4a797!important}
+.env-reader-overlay[data-realm=guiling]{--reader-accent:#b1b68a!important}
+.env-reader-overlay[data-realm=yuling]{--reader-accent:#bfb280!important}
+.env-reader-overlay[data-realm=moyan]{--reader-accent:#d39a7b!important}
+.env-reader-overlay[data-realm=luoyun]{--reader-accent:#a6beb9!important}
+.env-reader-overlay[data-realm=gujian]{--reader-accent:#b6b99d!important}
+.env-reader-overlay[data-realm=haoran]{--reader-accent:#c4ad86!important}
+.env-reader-overlay .env-reader-book{
+  position:relative;width:min(1080px,100%);height:min(830px,100%);
+  background:var(--reader-paper);border:1px solid #92794d85;border-radius:4px;
+  box-shadow:0 22px 70px #0807049c,inset 0 0 0 4px #aa8e5d0c;
+}
+.env-reader-overlay .env-reader-header{
+  min-height:78px;padding:17px 32px;gap:20px;
+  background:linear-gradient(100deg,#8b81571c,transparent 70%),#27261f;
+  border-bottom:1px solid #8a754747;color:var(--reader-ink);box-shadow:inset 0 2px 0 #b39c6426;
+}
+.env-reader-overlay .env-reader-identity{gap:0}
+.env-reader-overlay .env-reader-identity::before{display:none}
+.env-reader-overlay .env-reader-header h2{
+  position:relative;margin:0;padding-left:36px;
+  font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;
+  font-size:22px;font-weight:500;line-height:1.5;letter-spacing:.07em;color:#e4d5b6;
+}
+.env-reader-overlay .env-reader-header h2::before{content:"";position:absolute;left:0;top:50%;width:24px;height:30px;transform:translateY(-50%);background:var(--realm-insignia) center/contain no-repeat}
+.env-reader-overlay .env-reader-close{
+  padding:8px 10px;min-height:44px;font-size:13px;letter-spacing:.03em;
+  color:#b9a787;border:1px solid transparent;border-radius:2px;background:transparent;
+}
+.env-reader-overlay .env-reader-close:hover{border-color:#a58d6659;background:#b89a641a;color:#e4d5b6}
+.env-reader-overlay .reader-world.env-world{
+  color:var(--reader-ink);
+  background:radial-gradient(ellipse at 5% 0,#9e8c5310,transparent 58%),var(--reader-paper);
+}
+.env-reader-overlay .reader-world>.reader-surface{background:transparent!important;scrollbar-width:thin;scrollbar-color:#65563d #24221c}
+.env-reader-overlay .reader-world :is(h2,h3){font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-weight:600;letter-spacing:.03em;color:var(--reader-ink);text-wrap:balance}
+.env-reader-overlay .reader-world :is(p,li){color:var(--reader-ink)}
+.env-reader-overlay .reader-world :is(input:not([type=range]),textarea,select){
+  background:#1c1b16!important;border-color:#736245!important;border-radius:2px!important;
+  color:#e4d5b6;font-size:16px!important;
+}
+.env-reader-overlay .reader-world :is(input,textarea)::placeholder{color:#b6a181;opacity:1}
+.env-reader-overlay .reader-world :is(input,textarea,select):focus{border-color:#bea16a!important}
+.env-reader-overlay .reader-world button{border-radius:2px!important}
+.env-reader-overlay .reader-world button:hover:not(:disabled){background:#a28b541f!important;color:#efdfb9}
+.env-reader-overlay .reader-world button:disabled{opacity:.4;cursor:default}
+.env-reader-overlay .reader-world :is(button,a,input,textarea,select,[tabindex]):focus-visible,.env-reader-overlay .env-reader-close:focus-visible{outline:2px solid #bfa36c!important;outline-offset:3px;box-shadow:none!important}
+.env-reader-overlay .reader-world :is(.e1-ink-action,.e2-ink-action){transition:background-color .16s,border-color .16s}
+.env-reader-overlay .reader-world .e1-novel-prose p{color:#e4d5b6}
+@media(max-width:700px){
+  .env-reader-overlay[data-realm]{padding:10px}
+  .env-reader-overlay .env-reader-book{border-radius:2px}
+  .env-reader-overlay .env-reader-header{min-height:67px;padding:13px 18px;gap:10px}
+  .env-reader-overlay .env-reader-header h2{font-size:18px;padding-left:30px;letter-spacing:.025em}
+  .env-reader-overlay .env-reader-close{font-size:12px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){.env-reader-overlay .reader-world :is(.e1-ink-action,.e2-ink-action){transition:none}}

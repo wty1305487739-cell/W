@@ -1,0 +1,80 @@
+{
+  "time": "2026-10-27T10:44:05.364074+00:00",
+  "version": "0.5.0",
+  "database": "data/forms-preview-0.3.1.sqlite",
+  "backup": "data/效果图改版前_20261027",
+  "old_ports_preserved": [
+    3006,
+    3008
+  ],
+  "new_port": 3009,
+  "new_process_jobs": false,
+  "quick_check": "ok",
+  "tables": {
+    "users": {
+      "rows": 7,
+      "original_columns_unchanged": true
+    },
+    "products": {
+      "rows": 8,
+      "original_columns_unchanged": true
+    },
+    "orders": {
+      "rows": 3,
+      "original_columns_unchanged": true
+    },
+    "offers": {
+      "rows": 2,
+      "original_columns_unchanged": true
+    },
+    "acquisitions": {
+      "rows": 0,
+      "original_columns_unchanged": true
+    },
+    "batches": {
+      "rows": 0,
+      "original_columns_unchanged": true
+    },
+    "ledger": {
+      "rows": 56,
+      "original_columns_unchanged": true
+    },
+    "wallets": {
+      "rows": 14,
+      "original_columns_unchanged": true
+    },
+    "payout_profiles": {
+      "rows": 0,
+      "original_columns_unchanged": true
+    },
+    "addresses": {
+      "rows": 0,
+      "original_columns_unchanged": true
+    },
+    "withdrawals": {
+      "rows": 0,
+      "original_columns_unchanged": true
+    },
+    "refunds": {
+      "rows": 3,
+      "original_columns_unchanged": true
+    },
+    "commissions": {
+      "rows": 1,
+      "original_columns_unchanged": true
+    },
+    "settings": {
+      "rows": 45,
+      "original_columns_unchanged": true
+    },
+    "identities": {
+      "rows": 0,
+      "original_columns_unchanged": true
+    }
+  },
+  "schema_additions": {
+    "products": "condition TEXT NOT NULL DEFAULT空字符串",
+    "refunds": "quantity INTEGER NOT NULL DEFAULT0"
+  },
+  "note": "新增会话用于本轮预览登录；业务表按升级前原列比较。新版本与旧预览共用同一库及密钥。"
+}

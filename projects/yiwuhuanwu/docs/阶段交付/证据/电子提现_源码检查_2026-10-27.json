@@ -1,0 +1,141 @@
+{
+  "checked": 27,
+  "all_passed": true,
+  "files": [
+    {
+      "file": "public/app.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "public/review-ui.js",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/backup.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/benchmark.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/build-release.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/create-admin.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/functional-benchmark.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/qa-payout-preview.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/qa-preview.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/recovery-drill.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/review-benchmark.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/verify-backup.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "scripts/withdrawal-benchmark.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/alipay.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/db.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/index.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/operations.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/providers.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/service.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "server/upgrade.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/alipay.test.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/business.test.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/functional.test.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/http.test.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/migration.test.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/providers.test.mjs",
+      "passed": true,
+      "error": null
+    },
+    {
+      "file": "tests/review.test.mjs",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

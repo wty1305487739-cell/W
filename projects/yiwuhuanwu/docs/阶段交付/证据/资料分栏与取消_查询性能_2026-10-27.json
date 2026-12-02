@@ -1,0 +1,87 @@
+{
+  "scope": "本机 Node.js 24 + SQLite 独立内存库；地址、银行卡资料、出让物品各10万行。同一测试账号集中数据，银行卡为合成占位密文，分页不解密；每次 prepare + all，包含语句准备。不是正式服务器容量测试，不包含网络或银行卡解密耗时。",
+  "rows_per_table": 100000,
+  "cases": [
+    {
+      "name": "地址分页",
+      "returned": 20,
+      "iterations": 200,
+      "median_ms": 0.0357,
+      "p95_ms": 0.0402,
+      "plan": [
+        {
+          "id": 10,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH addresses USING INDEX addresses_user_default (user_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "银行卡分页",
+      "returned": 20,
+      "iterations": 200,
+      "median_ms": 0.0209,
+      "p95_ms": 0.0244,
+      "plan": [
+        {
+          "id": 10,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH payout_profiles USING INDEX payouts_user_default (user_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "本人银行卡编辑",
+      "returned": 1,
+      "iterations": 200,
+      "median_ms": 0.005,
+      "p95_ms": 0.0066,
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH payout_profiles USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    },
+    {
+      "name": "出让物品分页及收购状态",
+      "returned": 20,
+      "iterations": 200,
+      "median_ms": 0.0611,
+      "p95_ms": 0.0662,
+      "plan": [
+        {
+          "id": 12,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH o USING INDEX offers_owner (user_id=?)"
+        },
+        {
+          "id": 19,
+          "parent": 0,
+          "notused": 46,
+          "detail": "SEARCH a USING INDEX sqlite_autoindex_acquisitions_1 (offer_id=?) LEFT-JOIN"
+        }
+      ]
+    },
+    {
+      "name": "取消申请定位",
+      "returned": 1,
+      "iterations": 200,
+      "median_ms": 0.0037,
+      "p95_ms": 0.0044,
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH offers USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    }
+  ]
+}

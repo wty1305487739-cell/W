@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-28T13:11:43.443Z",
+  "scope": "只读源码特征扫描，未读取.env、数据库、密钥、上传文件，不包含动态渗透或业务测试",
+  "files": 75,
+  "findings": [
+    {
+      "file": "scripts/recovery-drill.mjs",
+      "line": 13,
+      "type": "疑似硬编码凭据"
+    },
+    {
+      "file": "scripts/recovery-drill.mjs",
+      "line": 20,
+      "type": "疑似硬编码凭据"
+    },
+    {
+      "file": "scripts/recovery-drill.mjs",
+      "line": 23,
+      "type": "疑似硬编码凭据"
+    }
+  ],
+  "limits": [
+    "无匹配不代表不存在漏洞",
+    "权限/账务/回调需结合人工代码审查及Computer Use走查",
+    "不构成等级保护测评报告"
+  ]
+}

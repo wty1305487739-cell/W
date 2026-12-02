@@ -1,0 +1,23 @@
+/* Original blog round record: existing illustrated cover, gold rim and centre hole. */
+.tn-music-mini{position:fixed;right:25px;bottom:26px;z-index:1100;display:block;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;backdrop-filter:none;font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.tn-music-mini[hidden]{display:none!important}
+.tn-music-mini:before{content:"";position:absolute;inset:-4px;border:1px solid #cdb473a3;border-radius:50%;pointer-events:none}
+.tn-music-mini:after{content:"";position:absolute;right:100%;top:0;width:9px;height:64px}
+.tn-music-mini .tn-mini-cover{position:relative;display:block;width:64px;height:64px;padding:0;overflow:hidden;border:1px solid #d3b677;border-radius:50%;background:#111b19;touch-action:none;cursor:pointer;box-shadow:0 5px 18px #07110c66}
+.tn-mini-cover>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:tn-mini-spin 6s linear infinite;animation-play-state:paused;pointer-events:none;user-select:none}
+.tn-music-mini.is-playing .tn-mini-cover>img{animation-play-state:running}
+.tn-music-mini .tn-mini-hole{position:absolute;inset:27px;border-radius:50%;background:#14221e;border:1px solid #d1b677b3;pointer-events:none;box-shadow:0 0 0 2px #182b226b}
+.tn-mini-action{position:absolute;inset:0;display:grid;place-items:center;background:#06130e65;color:#fff6de;opacity:0;transition:opacity .15s;pointer-events:none}
+.tn-mini-action>svg{display:block;width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tn-music-mini.is-paused .tn-mini-action,.tn-mini-cover:hover .tn-mini-action,.tn-mini-cover:focus-visible .tn-mini-action{opacity:1}
+.tn-music-mini .tn-mini-return{position:absolute;right:calc(100% + 8px);top:10px;display:grid;place-items:center;width:44px;height:44px;color:#e4ce99;text-decoration:none;border-radius:50%;background:#16231ee8;border:1px solid #bba47188;margin:0;box-shadow:0 3px 12px #09150e40;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(5px);transition:opacity .15s,transform .15s,background .15s}
+.tn-mini-return>svg{display:block;width:20px;height:20px}
+.tn-music-mini:is(:hover,:focus-within) .tn-mini-return{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
+.tn-music-mini .tn-mini-return:hover{background:#294335}
+.tn-music-mini.is-left-edge .tn-mini-return{right:auto;left:calc(100% + 8px)}
+.tn-music-mini.is-left-edge:after{right:auto;left:100%}
+.tn-music-mini :is(button,a):focus-visible{outline:2px solid #e3c887;outline-offset:4px}
+.tn-music-mini .tn-mini-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+@keyframes tn-mini-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.tn-music-mini{right:18px;bottom:20px;width:58px;height:58px}.tn-music-mini .tn-mini-cover{width:58px;height:58px}.tn-music-mini .tn-mini-hole{inset:24px}.tn-music-mini .tn-mini-return{top:7px}}
+@media(prefers-reduced-motion:reduce){.tn-mini-cover>img{animation:none}.tn-mini-action,.tn-mini-return{transition:none}}

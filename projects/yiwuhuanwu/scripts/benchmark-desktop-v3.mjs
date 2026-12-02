@@ -1,0 +1,24 @@
+import {performance} from 'node:perf_hooks';
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createApplication} from '../server/index.mjs';
+import {experience} from '../server/experience.mjs';
+import {incomeSummary} from '../server/income-summary.mjs';
+const folder=mkdtempSync(join(tmpdir(),'yiwu-v3-benchmark-')),app=createApplication({database:':memory:',demo:true,jobs:false,dataKeyPath:join(folder,'key'),uploadsRoot:join(folder,'uploads')}),s=app.service;
+const admin=s.one('SELECT * FROM users WHERE id=3'),buyer=s.one('SELECT * FROM users WHERE id=5'),merchant=s.one('SELECT * FROM users WHERE id=6');
+s.checkout(buyer,{product_id:6,quantity:1,address:'独立性能样本',request_key:'perf-v3'});
+s.db.exec(`BEGIN;
+WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<10) INSERT INTO batches(id,name,budget,price_cap,manual,status,created_at) SELECT x,'性能批次'||x,1000000000,100000,1,'active','2026-10-27T00:00:00.000Z' FROM n;
+WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<100000) INSERT INTO offers(id,user_id,category_id,title,description,price,quantity,status,created_at) SELECT x,4,4,'收购物品'||x,'性能样本',10000,1,'processing','2026-10-27T00:00:00.000Z' FROM n;
+INSERT INTO acquisitions(id,offer_id,batch_id,price,status,quantity,created_at) SELECT id,id,1+(id%10),price,CASE id%4 WHEN 0 THEN 'verify' WHEN 1 THEN 'awaiting_seller' WHEN 2 THEN 'awaiting_delivery' ELSE 'completed' END,1,created_at FROM offers;
+INSERT INTO ledger(user_id,asset,amount,balance,frozen,kind,ref,note,created_at) SELECT 4,'credit',10000,10000,0,'acquisition_issue',CAST(id AS TEXT),'性能样本',CASE WHEN id%8=3 THEN '2026-10-27T00:00:00.000Z' ELSE '2026-10-26T00:00:00.000Z' END FROM acquisitions WHERE status='completed';
+WITH RECURSIVE n(x) AS (VALUES(2) UNION ALL SELECT x+1 FROM n WHERE x<100000) INSERT INTO orders(id,buyer_id,seller_id,product_id,title,quantity,goods,shipping,service,status,address,rule,created_at,request_key) SELECT x,5,6,6,'性能订单'||x,1,18000,1000,200,'paid','独立性能样本',rule,'2026-10-27T00:00:00.000Z','perf-'||x FROM n CROSS JOIN orders WHERE orders.id=1;
+WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<100000) INSERT INTO ledger(user_id,asset,amount,balance,frozen,kind,ref,note,created_at) SELECT 5,'credit',100,100,0,'signin_issue','perf-'||x,'性能日常流水','2026-10-27T00:00:00.000Z' FROM n;
+COMMIT; ANALYZE;`);
+const ex=experience(s,{capabilities:()=>({})});
+const cases=[['旧计数包含无用物品关联',()=>s.one('SELECT COUNT(*) n FROM acquisitions a JOIN offers o ON o.id=a.offer_id')],['优化计数无需物品关联',()=>s.one('SELECT COUNT(*) n FROM acquisitions')],['任务首屏与总数',()=>ex.acquisitionList(admin,{paged:'1',limit:10})],['任务第二页与总数',()=>ex.acquisitionList(admin,{paged:'1',limit:10,offset:10})],['批次状态组合筛选',()=>ex.acquisitionList(admin,{paged:'1',limit:10,batch_id:2,status:'awaiting_seller'})],['精确任务编号',()=>ex.acquisitionList(admin,{paged:'1',search:'#A99999'})],['名称无匹配',()=>ex.acquisitionList(admin,{paged:'1',search:'不存在物品'})],['状态及入库统计',()=>ex.acquisitionSummary(admin,{day:'2026-10-27'})],['商家概览接口查询',()=>ex.dashboard(merchant,true)],['商家收入汇总',()=>incomeSummary(s,'seller_id=?',[6])]];
+const result={environment:{node:process.version,storage:'SQLite内存库',offers:100000,acquisitions:100000,orders:100000,issuanceLedger:25000,otherLedger:100000,warmups:3,runs:30,concurrency:1},measurements:[],plans:{}};
+for(const[name,fn]of cases){for(let i=0;i<3;i++)fn();const times=[];for(let i=0;i<30;i++){const start=performance.now();fn();times.push(performance.now()-start);}times.sort((a,b)=>a-b);result.measurements.push({name,median_ms:+times[15].toFixed(3),p95_ms:+times[28].toFixed(3)});}
+for(const[name,sql,args]of [['batch','SELECT id FROM acquisitions WHERE batch_id=? AND status=? ORDER BY id DESC LIMIT 10',[2,'awaiting_seller']],['date',"SELECT ref,user_id FROM ledger WHERE kind IN ('acquisition_issue','acquisition_reissue_in') AND created_at>=? AND created_at<?",['2026-10-26T16:00:00.000Z','2026-10-27T16:00:00.000Z']],['merchant','SELECT id FROM orders WHERE seller_id=? AND status=? ORDER BY id DESC LIMIT 2',[6,'paid']]])result.plans[name]=s.all('EXPLAIN QUERY PLAN '+sql,...args);
+writeFileSync('/tmp/yiwu-v3-performance.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));app.db.close();rmSync(folder,{recursive:true,force:true});

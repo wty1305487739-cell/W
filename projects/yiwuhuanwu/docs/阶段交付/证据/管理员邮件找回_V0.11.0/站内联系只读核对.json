@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "scope": "站内联系增补后的第二个独立QA库",
+    "threads": 1,
+    "messages": 4,
+    "visitor_access_hash_lengths": [
+      64
+    ],
+    "thread_statuses": [
+      "replied"
+    ],
+    "plaintext_credential_patterns_in_audit": 0,
+    "foreign_key_violations": 0
+  },
+  "queries": [
+    {
+      "query": "访客身份定位",
+      "plan": [
+        "SEARCH account_help_threads USING INDEX sqlite_autoindex_account_help_threads_1 (access_hash=?)"
+      ],
+      "returned": 0,
+      "iterations": 200,
+      "mean_ms": 0.0014
+    },
+    {
+      "query": "找回申请分页",
+      "plan": [
+        "SCAN account_help_threads USING INDEX account_help_recent"
+      ],
+      "returned": 1,
+      "iterations": 200,
+      "mean_ms": 0.0019
+    },
+    {
+      "query": "待回复统计",
+      "plan": [
+        "SEARCH account_help_threads USING COVERING INDEX account_help_status (status=?)"
+      ],
+      "returned": 1,
+      "iterations": 200,
+      "mean_ms": 0.0015
+    },
+    {
+      "query": "最近50条留言",
+      "plan": [
+        "SEARCH account_help_messages USING INDEX account_help_thread_messages (thread_id=?)"
+      ],
+      "returned": 4,
+      "iterations": 200,
+      "mean_ms": 0.003
+    }
+  ],
+  "scope": "只读纯SQL，不是接口或并发测试"
+}

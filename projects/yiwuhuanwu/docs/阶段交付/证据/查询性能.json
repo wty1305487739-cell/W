@@ -1,0 +1,17 @@
+{
+  "scope": "本地SQLite内存数据库，单进程顺序查询；不代表生产服务器或并发指标",
+  "rows": 100000,
+  "returned": 20,
+  "iterations": 200,
+  "median_ms": 0.0191,
+  "p95_ms": 0.0219,
+  "query": "SELECT id,amount,balance,kind,created_at FROM ledger WHERE user_id=? AND asset=? ORDER BY id DESC LIMIT ?",
+  "plan": [
+    {
+      "id": 7,
+      "parent": 0,
+      "notused": 61,
+      "detail": "SEARCH ledger USING INDEX ledger_account (user_id=? AND asset=?)"
+    }
+  ]
+}

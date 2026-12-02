@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="180" viewBox="0 0 600 180" fill="none">
+  <defs>
+    <linearGradient id="jade" x1="-145" y1="-7" x2="35" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a3d9b8" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#b0e0bf" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#5b9f7d" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="-160" y1="0" x2="94" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e3d4a0" stop-opacity=".15"/>
+      <stop offset=".7" stop-color="#d6c58a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#bca969" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="225" y1="90" x2="415" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="right-fade"><path fill="url(#fade)" d="M0 0h600v180H0z"/></mask>
+  </defs>
+  <g mask="url(#right-fade)">
+    <!-- Whispered sword wind and rising cloud lines. -->
+    <g stroke="#9fc9a8" stroke-width=".75" stroke-linecap="round" opacity=".3">
+      <path d="M225 114c51-40 107-59 171-46 54 11 91 26 162 6"/>
+      <path d="M273 146c55-5 92-37 152-32 34 3 50 19 86 15 24-3 47-13 74-13"/>
+      <path d="M369 29c29-8 62-3 70 10 9 15-9 23-21 16-8-5-4-13 5-13"/>
+      <path d="M495 147c26 11 59 4 62-8 3-10-17-12-21-3"/>
+    </g>
+    <!-- Bamboo stems and narrow, naturally tapered leaf silhouettes. -->
+    <g fill="#80b595" opacity=".55">
+      <path d="M493 180c22-49 39-91 69-146" stroke="#82b297" stroke-width="1.2"/>
+      <path d="M526 109c-23-9-40-5-53 0 19 1 34 7 49 8z"/>
+      <path d="M531 96c-10-24-28-33-42-38 11 17 17 32 38 45z"/>
+      <path d="M541 76c14-21 30-29 49-31-15 9-25 24-45 35z"/>
+      <path d="M549 61c-3-22-11-35-22-45 6 19 7 34 20 51z"/>
+      <path d="M514 138c12-19 29-29 51-31-17 8-27 25-48 38z"/>
+      <path d="M557 45c10-13 20-19 34-20-10 5-17 16-31 24z"/>
+      <path d="M382 168c-8-32-23-59-40-77" stroke="#82b297" stroke-width=".85"/>
+      <path d="M365 126c-18-4-32 0-44 7 16-2 28 4 47 1z"/>
+      <path d="M356 111c4-18-1-32-8-42 1 17-4 26 5 42z"/>
+      <path d="M372 143c9-12 18-18 32-20-11 8-16 19-30 25z"/>
+    </g>
+    <!-- Qingzhu Fengyun sword: a jade blade, thin gold spine, bamboo grip and disc guard. -->
+    <g transform="translate(435 87) rotate(-19)">
+      <path d="m-166 0 187-8 16 4v8L21 8z" fill="url(#jade)" stroke="#9bcbac" stroke-width=".65"/>
+      <path d="M-161 0H36" stroke="url(#gold)" stroke-width="1"/>
+      <path d="m-142 0 163-5 12 3" stroke="#c6ead0" stroke-width=".65" opacity=".55"/>
+      <path d="M25-6h7m-7 12h7" stroke="#c7b57b" stroke-width=".8"/>
+      <ellipse cx="40" cy="0" rx="3.6" ry="15" fill="#486f50" stroke="#d6c58a" stroke-width="1.1"/>
+      <path d="M40-12v24" stroke="#a3c999" stroke-width=".9"/>
+      <path d="M44-4h44v8H44z" fill="#608c64" stroke="#a8c18b" stroke-width=".85"/>
+      <path d="M54-5v10m11-10v10m11-10v10" stroke="#d6c58a" stroke-width="1.1"/>
+      <path d="m88-5 7-3v16l-7-3z" fill="#778d5b" stroke="#d6c58a" stroke-width=".9"/>
+      <path d="M95 0c12 1 9 9 17 12 9 4 13-2 20 2" stroke="#b6c89d" stroke-width=".85" opacity=".65"/>
+    </g>
+    <g fill="#d6c58a" opacity=".65">
+      <circle cx="406" cy="31" r="1"/>
+      <circle cx="471" cy="145" r=".9"/>
+      <circle cx="578" cy="98" r=".8"/>
+    </g>
+  </g>
+</svg>

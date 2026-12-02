@@ -1,0 +1,202 @@
+{
+  "conditions": "主业务库只读逐表逐行核对，排除会话与配置；不输出任何业务行或秘密",
+  "unchanged": [
+    {
+      "table": "categories",
+      "before": 35,
+      "after": 35,
+      "equal": true
+    },
+    {
+      "table": "wallets",
+      "before": 22,
+      "after": 22,
+      "equal": true
+    },
+    {
+      "table": "ledger",
+      "before": 128,
+      "after": 128,
+      "equal": true
+    },
+    {
+      "table": "products",
+      "before": 18,
+      "after": 18,
+      "equal": true
+    },
+    {
+      "table": "offers",
+      "before": 15,
+      "after": 15,
+      "equal": true
+    },
+    {
+      "table": "batches",
+      "before": 8,
+      "after": 8,
+      "equal": true
+    },
+    {
+      "table": "acquisitions",
+      "before": 8,
+      "after": 8,
+      "equal": true
+    },
+    {
+      "table": "orders",
+      "before": 9,
+      "after": 9,
+      "equal": true
+    },
+    {
+      "table": "commissions",
+      "before": 6,
+      "after": 6,
+      "equal": true
+    },
+    {
+      "table": "refunds",
+      "before": 4,
+      "after": 4,
+      "equal": true
+    },
+    {
+      "table": "withdrawals",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "transfers",
+      "before": 2,
+      "after": 2,
+      "equal": true
+    },
+    {
+      "table": "signins",
+      "before": 6,
+      "after": 6,
+      "equal": true
+    },
+    {
+      "table": "messages",
+      "before": 47,
+      "after": 47,
+      "equal": true
+    },
+    {
+      "table": "audit",
+      "before": 97,
+      "after": 97,
+      "equal": true
+    },
+    {
+      "table": "staff_roles",
+      "before": 5,
+      "after": 5,
+      "equal": true
+    },
+    {
+      "table": "addresses",
+      "before": 1,
+      "after": 1,
+      "equal": true
+    },
+    {
+      "table": "payout_profiles",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "job_runs",
+      "before": 5,
+      "after": 5,
+      "equal": true
+    },
+    {
+      "table": "identities",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "identity_challenges",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "realname_applications",
+      "before": 2,
+      "after": 2,
+      "equal": true
+    },
+    {
+      "table": "users",
+      "before": 11,
+      "after": 11,
+      "equal": true
+    },
+    {
+      "table": "auth_rate_limits",
+      "before": 2,
+      "after": 2,
+      "equal": true
+    },
+    {
+      "table": "password_email_resets",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "account_help_threads",
+      "before": 1,
+      "after": 1,
+      "equal": true
+    },
+    {
+      "table": "account_help_messages",
+      "before": 2,
+      "after": 2,
+      "equal": true
+    },
+    {
+      "table": "product_reports",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "conversations",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "conversation_messages",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "conversation_reads",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "table": "report_evidence",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    }
+  ],
+  "changed": [],
+  "changed_setting_keys": [
+    "brand_name"
+  ],
+  "foreign_keys": 0
+}

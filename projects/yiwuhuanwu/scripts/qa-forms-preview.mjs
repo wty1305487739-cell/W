@@ -1,0 +1,21 @@
+// 本脚本只创建可随时丢弃的内存测试环境，不读取用户业务数据库。
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createApplication } from '../server/index.mjs';
+import { bankLabel } from '../server/contact-details.mjs';
+import { now } from '../server/db.mjs';
+const dir=mkdtempSync(join(tmpdir(),'yiwu-forms-qa-'));
+const app=createApplication({database:':memory:',demo:true,jobs:false,dataKeyPath:join(dir,'recipient.key')}),s=app.service;
+const admin=s.one('SELECT * FROM users WHERE id=3'),buyer=s.one('SELECT * FROM users WHERE id=5'),merchant=s.one('SELECT * FROM users WHERE id=6');
+for(const[title,price]of [['浏览器待收购取消示例',15000],['浏览器待确认取消示例',1000],['浏览器待交接取消示例',2000]])s.run('INSERT INTO offers(user_id,category_id,title,description,price,created_at,quantity) VALUES(5,4,?,?,?,?,1)',title,'内存环境虚构物品，不是真实出售',price,now());
+s.batchCreate(admin,{budget:100,price_cap:100,manual:false});
+s.acquisitionAction(buyer,s.one("SELECT a.id FROM acquisitions a JOIN offers o ON o.id=a.offer_id WHERE o.title='浏览器待交接取消示例'").id,{action:'confirm'});
+s.settingsUpdate(admin,{product_review:true});
+s.saveProduct(merchant,{title:'浏览器待审商品取消示例',category_id:4,price:10,stock:2,shipping:0});
+s.saveProduct(merchant,{title:'浏览器修改待审示例',category_id:4,price:250,stock:2,shipping:10},1);
+const card={account_name:'虚构测试户',card_number:'0000000012345678',bank_name:'虚构测试银行',branch_name:'虚构支行'};
+s.run('INSERT INTO payout_profiles(user_id,label,secret,is_default) VALUES(5,?,?,1)',bankLabel(card),s.encrypt(JSON.stringify(card)));
+s.run('INSERT INTO addresses(user_id,name,phone,address,province,city,district,detail,is_default) VALUES(5,?,?,?,?,?,?,?,1)','虚构收货人','13800000003','测试省 测试市 测试区 测试街道8号','测试省','测试市','测试区','测试街道8号');
+app.server.listen(Number(process.env.QA_PORT||3007),'127.0.0.1',()=>console.log('一次性内存 QA：http://127.0.0.1:'+(process.env.QA_PORT||3007)+'；关闭后测试数据全部丢弃'));
+const stop=()=>app.server.close(()=>{app.db.close();rmSync(dir,{recursive:true,force:true});process.exit(0);});process.on('SIGINT',stop);process.on('SIGTERM',stop);

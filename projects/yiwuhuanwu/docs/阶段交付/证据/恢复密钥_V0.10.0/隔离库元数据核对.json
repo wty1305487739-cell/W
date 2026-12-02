@@ -1,0 +1,14 @@
+{
+  "phone_nullable": true,
+  "email_only_users": 2,
+  "recovery_hashes": [
+    3,
+    64,
+    64
+  ],
+  "audit_plaintext_key_occurrences": 0,
+  "merchant_old_sessions_after_reset": 0,
+  "rate_buckets": 13,
+  "max_rate_hits": 8,
+  "foreign_key_violations": 0
+}

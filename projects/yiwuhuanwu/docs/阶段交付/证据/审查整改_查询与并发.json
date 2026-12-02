@@ -1,0 +1,107 @@
+{
+  "scope": "本地SQLite内存库、单Node进程；10万条合成订单+10万条合成流水，12个账户资产；顺序查询25轮。HTTP仅本机25并发共100次读取，非正式生产容量验收。",
+  "cases": [
+    {
+      "name": "资产流水分页",
+      "median_ms": 0.037,
+      "p95_ms": 0.053,
+      "returned": 20,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH ledger USING INDEX ledger_account (user_id=? AND asset=?)"
+        }
+      ]
+    },
+    {
+      "name": "流水按业务号",
+      "median_ms": 0.013,
+      "p95_ms": 0.018,
+      "returned": 1,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH ledger USING INDEX ledger_owner_business (user_id=? AND ref=?)"
+        }
+      ]
+    },
+    {
+      "name": "流水时间范围",
+      "median_ms": 0.038,
+      "p95_ms": 0.042,
+      "returned": 20,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 49,
+          "detail": "SEARCH ledger USING INDEX ledger_account_period (user_id=? AND asset=? AND created_at>? AND created_at<?)"
+        }
+      ]
+    },
+    {
+      "name": "最新订单及售后",
+      "median_ms": 0.074,
+      "p95_ms": 0.082,
+      "returned": 20,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH orders USING INDEX orders_buyer_recent (buyer_id=?)"
+        },
+        {
+          "id": 45,
+          "parent": 0,
+          "notused": 0,
+          "detail": "CORRELATED SCALAR SUBQUERY 1"
+        },
+        {
+          "id": 50,
+          "parent": 45,
+          "notused": 52,
+          "detail": "SEARCH refunds USING COVERING INDEX refunds_order (order_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "到期商家结算扫描",
+      "median_ms": 0.005,
+      "p95_ms": 0.008,
+      "returned": 0,
+      "plan": [
+        {
+          "id": 4,
+          "parent": 0,
+          "notused": 50,
+          "detail": "SEARCH orders USING INDEX orders_due_settlement (status=? AND settlement_due_at<?)"
+        }
+      ]
+    },
+    {
+      "name": "实际商家收入汇总及20条订单",
+      "median_ms": 35.597,
+      "p95_ms": 36.249,
+      "returned": 20
+    },
+    {
+      "name": "实际财务对账12个账户资产",
+      "median_ms": 24.474,
+      "p95_ms": 25.362,
+      "returned": 12
+    }
+  ],
+  "http": {
+    "concurrency": 25,
+    "requests": 100,
+    "failed": 0,
+    "elapsed_ms": 89.11,
+    "median_ms": 10.008,
+    "p95_ms": 43.465
+  }
+}

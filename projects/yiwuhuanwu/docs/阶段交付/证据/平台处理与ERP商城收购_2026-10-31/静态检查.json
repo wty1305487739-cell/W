@@ -1,0 +1,31 @@
+{
+  "syntax_files": [
+    "public/account-center.js",
+    "public/admin-ui/erp-workspace.js",
+    "public/direct-sales.js",
+    "public/experience-ui.js",
+    "public/market-acquisition-ui.js",
+    "public/messages-ui.js",
+    "public/product-moderation.js",
+    "public/review-ui.js",
+    "public/shared/app.js",
+    "public/trade-contact-ui.js",
+    "public/v3-ui.js",
+    "server/admin-directory.mjs",
+    "server/errors.mjs",
+    "server/experience.mjs",
+    "server/index.mjs",
+    "server/market-acquisition.mjs",
+    "server/messages.mjs",
+    "server/operations.mjs",
+    "server/password-auth.mjs",
+    "server/service.mjs",
+    "server/upgrade.mjs",
+    "server/user-management.mjs"
+  ],
+  "result": "通过",
+  "erp_build_modules": 599,
+  "gzip_matches": true,
+  "new_delivery_links_missing": [],
+  "functional_validation": "Computer Use人工点击；未运行命令功能测试"
+}

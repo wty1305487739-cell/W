@@ -1,0 +1,27 @@
+data/
+backups/
+.env
+node_modules/
+*.log
+public/uploads/
+# 本机凭据、运行数据及环境文件不进入源码仓库。
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+.ssh/
+.git-credentials
+.netrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+releases/
+*.tmp
+.DS_Store

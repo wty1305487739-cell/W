@@ -1,0 +1,37 @@
+{
+  "client_list": [
+    {
+      "label": "平台客服头像",
+      "src": "/assets/brand/taobai-support-red-v1.png"
+    },
+    {
+      "label": "青禾生活头像",
+      "src": "/uploads/18cf1513f4157064263e70d198d6022f.png"
+    }
+  ],
+  "merchant_messages": {
+    "count": 50,
+    "last": [
+      {
+        "label": "青禾生活头像",
+        "src": "/uploads/18cf1513f4157064263e70d198d6022f.png"
+      },
+      {
+        "label": "陈同学头像",
+        "src": "/uploads/932e258fc47e7542ef9d139ffb1d8568.png"
+      }
+    ]
+  },
+  "erp_messages": [
+    {
+      "label": "陈同学头像",
+      "loaded": true,
+      "src": "/uploads/932e258fc47e7542ef9d139ffb1d8568.png"
+    },
+    {
+      "label": "平台客服头像",
+      "loaded": true,
+      "src": "/assets/brand/taobai-support-red-v1.png"
+    }
+  ]
+}

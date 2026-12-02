@@ -1,0 +1,29 @@
+{
+  "mode": "home",
+  "route": "client#market",
+  "rate_bits_per_second": 3000000,
+  "expected_images": 3,
+  "encoded_bytes": 4782382,
+  "reference_window_ms": 12829,
+  "last_reference_from_navigation_ms": 13004,
+  "resources": [
+    {
+      "file": "/assets/reference-orders.png",
+      "bytes": 1346987,
+      "transfer_bytes": 1347287,
+      "duration_ms": 10815
+    },
+    {
+      "file": "/assets/reference-v3.png",
+      "bytes": 1697579,
+      "transfer_bytes": 1697879,
+      "duration_ms": 12709
+    },
+    {
+      "file": "/assets/reference-home.png",
+      "bytes": 1737816,
+      "transfer_bytes": 1738116,
+      "duration_ms": 12829
+    }
+  ]
+}

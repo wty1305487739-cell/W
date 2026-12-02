@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // The empty entry URL opens login; explicit blog routes remain usable after login.
+      if (!location.hash || location.hash === '#') {
+        document.documentElement.style.visibility = 'hidden';
+        const login = new URL('./login/', location.href);
+        login.search = location.search;
+        location.replace(login.href);
+      }
+    </script>
+    <meta name="theme-color" content="#0a1528" />
+    <meta name="blog-release" content="2026-11-05-cultivation" />
+    <meta name="description" content="一个关于文字、生活、音乐与成长的个人博客。" />
+    <title>Y.の博客</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./wallpaper-settings.css" />
+    <link rel="stylesheet" href="./effects.css" />
+    <link rel="stylesheet" href="./profile-card.css" />
+    <link rel="stylesheet" href="./music-card.css" />
+    <link rel="stylesheet" href="./wallpaper-motion.css" />
+    <link rel="stylesheet" href="./moonlit-theme.css" />
+    <link rel="stylesheet" href="./daylight-theme.css" />
+    <link rel="stylesheet" href="./profile-art.css" />
+    <link rel="stylesheet" href="./sections.css" />
+    <link rel="stylesheet" href="./kirameku-motion.css" />
+    <link rel="stylesheet" href="./friend-layout.css" />
+    <link rel="stylesheet" href="./fanren-glass-frames.css" />
+    <link rel="stylesheet" href="./readability-polish.css" />
+    <link rel="stylesheet" href="./account-cultivation.css" />
+    <link rel="stylesheet" href="./cursor.css" />
+    <script defer src="./assets/backgrounds/media.js"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+    <script defer src="./wallpaper-settings.js"></script>
+    <script defer src="./lyric-bar.js"></script>
+    <script defer src="./effects.js"></script>
+    <script defer src="./wallpaper-motion.js"></script>
+    <script defer src="./profile-art.js"></script>
+    <script defer src="./profile-account.js"></script>
+    <script defer src="./blog-data.js"></script>
+    <script defer src="./content-sync.js"></script>
+    <script defer src="./api-adapter.js"></script>
+    <script defer src="./novel-reader.js"></script>
+    <script defer src="./photowall-motion.js"></script>
+    <script defer src="./timeline-motion.js"></script>
+    <script defer src="./section-dynamics.js"></script>
+    <script defer src="./home-motion.js"></script>
+    <script defer src="./route-loading.js"></script>
+    <script defer src="./sections.js"></script>
+    <script defer src="./public-motion.js"></script>
+  </head>
+  <body class="is-sections-demo">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="site-background" id="site-background" aria-hidden="true" hidden>
+      <div class="site-background-poster" id="site-background-poster"></div>
+      <div class="site-background-shade"></div>
+    </div>
+
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.8 8.8 0 0 1 9.2 3.8 8.9 8.9 0 1 0 20.2 14.8Z"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></symbol>
+      <symbol id="icon-track-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-track-next" viewBox="0 0 24 24"><path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-track-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-track-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-headphones" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 14h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 7.1L21 11l-7.1 1.9L12 20l-1.9-7.1L3 11l7.1-1.9L12 2Z"/></symbol>
+    </svg>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand" href="#home" data-page-link="home" aria-label="返回首页">
+            <span class="brand-name" id="brand-name">Y.の博客</span>
+          </a>
+
+          <nav class="main-nav" id="main-nav" aria-label="主导航">
+            <a href="#home" data-page-link="home" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#home"/></svg><span>首页</span></a>
+            <a href="#articles" data-page-link="articles"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#articles"/></svg><span>文章</span></a>
+            <a href="#moments" data-page-link="moments"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#moments"/></svg><span>动态</span></a>
+            <a href="#forum" data-page-link="forum"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#forum"/></svg><span>论坛</span></a>
+            <a href="#novels" data-page-link="novels"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#novels"/></svg><span>小说</span></a>
+            <a href="#favorites" data-page-link="favorites"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#favorites"/></svg><span>收藏夹</span></a>
+            <a href="#projects" data-page-link="projects"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#projects"/></svg><span>项目</span></a>
+            <a href="#friends" data-page-link="friends"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#friends"/></svg><span>好友</span></a>
+            <a href="#photos" data-page-link="photos"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#photos"/></svg><span>照片墙</span></a>
+            <a href="#growth" data-page-link="growth"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#growth"/></svg><span>成长</span></a>
+            <a href="#music" data-page-link="music"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#music"/></svg><span>音乐</span></a>
+            <a href="#about" data-page-link="about"><svg class="nav-icon" aria-hidden="true"><use href="./assets/fanren-navigation-icons.svg#about"/></svg><span>关于</span></a>
+          </nav>
+
+          <div class="header-actions">
+            <button class="wallpaper-only-toggle" id="wallpaper-only-toggle" type="button" aria-pressed="false">看壁纸</button>
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换到白天模式" title="切换白天或黑夜模式">
+              <svg class="icon icon-moon"><use href="#icon-moon"/></svg>
+              <svg class="icon icon-sun"><use href="#icon-sun"/></svg>
+            </button>
+            <button class="icon-button bottle-toggle" id="settings-toggle" type="button" aria-label="打开设置" aria-expanded="false" aria-controls="settings-panel" title="掌天瓶 · 设置">
+              <img class="bottle-icon" src="./assets/zhangtian-bottle-jade-hd.png" width="32" height="42" alt="" aria-hidden="true" />
+            </button>
+            <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="main-nav">
+              <svg class="icon menu-open-icon" aria-hidden="true"><use href="./assets/navigation-icons.svg#menu"/></svg>
+              <svg class="icon menu-close-icon" aria-hidden="true"><use href="./assets/navigation-icons.svg#close"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="settings-panel" id="settings-panel" hidden>
+          <div class="settings-title">显示设置</div>
+          <fieldset class="theme-options">
+            <legend>外观</legend>
+            <label><input type="radio" name="theme" value="system" /> 跟随系统</label>
+            <label><input type="radio" name="theme" value="light" /> 白天</label>
+            <label><input type="radio" name="theme" value="dark" /> 黑夜</label>
+          </fieldset>
+          <div class="background-settings">
+            <div class="background-settings-title">背景画面</div>
+            <p id="background-title"></p>
+            <p id="background-status" role="status">静态壁纸</p>
+            <button id="background-toggle" class="background-toggle" type="button" aria-pressed="false" hidden>播放背景</button>
+          </div>
+          <a id="admin-entry" href="./admin/" hidden style="padding:12px 0 0;color:var(--text);font-size:13px">博客管理</a>
+        </div>
+      </header>
+
+      <main id="main" class="page-main">
+        <h1 class="sr-only" id="page-title">Y.の博客</h1>
+
+        <section class="search-section" aria-label="站内搜索">
+          <form class="search-form" id="search-form" role="search">
+            <label class="sr-only" for="site-search">搜索博客内容</label>
+            <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="site-search" name="query" type="search" placeholder="搜索文章、动态、小说和更多内容..." autocomplete="off" />
+            <button type="submit">搜索</button>
+          </form>
+        </section>
+
+        <div id="home-overview">
+        <section class="feature-grid" aria-label="个人资料和音乐播放器">
+          <article class="profile-card card">
+            <img class="profile-scene" id="profile-scene" src="./assets/profile-nangongque20.jpg" alt="" aria-hidden="true" />
+            <div class="profile-scene-shade" aria-hidden="true"></div>
+            <div class="profile-body">
+              <div class="profile-main">
+                <button type="button" class="avatar" id="profile-avatar" aria-label="修改我的个人档案" aria-haspopup="dialog"><span id="avatar-letter">Y.</span></button>
+                <div class="profile-name-group">
+                  <span class="profile-eyebrow">山海一程 · 修行有记</span>
+                  <div class="profile-heading"><h2 id="owner-name">Y.</h2><span class="realm-badge" data-account-realm></span></div>
+                  <p class="owner-title" data-account-title hidden></p>
+                  <p id="owner-bio">在自己的频率里，认真记录每一天。</p>
+                  <div class="tag-list" id="tag-list" aria-label="个人标签" hidden></div>
+                </div>
+              </div>
+              <div class="profile-stats">
+                <div><strong id="stat-articles">0</strong><span>文章</span></div>
+                <div><strong id="stat-moments">0</strong><span>说说</span></div>
+                <div><strong id="stat-photos">0</strong><span>照片</span></div>
+              </div>
+            </div>
+            <span class="profile-seal" aria-hidden="true">道心不改</span>
+          </article>
+
+          <article class="music-card card" id="music-card">
+            <img class="music-scene" src="./assets/backgrounds/night-poster.jpg" alt="" aria-hidden="true" />
+            <div class="track-header">
+              <div class="album-art" id="track-art"><img id="track-cover" src="./assets/music-cover-default.svg" alt="歌曲封面" /></div>
+              <div class="track-copy">
+                <span class="music-source">山海听音</span>
+                <h2><a id="netease-link" target="_blank" rel="noopener noreferrer" title="在网易云音乐打开"><span id="track-title">等待添加歌曲</span></a></h2>
+                <p id="track-artist">音乐，伴你同行</p>
+              </div>
+            </div>
+            <div class="lyrics" aria-live="polite"><p id="lyric-current">暂无歌词</p><p id="lyric-next" hidden></p></div>
+            <div class="player-bottom">
+              <div class="progress-row"><span id="current-time">00:00</span><label class="sr-only" for="music-progress">歌曲播放进度</label><input id="music-progress" type="range" min="0" max="100" value="0" disabled /><span id="duration">00:00</span></div>
+              <div class="player-controls">
+                <button type="button" id="prev-track" class="transport" aria-label="上一曲" disabled><svg class="icon" aria-hidden="true"><use href="#icon-track-prev"/></svg></button>
+                <button type="button" id="play-toggle" class="play-button" aria-label="播放" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#icon-track-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#icon-track-pause"/></svg></button>
+                <button type="button" id="next-track" class="transport" aria-label="下一曲" disabled><svg class="icon" aria-hidden="true"><use href="#icon-track-next"/></svg></button>
+              </div>
+            </div>
+            <p class="sr-only" id="player-status" role="status">播放器等待添加歌曲</p>
+            <audio id="audio-player" preload="metadata"></audio>
+          </article>
+        </section>
+
+        <button class="signal-quote" id="lyric-bar" type="button" aria-label="换一句凡人修仙传台词" aria-describedby="lyric-bar-accessible" title="点击换一句凡人修仙传台词">
+          <span class="lyric-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lyric-copy" aria-hidden="true"><span class="lyric-line"><span id="lyric-bar-text">人生如棋，落子无悔；如箭离弦，永不回头。</span><span class="lyric-caret"></span></span></span>
+          <span class="lyric-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg></span>
+          <span class="sr-only" id="lyric-bar-accessible" role="status" aria-live="polite">人生如棋，落子无悔；如箭离弦，永不回头。</span>
+        </button>
+
+        <section class="home-content" aria-label="博客内容">
+          <section class="card preview-card photo-preview">
+            <div class="card-heading"><h2>照片墙</h2><a href="#photos" data-page-link="photos">查看全部</a></div>
+            <div id="home-photos" class="preview-content"></div>
+          </section>
+          <div class="feed-column">
+            <section class="card preview-card article-preview">
+              <div class="card-heading"><h2>最新文章</h2><a href="#articles" data-page-link="articles">查看全部</a></div>
+              <div id="home-articles" class="preview-content"></div>
+            </section>
+            <div class="secondary-grid">
+              <section class="card preview-card">
+                <div class="card-heading"><h2>最新动态</h2><a href="#moments" data-page-link="moments">查看全部</a></div>
+                <div id="home-moments" class="preview-content"></div>
+              </section>
+              <section class="card preview-card">
+                <div class="card-heading"><h2>项目</h2><a href="#projects" data-page-link="projects">查看全部</a></div>
+                <div id="home-projects" class="preview-content"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <section class="content-panel" id="content-panel" aria-live="polite" hidden><div class="panel-heading"><h2 id="panel-title">最新动态</h2><p id="panel-description">这里将出现你发布的文章和故事。</p></div><div id="panel-content" class="panel-content"></div></section>
+      </main>
+      <dialog id="demo-dialog" class="demo-dialog"><button type="button" class="dialog-close" data-action="close-dialog" aria-label="关闭弹窗">×</button><div id="dialog-content"></div></dialog>
+      <div id="demo-toast" class="demo-toast" role="status" hidden></div>
+      <footer class="site-footer"><div class="cultivation-clock" title="累计停留时间，离开页面或切到后台时暂停"><span class="cultivation-label">修炼时间</span><time id="cultivation-time" role="timer" aria-live="off" datetime="PT0S">0 天 00 时 00 分 00 秒</time></div><span class="footer-quote">在每一次记录里，与你相遇。</span></footer>
+    </div>
+  </body>
+</html>

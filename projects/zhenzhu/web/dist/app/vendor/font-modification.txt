@@ -1,0 +1,2 @@
+2026-11-17: AR PL UKai CN extracted from TTC, subset to Zhenzhu preview UI glyphs, exported as TTF. Glyph outlines unchanged. Distributed under ARPHIC PUBLIC LICENSE.
+Subset created using work/handdrawn-preview/build-font.py.

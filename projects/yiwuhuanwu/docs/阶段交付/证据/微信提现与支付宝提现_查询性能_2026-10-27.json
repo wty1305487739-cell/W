@@ -1,0 +1,73 @@
+{
+  "scope": "本地SQLite内存，10万合成用户、微信绑定及提现；单进程顺序查询25轮，非生产并发或真实渠道耗时",
+  "cases": [
+    {
+      "name": "微信绑定查询：优化前",
+      "returned": 1,
+      "median_ms": 6.368,
+      "p95_ms": 6.74,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 63,
+          "detail": "SEARCH identities USING INDEX sqlite_autoindex_identities_1 (appid=?)"
+        },
+        {
+          "id": 25,
+          "parent": 0,
+          "notused": 0,
+          "detail": "USE TEMP B-TREE FOR ORDER BY"
+        }
+      ]
+    },
+    {
+      "name": "微信绑定查询：索引后",
+      "returned": 1,
+      "median_ms": 0.006,
+      "p95_ms": 0.011,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH identities USING INDEX identities_user (user_id=? AND appid=?)"
+        }
+      ]
+    },
+    {
+      "name": "实际提现历史：10万记录首页20条",
+      "returned": 20,
+      "median_ms": 0.063,
+      "p95_ms": 0.218,
+      "plan": [
+        {
+          "id": 11,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 15,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH w USING INDEX withdrawals_user (user_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "单笔提现查单准备",
+      "returned": 1,
+      "median_ms": 0.011,
+      "p95_ms": 0.013,
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH withdrawals USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "backup": "backups/恢复密钥改版前_20261029/2026-10-29T09-08-35-520Z",
+  "original_fields": {
+    "users": {
+      "rows": 7,
+      "all_original_columns_equal": true
+    },
+    "wallets": {
+      "rows": 14,
+      "all_original_columns_equal": true
+    },
+    "orders": {
+      "rows": 8,
+      "all_original_columns_equal": true
+    },
+    "products": {
+      "rows": 17,
+      "all_original_columns_equal": true
+    },
+    "ledger": {
+      "rows": 117,
+      "all_original_columns_equal": true
+    }
+  },
+  "foreign_key_violations": 0,
+  "phone_nullable": true,
+  "old_users_without_key_unchanged": 7
+}

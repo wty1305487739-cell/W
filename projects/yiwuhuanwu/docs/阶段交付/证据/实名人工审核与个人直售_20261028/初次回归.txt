@@ -1,0 +1,191 @@
+✔ 支付宝适配：RSA2请求签名、原始JSON返回验签、转账与查单业务号对应 (81.63464ms)
+✔ 支付宝适配：金额被篡改的返回不能通过验签 (63.658515ms)
+✔ 支付宝适配：未配置独立应用、签名密钥或转账场景时不开通能力 (49.187073ms)
+✔ 金额采用精确分单位，拒绝无效精度 (0.274047ms)
+✔ 订单款预结算，完成后商家获得易货额及运费，两级计佣 (45.044506ms)
+✔ 订单重复请求只扣款一次，余额不足整体回滚 (35.387651ms)
+✔ 注册仅增加直推人数，不产生佣金 (52.921412ms)
+✔ 没有平台服务费的完成订单不产生佣金 (32.323913ms)
+✔ 部分退款按实际服务费冲回佣金，全额退款最终归零 (34.01143ms)
+✔ 已提现佣金冲回保留负向现金余额供后续收入抵扣 (33.046152ms)
+✔ 收购必须经过核实、货主确认、实物验收才发放，不能重复发放 (32.370945ms)
+✔ 同一物品不会被两个批次重复收购 (31.573099ms)
+✔ 回收额度批次预占再投放，不算新增发行 (30.811876ms)
+✔ 签到按北京时间同日只发放一次 (31.312392ms)
+✔ 一单限制由ERP启停，退款后按状态释放 (32.440903ms)
+✔ 普通用户不能发布售卖商品，审核开启后须平台通过 (31.830853ms)
+✔ 修改审核期间继续销售原内容，审批不恢复已售出的库存 (31.789078ms)
+✔ 转让手续费以现金收取，重复提交不重复转账 (32.494165ms)
+✔ 银行卡提现预占、完成及驳回正确，真实收款资料可解密 (33.151037ms)
+✔ 微信提现未开通时不创建申请、不占用余额 (31.109988ms)
+✔ 直属用户统计合计不随当前分页改变，累计获取排除退款 (31.906834ms)
+✔ 批次分段筛选不设置500件业务上限，暂停时不允许发放 (42.483664ms)
+✔ 退费规则使用下单快照，客户端不能绕过不退费配置 (33.30089ms)
+✖ tests/desktop-v3.test.mjs (0.031365ms)
+✖ tests/experience.test.mjs (0.024277ms)
+✖ tests/functional.test.mjs (0.017879ms)
+✖ tests/http.test.mjs (0.015595ms)
+✔ 迁移：旧版数据库增加退款字段，保留账号、余额及已结算运费 (1901.073757ms)
+✔ 迁移：旧地址、银行卡密文和出让申请保留，新增分栏及取消字段可重复升级 (1874.948963ms)
+✖ tests/offer-intake.test.mjs (0.0359ms)
+✔ 独立出让页：新申请、不同重新发布来源及不同账号的草稿互相隔离 (0.431646ms)
+✔ 独立出让页：再次从原申请进入不会覆盖已修改的草稿 (0.133397ms)
+✔ 独立出让页：提交成功后清理草稿，跳转离开不会重新保存已发布内容 (0.147028ms)
+✖ tests/personal-center.test.mjs (0.020999ms)
+✖ tests/portal-isolation.test.mjs (0.025231ms)
+✖ tests/product-page.test.mjs (0.041251ms)
+✖ tests/profiles-and-cancellation.test.mjs (0.018092ms)
+✔ 渠道适配：商户请求签名和微信响应验签，JSAPI及H5参数由现金费用生成 (44.709354ms)
+✔ 渠道适配：通知验签及AES-GCM解密，篡改通知不被接收 (114.324983ms)
+✔ 渠道适配：转账姓名加密及场景参数；未配置场景报告不开启通道 (119.822727ms)
+✖ tests/review.test.mjs (0.031878ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 31
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4941.163151
+
+✖ failing tests:
+
+test at tests/desktop-v3.test.mjs:1:1
+✖ tests/desktop-v3.test.mjs (0.031365ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/experience.test.mjs:1:1
+✖ tests/experience.test.mjs (0.024277ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/functional.test.mjs:1:1
+✖ tests/functional.test.mjs (0.017879ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/http.test.mjs:1:1
+✖ tests/http.test.mjs (0.015595ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/offer-intake.test.mjs:1:1
+✖ tests/offer-intake.test.mjs (0.0359ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/personal-center.test.mjs:1:1
+✖ tests/personal-center.test.mjs (0.020999ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/portal-isolation.test.mjs:1:1
+✖ tests/portal-isolation.test.mjs (0.025231ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/product-page.test.mjs:1:1
+✖ tests/product-page.test.mjs (0.041251ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/profiles-and-cancellation.test.mjs:1:1
+✖ tests/profiles-and-cancellation.test.mjs (0.018092ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)
+
+test at tests/review.test.mjs:1:1
+✖ tests/review.test.mjs (0.031878ms)
+  SyntaxError: missing ) after argument list
+      at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+      at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+      at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+      at ModuleJob.link (node:internal/modules/esm/module_job:253:17)

@@ -1,0 +1,39 @@
+{
+  "users": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "wallets": {
+    "count": 22,
+    "original_columns_equal": true
+  },
+  "orders": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "products": {
+    "count": 20,
+    "original_columns_equal": true
+  },
+  "batches": {
+    "count": 11,
+    "original_columns_equal": true
+  },
+  "market_acquisitions": {
+    "count": 1,
+    "original_columns_equal": true
+  },
+  "ledger": {
+    "count": 141,
+    "original_columns_equal": true
+  },
+  "messages": {
+    "count": 61,
+    "original_columns_equal": true
+  },
+  "settings": {
+    "count": 57,
+    "original_columns_equal": true
+  },
+  "foreign_key_issues": []
+}

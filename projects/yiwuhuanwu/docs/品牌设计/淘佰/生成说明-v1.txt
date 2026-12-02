@@ -1,0 +1,12 @@
+品牌：淘佰
+日期：2026-11-01
+制作方式：内置 image_gen，设计概念初稿，PNG 格式。
+图形含义：交织流转的图形表达交换、连接与闲置物品的再流通；深绿与浅青柠色延续平台视觉。
+当前交付仅为 Logo 设计稿，尚未替换三端现有标识。
+生成提示词：
+Use case: logo-brand.
+Design a polished original brand logo for a Chinese secondhand barter marketplace named exactly “淘佰”.
+A single finished horizontal logo lockup, centered generously on a plain warm white background. A distinctive compact symbol on the left, the Chinese wordmark 淘佰 on the right. No presentation board, no alternate logos, no mockups, no slogan, no extra English.
+Concept: good objects circulating between people, finding new value. Create a bold minimal geometric emblem from two interlocking, softly rounded exchange ribbons. Suggest the letter T subtly through negative space without forcing it, and a welcoming connection. Memorable compact silhouette suitable for an app avatar. Avoid generic recycling triangles, coins, shopping carts, leaves, infinite loops, and copying any existing logo.
+Palette: deep forest green #123C30 with one controlled light citron accent #DDEC9C in the emblem; Chinese wordmark in deep forest green. Crisp flat vector-like shapes, solid fills, no gradients, no 3D, no shadows, no texture. Chinese typography custom-looking modern sans serif, generous solid strokes, subtle rounded corners, confident and approachable, excellent optical spacing. Ensure the two Chinese characters are exactly 淘佰 and fully legible.
+Beautifully balanced symbol and lettering with disciplined proportions, minimal premium contemporary Chinese retail brand identity. Wide landscape composition, high resolution, sharp edges, plenty of clean whitespace.

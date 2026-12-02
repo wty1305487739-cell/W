@@ -1,0 +1,87 @@
+{
+  "database": "data/forms-preview-0.3.1.sqlite",
+  "preview": "http://localhost:3008",
+  "original_preview_kept": "http://localhost:3006",
+  "shared_database": true,
+  "new_preview_jobs": false,
+  "backup_at": "2026-10-27T09:07:03.444Z",
+  "checked_at": "2026-10-27T09:10:25.018Z",
+  "integrity": "ok",
+  "tables": {
+    "users": {
+      "before": 7,
+      "after": 7,
+      "original_columns_unchanged": true
+    },
+    "products": {
+      "before": 8,
+      "after": 8,
+      "original_columns_unchanged": true
+    },
+    "orders": {
+      "before": 3,
+      "after": 3,
+      "original_columns_unchanged": true
+    },
+    "offers": {
+      "before": 2,
+      "after": 2,
+      "original_columns_unchanged": true
+    },
+    "acquisitions": {
+      "before": 0,
+      "after": 0,
+      "original_columns_unchanged": true
+    },
+    "batches": {
+      "before": 0,
+      "after": 0,
+      "original_columns_unchanged": true
+    },
+    "ledger": {
+      "before": 56,
+      "after": 56,
+      "original_columns_unchanged": true
+    },
+    "wallets": {
+      "before": 14,
+      "after": 14,
+      "original_columns_unchanged": true
+    },
+    "payout_profiles": {
+      "before": 0,
+      "after": 0,
+      "original_columns_unchanged": true
+    },
+    "addresses": {
+      "before": 0,
+      "after": 0,
+      "original_columns_unchanged": true
+    },
+    "withdrawals": {
+      "before": 0,
+      "after": 0,
+      "original_columns_unchanged": true
+    },
+    "refunds": {
+      "before": 3,
+      "after": 3,
+      "original_columns_unchanged": true
+    },
+    "commissions": {
+      "before": 1,
+      "after": 1,
+      "original_columns_unchanged": true
+    },
+    "settings": {
+      "before": 45,
+      "after": 45,
+      "original_columns_unchanged": true
+    },
+    "identities": {
+      "before": 0,
+      "after": 0,
+      "original_columns_unchanged": true
+    }
+  }
+}

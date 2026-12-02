@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#aa8b49" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" color="#a8c7af"><defs>
+    <linearGradient id="left-jade" x1="12" y1="4" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78b899" />
+      <stop offset=".42" stop-color="#28765f" />
+      <stop offset="1" stop-color="#124c43" />
+    </linearGradient>
+    <linearGradient id="left-gold" x1="6" y1="4" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3e4b5" />
+      <stop offset=".5" stop-color="#b5a16a" />
+      <stop offset="1" stop-color="#796843" />
+    </linearGradient>
+    <linearGradient id="left-wing" x1="4" y1="5" x2="15" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#397b84" />
+      <stop offset=".46" stop-color="#143e50" />
+      <stop offset="1" stop-color="#254b47" />
+    </linearGradient>
+    <linearGradient id="fr-right-ice" x1="7" y1="27" x2="22" y2="4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2477be" />
+      <stop offset=".48" stop-color="#55c6ed" />
+      <stop offset="1" stop-color="#d6faff" />
+    </linearGradient>
+    <linearGradient id="fr-right-bronze" x1="6" y1="10" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9ae85" />
+      <stop offset=".28" stop-color="#628c7c" />
+      <stop offset=".66" stop-color="#365e58" />
+      <stop offset="1" stop-color="#203d3b" />
+    </linearGradient>
+    <linearGradient id="fr-right-rim" x1="4" y1="12" x2="28" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bca365" />
+      <stop offset=".5" stop-color="#ead49b" />
+      <stop offset="1" stop-color="#8f7848" />
+    </linearGradient>
+    <linearGradient id="fr-right-feather-blue" x1="5" y1="7" x2="16" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b9e5ee" />
+      <stop offset=".5" stop-color="#5b98aa" />
+      <stop offset="1" stop-color="#315e71" />
+    </linearGradient>
+    <linearGradient id="fr-right-feather-gold" x1="15" y1="2" x2="16" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0b9" />
+      <stop offset=".5" stop-color="#dfb95e" />
+      <stop offset="1" stop-color="#8b6839" />
+    </linearGradient>
+    <linearGradient id="fr-right-feather-red" x1="27" y1="5" x2="18" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9a277" />
+      <stop offset=".5" stop-color="#b75c43" />
+      <stop offset="1" stop-color="#713c37" />
+    </linearGradient>
+    <linearGradient id="fr-right-leather" x1="7" y1="5" x2="25" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#465152" />
+      <stop offset=".5" stop-color="#252e31" />
+      <stop offset="1" stop-color="#101a20" />
+    </linearGradient>
+    <linearGradient id="fr-right-darkbronze" x1="7" y1="11" x2="25" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3e5b65" />
+      <stop offset=".5" stop-color="#203b48" />
+      <stop offset="1" stop-color="#0e2532" />
+    </linearGradient>
+    <linearGradient id="fr-right-jadeflag" x1="5" y1="16" x2="25" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3d9b85" />
+      <stop offset=".5" stop-color="#5eaa91" />
+      <stop offset="1" stop-color="#286d63" />
+    </linearGradient>
+  </defs>
+  <path d="M4.5 19C3.5 8 10.5 3 16 3.5S29.5 9 27.5 19" stroke="#b38c43" stroke-width="1.9" />
+    <path d="M5.5 15.5c-2-3 4.5-2.3 3-5.4s5.1-1.6 4.6-4.5 6.2 2 7.5.1 2.8 6 4.9 6.1.4 3.8 1.4 5.4" stroke="#ead091" stroke-width=".8" />
+    <path d="m16 22-9-7V7l7 3 2 10Zm0 0-4-10 4-7 4 7-3 10Zm0 0 9-7V7l-7 3-2 10Z" fill="#d0b16d" fill-opacity=".38" stroke="#b59a5c" stroke-width="1" />
+    <path d="m16 22-11 1-4-7 6-2 9 7Zm0 0 11 1 4-7-6-2-9 7Z" fill="#c3a364" fill-opacity=".3" stroke="#b59a5c" stroke-width="1" />
+    <path d="m16 22-9-2-5 4 6 5 7-2Zm0 0 8-2 6 4-6 5-7-2Z" fill="#d8bd80" fill-opacity=".4" stroke="#b59a5c" stroke-width="1" />
+    <path d="m16 22-6 4 4 4h7l3-4Z" fill="#c5a665" fill-opacity=".5" stroke="#b59a5c" stroke-width="1" />
+    <path d="m9 10 3 6-2-1m6-6v8m6-7-3 6 2-1M5 17l5 4m17-4-5 4M7 24l5 2m13-2-5 2m-5 0h4m-2-2v5" stroke="#efd99a" stroke-width=".9" />
+    <circle cx="16" cy="21.5" r="2.1" fill="#dfca8c" fill-opacity=".7" stroke="#a68a4e" stroke-width=".7" />
+  </svg>

@@ -1,0 +1,28 @@
+{
+  "backup": "backups/站内账号找回前_20261029/2026-10-29T09-54-06-054Z/",
+  "tables": {
+    "users": {
+      "rows": 9,
+      "all_original_columns_equal": true
+    },
+    "wallets": {
+      "rows": 18,
+      "all_original_columns_equal": true
+    },
+    "orders": {
+      "rows": 8,
+      "all_original_columns_equal": true
+    },
+    "products": {
+      "rows": 17,
+      "all_original_columns_equal": true
+    },
+    "ledger": {
+      "rows": 117,
+      "all_original_columns_equal": true
+    }
+  },
+  "foreign_key_violations": 0,
+  "real_help_threads": 0,
+  "pending_real_email_links": 0
+}

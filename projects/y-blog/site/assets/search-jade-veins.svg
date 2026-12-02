@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" viewBox="0 0 600 100" fill="none">
+  <defs>
+    <filter id="jade-soft" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="1.8"/>
+    </filter>
+    <filter id="jade-mist" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="vein-fade" x1="100" y1="50" x2="350" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="jade-right"><path d="M0 0h600v100H0z" fill="url(#vein-fade)"/></mask>
+  </defs>
+  <g mask="url(#jade-right)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subsurface clouds, quieter than the polished surface highlights. -->
+    <g filter="url(#jade-mist)" opacity=".2">
+      <path d="M142 90c36-31 68-23 103-42s58-2 100-17 66 9 98-3 70-6 95-21" stroke="#c3f6d0" stroke-width="14"/>
+      <path d="M302 93c28-7 47-30 69-29s39 18 61 4 40-8 61-20 52-13 95-10" stroke="#dff8df" stroke-width="11"/>
+      <path d="M212 3c28 19 53 9 76 28s34 17 57 17m74 50c18-21 43-20 63-37s48-13 83-23" stroke="#0b684b" stroke-width="12"/>
+    </g>
+    <!-- Mineral veins: irregular branching strands rather than a repeated pattern. -->
+    <g stroke="#d2f4d6" filter="url(#jade-soft)" opacity=".28">
+      <path d="M115 89c30-9 40-25 62-26s41 3 58-9 30-8 51-20 32-5 49-12 38-10 62-7" stroke-width="2.4"/>
+      <path d="M235 54c14 5 20 16 39 16s29-6 44 1 24 11 47 10" stroke-width="1.7"/>
+      <path d="M286 34c9 8 19 12 28 8s17-12 31-9 32 2 43-9 30-6 48-16" stroke-width="1.4"/>
+      <path d="M331 100c17-14 22-23 41-28s34-3 47-15 26-12 45-9 30-7 49-7 39 5 59-6 29-9 42-9" stroke-width="2.3"/>
+      <path d="M421 57c6-11 15-18 28-21s19-11 24-23 12-13 27-15" stroke-width="1.4"/>
+      <path d="M466 49c11 11 24 15 41 11s30 2 44 11 35 7 58 3" stroke-width="1.8"/>
+    </g>
+    <g stroke="#e1f7df" opacity=".3">
+      <path d="M257 53c11-5 20-11 29-12s14-6 22-8 13-2 20-6" stroke-width=".55"/>
+      <path d="M353 85c9-12 16-8 29-12s21-4 29-12 14-8 27-12 22 3 34-1" stroke-width=".7"/>
+      <path d="M443 44c6-9 14-9 19-18s6-14 13-18" stroke-width=".5"/>
+      <path d="M487 48c13-3 22-5 35-4s23 0 33-5 19-5 29-6" stroke-width=".55"/>
+    </g>
+    <!-- Sparse translucent inclusions suspended inside the green jade. -->
+    <g fill="#095c42" filter="url(#jade-soft)" opacity=".17">
+      <path d="M275 12c12 1 18 7 28 6s17 3 21 8c-12 0-23-6-32-4s-17-4-17-10z"/>
+      <path d="M384 36c8-8 20-9 29-7s20-2 27-4c-7 8-14 11-25 9s-21 0-31 2z"/>
+      <path d="M491 82c12-4 20-1 28-4s15-2 22 3c-11-1-15 4-25 3s-16 3-25-2z"/>
+      <path d="M558 10c9 0 17 6 27 5s16 2 23 6c-15-1-26-2-35-4s-12-3-15-7z"/>
+    </g>
+  </g>
+</svg>

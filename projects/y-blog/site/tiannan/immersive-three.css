@@ -1,0 +1,114 @@
+.env-world .e3-painting{overflow:hidden;pointer-events:auto;background:none!important;display:flex;flex-direction:column}
+.env-world .e3-photo-view{display:block;flex:1;min-height:0;width:100%;padding:0!important;margin:0!important;border:0!important;background:none!important;cursor:zoom-in;overflow:hidden}
+.env-world .e3-photo-window{width:100%;height:100%;display:grid;place-items:center;background:transparent;overflow:hidden}
+.env-world .e3-painting-image{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.74) contrast(.91) brightness(1.035);opacity:1}
+.env-world .e3-painting:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px #a8976750;background:repeating-linear-gradient(0deg,transparent 0 3px,#bfae7f0b 3px 4px);mix-blend-mode:multiply}
+.env-world .e3-painting-round .e3-photo-window{clip-path:ellipse(50% 49% at 50% 50%)}
+.env-world .e3-photo-open .e3-photo-window{background:#e6e0ce}
+.env-world .e3-photo-open .e3-painting-image{object-fit:contain;padding:18px;filter:saturate(.85) contrast(.96) brightness(1.02)}
+.env-world .e3-photo-open.e3-painting-round .e3-painting-image{width:82%;height:auto;max-height:90%;padding:0}
+.env-world .e3-frame-caption{background:none!important;overflow:visible!important;color:#624b2d;display:block;flex:0 0 120px;padding:10px 24px 6px;font-family:"Noto Serif CJK SC","Songti SC",serif;line-height:1;z-index:8;mix-blend-mode:multiply}
+.env-world .e3-frame-title{display:flex;align-items:center;justify-content:space-between;gap:20px;height:43px}
+.env-world .e3-frame-caption .e3-frame-name{font-size:28px;letter-spacing:.13em;text-align:center;color:#6e5533}
+.env-world .e3-frame-count{font-size:21px;font-family:Georgia,serif;font-variant-numeric:tabular-nums;color:#806746;letter-spacing:.04em;white-space:nowrap}
+.env-world .e3-frame-nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.env-world .e3-frame-step{font-family:inherit;font-size:25px;line-height:1.3;background:none;border:0;color:#4e3b26;letter-spacing:.1em;padding:10px 4px;min-height:48px;cursor:pointer;white-space:nowrap;opacity:.9;text-shadow:0 1px 0 #faf1ce88}
+.env-world .e3-frame-step:hover,.env-world .e3-frame-step:focus-visible{opacity:1;color:#9d682d;text-decoration:underline;text-underline-offset:7px;outline:none}
+.env-world .e3-painting-hotspot{z-index:5}
+.env-world .e3-jade-light,.env-world .e3-wheel-live,.env-world .e3-knob-live{background:none!important;pointer-events:none;overflow:visible!important}
+.env-world .e3-jade-light{border-radius:50%;opacity:.13;background:radial-gradient(ellipse,#bdf7e5a1 0,#aef5d650 44%,transparent 76%)!important;filter:drop-shadow(0 0 7px #99f9d977)}
+.env-world .e3-jade-light.is-playing{opacity:.9;animation:e3-jade-breathe 3.8s ease-in-out infinite}
+.env-world .e3-wheel-live svg,.env-world .e3-knob-live svg{width:100%;height:100%;display:block;overflow:visible}
+.env-world .e3-wheel-track{fill:none;stroke:#6a492d66;stroke-width:1.4}
+.env-world .e3-wheel-travel{fill:none;stroke:#ecd6a0;stroke-width:2;stroke-linecap:round;stroke-dasharray:0 100;filter:drop-shadow(0 0 4px #ffe3a3)}
+.env-world .e3-progress-needle{stroke:#c4f2dc;stroke-width:1.6;opacity:.55;filter:drop-shadow(0 0 4px #a6fbd7)}
+.env-world .e3-progress-tip{fill:#d4fce4;opacity:.8;filter:drop-shadow(0 0 5px #afffd9)}
+.env-world .e3-wheel-live.is-playing .e3-progress-needle{opacity:.96}
+.env-world .e3-wheel-live.is-playing .e3-progress-tip{fill:#efffd6;filter:drop-shadow(0 0 8px #cfffab)}
+.env-world .e3-music-engraving{display:block;background:none!important;pointer-events:auto;overflow:visible!important;color:#c5ab72;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:23px;letter-spacing:.02em;line-height:1;text-shadow:0 1px 1px #3c2416,0 -1px 0 #e6c89122;padding:1px 7px}
+.env-world .e3-music-readout-head,.env-world .e3-music-readout-foot{height:29px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.env-world .e3-music-state{font-size:24px;letter-spacing:.04em;font-weight:500;color:#f3dfad;white-space:nowrap}
+.env-world .e3-music-feedback{font-size:18px;line-height:1.2;color:#d8bd81;max-width:262px;text-align:right}
+.env-world .e3-music-time{font-size:23px;letter-spacing:.01em;font-family:Georgia,"Noto Serif CJK SC",serif;font-variant-numeric:tabular-nums;color:#e7d7ab;white-space:nowrap}
+.env-world .e3-music-percent{font:17px Georgia,serif;color:#d4b779}
+.env-world .e3-music-return{font-size:18px!important;letter-spacing:.05em;color:#e6ce95!important;padding:2px 0!important;min-height:28px}
+.env-world .e3-music-return:hover,.env-world .e3-music-return:focus-visible{color:#fff1c7!important;text-decoration:underline;text-underline-offset:4px;outline:1px solid #ecd7a077}
+.env-world .e3-volume-engraving{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 6px;color:#51361d;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:24px;letter-spacing:.12em;line-height:1;background:none!important;pointer-events:none;overflow:visible!important;text-shadow:0 1px 0 #dba76b66;mix-blend-mode:multiply}
+.env-world .e3-volume-value{font-family:Georgia,serif;font-size:25px;letter-spacing:.02em}
+.env-world .e3-volume-needle{stroke:#f6db9b;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 1px 2px #67451c)}
+.env-world .e3-volume-tip{fill:#ffe8ad;filter:drop-shadow(0 0 3px #fce4a8)}
+.env-world .e3-progress-wheel{cursor:crosshair}
+.env-world .e3-volume-knob{cursor:ns-resize;touch-action:none}
+.env-world .e3-play-jade{border-radius:50%}
+.env-world .e3-about-paper{color:#4d4434;background:none!important;overflow:hidden;mix-blend-mode:multiply;cursor:zoom-in}
+.env-world .e3-paper-writing{padding:20px 34px 16px;text-align:left;font-family:"Noto Serif CJK SC","Songti SC","STSong",serif;font-size:22px;line-height:1.85;color:#4b4235;text-shadow:0 .3px .2px #6c5a3d55;display:flex;flex-direction:column;height:500px;width:900px;box-sizing:border-box}
+.env-world .e3-paper-nav{display:flex;align-items:center;gap:27px;border-bottom:1px solid #947d5633;padding-bottom:8px;flex-shrink:0}
+.env-world .e3-paper-nav button{font-size:20px;line-height:1.5;letter-spacing:.12em;min-height:42px;padding:5px 0;color:#6b583d}
+.env-world .e3-paper-nav button[aria-current=page]{color:#8d492d;text-decoration:underline;text-underline-offset:7px}
+.env-world .e3-paper-nav button[data-paper-action=room]{margin-left:auto;letter-spacing:.06em}
+.env-world .e3-paper-page{overflow:auto;min-height:0;flex:1;padding:16px 4px 5px;scrollbar-width:thin;scrollbar-color:#8a755544 transparent}
+.env-world .e3-paper-writing h2{font-family:inherit;font-size:25px;font-weight:500;line-height:1.6;letter-spacing:.1em;color:#4b3e2c;margin:0 0 13px}
+.env-world .e3-paper-writing p{font-size:22px;line-height:1.8;color:#514737;margin:0 0 12px;letter-spacing:.025em;text-wrap:pretty}
+.env-world .e3-paper-ending{font-family:inherit;font-size:18px;letter-spacing:.09em;color:#76654e;text-align:right;margin-top:12px;padding-right:5px}
+.env-world .e3-paper-pagination{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #947d5633;padding-top:8px;margin-top:9px;flex-shrink:0}
+.env-world .e3-paper-pagination button{font-size:19px;line-height:1.5;min-height:42px;color:#6b583d;letter-spacing:.06em}
+.env-world .e3-paper-pagination button:disabled{opacity:.3;cursor:default}
+.env-world .e3-paper-pagination span{font-size:17px;color:#847256;letter-spacing:.06em}
+@media(max-width:650px){.env-world .e3-paper-writing{width:440px;padding:18px 24px 12px}.env-world .e3-paper-nav{gap:18px;padding-bottom:4px}.env-world .e3-paper-nav button{font-size:22px;letter-spacing:.03em;min-height:52px}.env-world .e3-paper-nav button[data-paper-action=room]{font-size:20px}.env-world .e3-paper-writing p{font-size:22px;line-height:1.7}.env-world .e3-paper-pagination{gap:10px;padding-top:3px;margin-top:5px}.env-world .e3-paper-pagination button{font-size:21px;min-height:48px}.env-world .e3-paper-pagination span{font-size:16px}.env-world .e3-paper-ending{font-size:17px}.env-world .e3-frame-step{font-size:35px;min-height:51px}.env-world .e3-frame-count{font-size:26px}.env-world .e3-frame-caption .e3-frame-name{font-size:34px}}
+/* The approved reading view moves the real object's DOM into a flat reader.
+   These rules reflow its contents at native CSS sizes; room projection stays unchanged. */
+.reader-world .e3-about-paper{width:100%!important;max-width:900px;max-height:calc(100dvh - 120px);height:min(680px,calc(100dvh - 120px))!important;background:linear-gradient(110deg,#f0e8d4,#f5edda 60%,#ece2c9)!important;color:#41382c;mix-blend-mode:normal;cursor:auto;border:1px solid #d0bea0;box-shadow:0 12px 40px #1b1d1926}
+.reader-world .e3-paper-writing{width:100%;height:100%;padding:25px 40px 18px;box-sizing:border-box;font-size:21px;text-shadow:none}
+.reader-world .e3-paper-nav{gap:26px;border-color:#bba88466;padding-bottom:9px}
+.reader-world .e3-paper-nav button,.reader-world .e3-paper-nav button[data-paper-action=room]{font-size:17px;min-height:44px;line-height:1.5;letter-spacing:.08em;padding:5px 0;white-space:nowrap}
+.reader-world .e3-paper-page{padding:24px 3px 12px;scrollbar-color:#9e805c66 transparent}
+.reader-world .e3-paper-writing h2{font-size:26px;line-height:1.6;margin-bottom:20px;letter-spacing:.08em}
+.reader-world .e3-paper-writing p{font-size:21px;line-height:1.95;letter-spacing:.015em;margin-bottom:19px}
+.reader-world .e3-paper-ending{font-size:16px;line-height:1.8;margin-top:24px;letter-spacing:.08em}
+.reader-world .e3-paper-pagination{gap:20px;padding-top:12px;margin-top:5px;border-color:#bba88466}
+.reader-world .e3-paper-pagination button{font-size:17px;min-height:44px}
+.reader-world .e3-paper-pagination span{font-size:15px}
+.reader-world .e3-painting{width:100%!important;max-width:1100px;height:calc(100dvh - 128px)!important;max-height:900px;background:#ebe6d8!important;overflow:hidden;border:1px solid #c0b18e;box-shadow:0 12px 40px #1b1d1926}
+.reader-world .e3-painting:after{display:none}
+.reader-world .e3-photo-view{min-height:100px;cursor:default;padding:15px!important}
+.reader-world .e3-photo-window,.reader-world .e3-painting-round .e3-photo-window{clip-path:none;background:transparent}
+.reader-world .e3-painting-image,.reader-world .e3-photo-open.e3-painting-round .e3-painting-image{width:100%;height:100%;max-height:100%;object-fit:contain;padding:0;filter:none;opacity:1}
+.reader-world .e3-frame-caption{background:#ece5d3!important;flex:0 0 auto;min-height:106px;padding:12px 24px 10px;box-sizing:border-box;border-top:1px solid #c9b99b88;mix-blend-mode:normal}
+.reader-world .e3-frame-title{height:33px;gap:15px}
+.reader-world .e3-frame-caption .e3-frame-name{font-size:22px;letter-spacing:.1em}
+.reader-world .e3-frame-count{font-size:16px;color:#806f53}
+.reader-world .e3-frame-nav{gap:14px}
+.reader-world .e3-frame-step{font-size:17px;line-height:1.5;min-height:44px;padding:7px 4px}
+@media(max-width:650px){.reader-world .e3-paper-writing{padding:17px 20px 12px}.reader-world .e3-paper-nav{gap:16px}.reader-world .e3-paper-nav button,.reader-world .e3-paper-nav button[data-paper-action=room]{font-size:15px;letter-spacing:.03em;min-height:44px}.reader-world .e3-paper-writing h2{font-size:23px;margin-bottom:16px}.reader-world .e3-paper-writing p{font-size:18px;line-height:1.9}.reader-world .e3-paper-page{padding-top:18px}.reader-world .e3-paper-ending{font-size:14px;margin-top:18px}.reader-world .e3-paper-pagination{gap:10px}.reader-world .e3-paper-pagination button{font-size:15px;min-height:44px}.reader-world .e3-paper-pagination span{font-size:13px}.reader-world .e3-photo-view{padding:9px!important}.reader-world .e3-frame-caption{padding:10px 14px 9px;min-height:101px}.reader-world .e3-frame-caption .e3-frame-name{font-size:20px}.reader-world .e3-frame-count{font-size:14px}.reader-world .e3-frame-step{font-size:15px;letter-spacing:.04em}}
+/* The listening page shares the room's one audio element; this is its readable book view. */
+.env-world .e3-listen-sheet[hidden]{display:none!important}
+.reader-world .e3-listen-sheet{background:none!important;color:#43392b;overflow:auto!important;font-size:18px;mix-blend-mode:normal}
+.reader-world .e3-listen-layout{width:min(830px,100%);min-height:100%;margin:0 auto;padding:32px 40px 24px;box-sizing:border-box;color:#43392b;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:18px;line-height:1.7}
+.reader-world .e3-listen-heading{padding-bottom:21px;border-bottom:1px solid #b9a47c55}
+.reader-world .e3-listen-heading>p{font-size:12px;letter-spacing:.2em;color:#88724b;margin:0 0 7px}
+.reader-world .e3-listen-heading h2{font-size:42px;font-weight:500;line-height:1.45;letter-spacing:.13em;color:#3d483c;margin:0 0 7px}
+.reader-world .e3-listen-heading>span{font-size:16px;color:#73664f;letter-spacing:.04em}
+.reader-world .e3-listen-status{display:flex;align-items:center;gap:24px;min-height:79px;padding:16px 0}
+.reader-world .e3-listen-state{font-size:20px;font-weight:500;color:#72603b;white-space:nowrap}
+.reader-world .e3-listen-feedback{font-size:15px;color:#857357;line-height:1.75;margin:0!important}
+.reader-world .e3-listen-progress-group{padding-top:3px}
+.reader-world .e3-listen-progress-group>label{font-size:15px;letter-spacing:.06em;color:#67583f}
+.reader-world .e3-listen-times{display:flex;justify-content:space-between;gap:20px;margin-top:11px;font:20px Georgia,serif;font-variant-numeric:tabular-nums;color:#51442e}
+.reader-world .e3-listen-layout input[type=range]{display:block;width:100%;min-height:38px;margin:0;accent-color:#9d7540;cursor:pointer;border:0!important;padding:0!important}
+.reader-world .e3-listen-layout input[type=range]:disabled{opacity:.38;cursor:wait}
+.reader-world .e3-listen-progress-note{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:13px;color:#948061;line-height:1.7}
+.reader-world .e3-listen-percent{font-family:Georgia,serif;font-size:15px;letter-spacing:.03em}
+.reader-world .e3-listen-primary{display:flex;align-items:center;gap:20px;margin:26px 0 24px;flex-wrap:wrap}
+.reader-world .e3-listen-primary button{min-height:48px;padding:8px 29px;border:1px solid #9b7a4b;border-radius:2px;font-size:18px;letter-spacing:.08em;color:#4f432c;background:#dccbab45}
+.reader-world .e3-listen-primary button:hover{background:#d8c49e77;color:#5d3d20}
+.reader-world .e3-listen-primary .e3-listen-retry{font-size:15px;padding:8px 17px;background:transparent;border-color:#b09a7955}
+.reader-world .e3-listen-volume-group{display:grid;grid-template-columns:48px minmax(0,1fr) 60px;gap:19px;align-items:center;padding:17px 0;border-top:1px solid #b9a47c44}
+.reader-world .e3-listen-volume-group>label{font-size:16px;color:#736246}
+.reader-world .e3-listen-volume-value{text-align:right;font:18px Georgia,serif;color:#655439;font-variant-numeric:tabular-nums}
+.reader-world .e3-listen-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:17px;padding-top:15px;border-top:1px solid #b9a47c55}
+.reader-world .e3-listen-footer button{min-height:44px;padding:7px 0;font-size:16px;letter-spacing:.05em;color:#77603c}
+.reader-world .e3-listen-loop[aria-pressed=true]{color:#80512e;text-decoration:underline;text-underline-offset:6px}
+.reader-world .e3-listen-note{font-size:12px;color:#9a886d;line-height:1.9;margin:18px 0 0!important}
+@media(max-width:650px){.reader-world .e3-listen-layout{padding:23px 22px 21px}.reader-world .e3-listen-heading{padding-bottom:18px}.reader-world .e3-listen-heading h2{font-size:35px}.reader-world .e3-listen-heading>span{font-size:15px}.reader-world .e3-listen-status{align-items:flex-start;gap:9px;flex-direction:column;min-height:93px;padding:17px 0}.reader-world .e3-listen-state{font-size:19px}.reader-world .e3-listen-feedback{font-size:14px}.reader-world .e3-listen-primary{margin:21px 0}.reader-world .e3-listen-primary button{min-height:48px;padding:8px 26px}.reader-world .e3-listen-volume-group{grid-template-columns:40px minmax(0,1fr) 47px;gap:12px}.reader-world .e3-listen-footer{gap:13px}.reader-world .e3-listen-footer button{font-size:15px}.reader-world .e3-listen-note{font-size:11px}}
+@keyframes e3-jade-breathe{0%,100%{filter:drop-shadow(0 0 6px #b8f9c56b);opacity:.62}50%{filter:drop-shadow(0 0 14px #c1ffcbab);opacity:.95}}
+@media(prefers-reduced-motion:reduce){.env-world .e3-jade-light.is-playing{animation:none}}

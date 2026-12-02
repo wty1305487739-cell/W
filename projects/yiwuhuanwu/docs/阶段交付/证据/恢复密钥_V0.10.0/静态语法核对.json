@@ -1,0 +1,30 @@
+{
+  "check": "Node syntax only; no functional test execution",
+  "files": [
+    "public/account-center.js",
+    "public/admin-ui/erp-workspace.js",
+    "public/auth-ui.js",
+    "public/review-ui.js",
+    "public/shared/app.js",
+    "scripts/create-admin.mjs",
+    "scripts/preview-design.mjs",
+    "scripts/qa-recovery-preview.mjs",
+    "server/auth-crypto.mjs",
+    "server/auth-limits.mjs",
+    "server/db.mjs",
+    "server/email-account-migration.mjs",
+    "server/http-security.mjs",
+    "server/index.mjs",
+    "server/operations.mjs",
+    "server/password-auth.mjs",
+    "server/portals.mjs",
+    "server/realnames.mjs",
+    "server/service.mjs",
+    "server/upgrade.mjs",
+    "server/user-management.mjs",
+    "tests/functional.test.mjs",
+    "tests/password-auth.test.mjs",
+    "tests/portal-isolation.test.mjs"
+  ],
+  "passed": 24
+}

@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/microsoft/fluentui-emoji",
+  "license": "MIT",
+  "stars_observed": 10258,
+  "observed": "2026-11-28",
+  "assets": {
+    "food": "assets/Steaming bowl/Flat/steaming_bowl_flat.svg",
+    "shopping": "assets/Shopping bags/Flat/shopping_bags_flat.svg",
+    "transport": "assets/Automobile/Flat/automobile_flat.svg",
+    "homeBill": "assets/House/Flat/house_flat.svg",
+    "leaf": "assets/Soap/Flat/soap_flat.svg",
+    "ledger": "assets/Notebook/Flat/notebook_flat.svg",
+    "wallet": "assets/Credit card/Flat/credit_card_flat.svg",
+    "salary": "assets/Money bag/Flat/money_bag_flat.svg",
+    "refund": "assets/Receipt/Flat/receipt_flat.svg",
+    "bank": "assets/Bank/Flat/bank_flat.svg",
+    "home": "assets/Bar chart/Flat/bar_chart_flat.svg",
+    "settings": "assets/Gear/Flat/gear_flat.svg",
+    "family": "assets/House with garden/Flat/house_with_garden_flat.svg"
+  }
+}

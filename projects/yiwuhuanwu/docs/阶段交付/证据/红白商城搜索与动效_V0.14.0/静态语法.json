@@ -1,0 +1,37 @@
+[
+  {
+    "file": "public/interaction-motion.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/marketplace-ui.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "public/shared/app.js",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "scripts/preview-design.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/index.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/service.mjs",
+    "ok": true,
+    "error": ""
+  },
+  {
+    "file": "server/upgrade.mjs",
+    "ok": true,
+    "error": ""
+  }
+]

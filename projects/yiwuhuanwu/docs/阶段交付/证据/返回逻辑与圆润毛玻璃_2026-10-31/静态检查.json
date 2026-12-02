@@ -1,0 +1,20 @@
+{
+  "syntax_checked": [
+    "public/admin-ui/erp-workspace.js",
+    "public/experience-ui.js",
+    "public/marketplace-ui.js",
+    "public/messages-ui.js",
+    "public/page-navigation.js",
+    "public/product-visual.js",
+    "public/shared/app.js",
+    "public/shared/preview.js",
+    "public/trade-contact-ui.js",
+    "public/v3-ui.js",
+    "public/rounded-icons.js"
+  ],
+  "functional_verification": "仅Computer Use人工操作；未运行命令功能测试",
+  "vue_build": "598模块，构建通过",
+  "erp_gzip_matches_js": true,
+  "new_style_bytes": 11112,
+  "shared_icons_bytes": 4674
+}

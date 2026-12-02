@@ -1,0 +1,217 @@
+{
+  "date": "2026-10-27T10:51:41.391Z",
+  "environment": "Node24 / 内存SQLite / 单进程顺序查询 / 每项40次",
+  "rows": {
+    "products": 100006,
+    "orders": 100000,
+    "refunds": 100000,
+    "users": 100006
+  },
+  "limitations": "不包含HTTP传输、图片加载、手机渲染、并发或真实外部渠道；名称包含匹配在未命中时仍需遍历候选索引条目。",
+  "results": [
+    {
+      "name": "商家待办",
+      "rows": null,
+      "queries": 5,
+      "median_ms": 15.029,
+      "p95_ms": 18.125,
+      "plans": [
+        {
+          "sql": "SELECT status,COUNT(*) n FROM orders WHERE seller_id=? GROUP BY status",
+          "plan": [
+            "SEARCH orders USING COVERING INDEX orders_seller (seller_id=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM refunds r JOIN orders o ON o.id=r.order_id WHERE o.seller_id=? AND r.status IN ('requested','awaiting_return','return_shipped','processing')",
+          "plan": [
+            "SEARCH o USING COVERING INDEX orders_seller_recent (seller_id=?)",
+            "SEARCH r USING INDEX refunds_active_order (order_id=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM orders WHERE seller_id=? AND status='completed' AND completed_at>=?",
+          "plan": [
+            "SEARCH orders USING COVERING INDEX orders_seller_completed (seller_id=? AND status=? AND completed_at>?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM products WHERE seller_id=? AND (status='pending' OR pending_edit IS NOT NULL)",
+          "plan": [
+            "SEARCH products USING INDEX products_seller_pending (seller_id=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM products WHERE seller_id=?",
+          "plan": [
+            "SEARCH products USING COVERING INDEX products_seller_recent (seller_id=?)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ERP工作台",
+      "rows": null,
+      "queries": 9,
+      "median_ms": 10.865,
+      "p95_ms": 11.401,
+      "plans": [
+        {
+          "sql": "SELECT COUNT(*) n FROM products WHERE status='pending' OR pending_edit IS NOT NULL",
+          "plan": [
+            "SCAN products USING INDEX products_pending"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM acquisitions WHERE status='verify'",
+          "plan": [
+            "SEARCH acquisitions USING COVERING INDEX acquisitions_state (status=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM refunds WHERE status IN ('requested','awaiting_return','return_shipped','processing')",
+          "plan": [
+            "SEARCH refunds USING COVERING INDEX refunds_deadline (status=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM refunds WHERE due_at<>'' AND due_at<? AND (status='requested' OR (timeout_scope='completion' AND status IN ('awaiting_return','return_shipped','processing')))",
+          "plan": [
+            "MULTI-INDEX OR",
+            "INDEX 1",
+            "SEARCH refunds USING INDEX refunds_deadline (status=? AND due_at<?)",
+            "INDEX 2",
+            "SEARCH refunds USING INDEX refunds_deadline (status=? AND due_at<?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM withdrawals WHERE status='requested'",
+          "plan": [
+            "SEARCH withdrawals USING COVERING INDEX withdrawals_state (status=?)"
+          ]
+        },
+        {
+          "sql": "SELECT a.id,a.status,o.title,u.name FROM acquisitions a JOIN offers o ON o.id=a.offer_id JOIN users u ON u.id=o.user_id WHERE a.status='verify' ORDER BY a.id DESC LIMIT 2",
+          "plan": [
+            "SEARCH a USING INDEX acquisitions_state (status=?)",
+            "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        },
+        {
+          "sql": "SELECT w.id,w.status,w.amount,w.channel,u.name FROM withdrawals w JOIN users u ON u.id=w.user_id WHERE w.status='requested' ORDER BY w.id DESC LIMIT 2",
+          "plan": [
+            "SEARCH w USING INDEX withdrawals_state (status=?)",
+            "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) orders,COALESCE(SUM(goods-refunded_goods),0) goods,COALESCE(SUM(service-refunded_service),0) service FROM orders WHERE status='completed' AND completed_at>=?",
+          "plan": [
+            "SEARCH orders USING INDEX orders_completion (status=? AND completed_at>?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) n FROM users WHERE role='user' AND created_at>=?",
+          "plan": [
+            "SEARCH users USING COVERING INDEX users_created (role=? AND created_at>?)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "订单状态分页",
+      "rows": 20,
+      "queries": 1,
+      "median_ms": 0.132,
+      "p95_ms": 0.255,
+      "plans": [
+        {
+          "sql": "SELECT o.*,p.image,p.emoji,p.condition,p.seller_id AS current_seller_id,(SELECT id FROM refunds WHERE order_id=o.id ORDER BY id DESC LIMIT 1) refund_id,(SELECT status FROM refunds WHERE order_id=o.id ORDER BY id DESC LIMIT 1) refund_status FROM orders o JOIN products p ON p.id=o.product_id WHERE o.seller_id=? AND o.status=? ORDER BY o.id DESC LIMIT ? OFFSET ?",
+          "plan": [
+            "SEARCH o USING INDEX orders_seller (seller_id=? AND status=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SEARCH refunds USING COVERING INDEX refunds_order (order_id=?)",
+            "CORRELATED SCALAR SUBQUERY 2",
+            "SEARCH refunds USING INDEX refunds_order (order_id=?)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "订单号搜索",
+      "rows": 1,
+      "queries": 1,
+      "median_ms": 0.069,
+      "p95_ms": 0.083,
+      "plans": [
+        {
+          "sql": "SELECT o.*,p.image,p.emoji,p.condition,p.seller_id AS current_seller_id,(SELECT id FROM refunds WHERE order_id=o.id ORDER BY id DESC LIMIT 1) refund_id,(SELECT status FROM refunds WHERE order_id=o.id ORDER BY id DESC LIMIT 1) refund_status FROM orders o JOIN products p ON p.id=o.product_id WHERE o.seller_id=? AND o.id=? ORDER BY o.id DESC LIMIT ? OFFSET ?",
+          "plan": [
+            "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SEARCH refunds USING COVERING INDEX refunds_order (order_id=?)",
+            "CORRELATED SCALAR SUBQUERY 2",
+            "SEARCH refunds USING INDEX refunds_order (order_id=?)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "订单名称搜索",
+      "rows": 20,
+      "queries": 1,
+      "median_ms": 0.123,
+      "p95_ms": 0.234,
+      "plans": [
+        {
+          "sql": "SELECT o.*,p.image,p.emoji,p.condition,p.seller_id AS current_seller_id,(SELECT id FROM refunds WHERE order_id=o.id ORDER BY id DESC LIMIT 1) refund_id,(SELECT status FROM refunds WHERE order_id=o.id ORDER BY id DESC LIMIT 1) refund_status FROM orders o JOIN products p ON p.id=o.product_id WHERE o.seller_id=? AND (o.title LIKE ? OR o.address LIKE ?) ORDER BY o.id DESC LIMIT ? OFFSET ?",
+          "plan": [
+            "SEARCH o USING INDEX orders_seller_recent (seller_id=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SEARCH refunds USING COVERING INDEX refunds_order (order_id=?)",
+            "CORRELATED SCALAR SUBQUERY 2",
+            "SEARCH refunds USING INDEX refunds_order (order_id=?)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "商品名称搜索命中",
+      "rows": 20,
+      "queries": 1,
+      "median_ms": 0.067,
+      "p95_ms": 0.089,
+      "plans": [
+        {
+          "sql": "SELECT p.id,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,s.name AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.seller_id=1 OR s.merchant_status='approved') AND p.title LIKE ? ORDER BY p.id DESC LIMIT ? OFFSET ?",
+          "plan": [
+            "SEARCH p USING INDEX products_recent (status=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "商品名称搜索无结果",
+      "rows": 0,
+      "queries": 1,
+      "median_ms": 13.132,
+      "p95_ms": 13.485,
+      "plans": [
+        {
+          "sql": "SELECT p.id,p.seller_id,p.category_id,p.title,p.description,p.emoji,p.color,p.image,p.price,p.shipping,p.stock,p.status,p.condition,p.original_price,p.created_at,c.name AS category,s.name AS seller_name FROM products p JOIN categories c ON c.id=p.category_id JOIN users s ON s.id=p.seller_id WHERE p.status='on' AND p.stock>0 AND (p.seller_id=1 OR s.merchant_status='approved') AND p.title LIKE ? ORDER BY p.id DESC LIMIT ? OFFSET ?",
+          "plan": [
+            "SEARCH p USING INDEX products_recent (status=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        }
+      ]
+    }
+  ]
+}

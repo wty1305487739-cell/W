@@ -1,0 +1,73 @@
+{
+  "environment": "Node v24.19.0 SQLite内存库，单并发，预热5轮/测量30轮；非生产容量承诺",
+  "rows": {
+    "realname": 100000,
+    "personal_products": 10000,
+    "sales_orders": 100000
+  },
+  "metrics": [
+    {
+      "name": "实名默认待审列表20条+总数+分状态计数",
+      "median_ms": 5.494,
+      "p95_ms": 5.827
+    },
+    {
+      "name": "实名按申请编号精确搜索",
+      "median_ms": 4.558,
+      "p95_ms": 4.811
+    },
+    {
+      "name": "个人出让商品20条",
+      "median_ms": 0.106,
+      "p95_ms": 0.181
+    },
+    {
+      "name": "个人卖出订单20条",
+      "median_ms": 0.169,
+      "p95_ms": 0.187
+    },
+    {
+      "name": "个人收入汇总+21条订单",
+      "median_ms": 42.706,
+      "p95_ms": 43.227
+    }
+  ],
+  "plans": {
+    "realname": [
+      {
+        "id": 6,
+        "parent": 0,
+        "notused": 61,
+        "detail": "SEARCH r USING INDEX realname_source_status (source=? AND status=?)"
+      },
+      {
+        "id": 12,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+      }
+    ],
+    "personal": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 51,
+        "detail": "SEARCH p USING COVERING INDEX products_personal_owner (seller_id=?)"
+      }
+    ],
+    "orders": [
+      {
+        "id": 6,
+        "parent": 0,
+        "notused": 61,
+        "detail": "SEARCH o USING INDEX orders_seller_recent (seller_id=?)"
+      },
+      {
+        "id": 11,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+      }
+    ]
+  }
+}

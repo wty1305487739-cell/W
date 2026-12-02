@@ -1,0 +1,29 @@
+{
+  "mode": "home",
+  "route": "client#market",
+  "rate_bits_per_second": 3000000,
+  "expected_images": 3,
+  "encoded_bytes": 291124,
+  "reference_window_ms": 784,
+  "last_reference_from_navigation_ms": 879,
+  "resources": [
+    {
+      "file": "/assets/reference-crops/orders-speaker-e1f8434e27ec.webp",
+      "bytes": 37934,
+      "transfer_bytes": 38234,
+      "duration_ms": 324
+    },
+    {
+      "file": "/assets/reference-crops/v3-coffee-f763c532301c.webp",
+      "bytes": 119348,
+      "transfer_bytes": 119648,
+      "duration_ms": 725
+    },
+    {
+      "file": "/assets/reference-crops/home-rice-cooker-d612d6178b9e.webp",
+      "bytes": 133842,
+      "transfer_bytes": 134142,
+      "duration_ms": 784
+    }
+  ]
+}

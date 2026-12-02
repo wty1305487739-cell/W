@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-27",
+  "request": "商家端和客户端UI精进效果图",
+  "type": "手机版H5静态视觉提案",
+  "tool": "内置 image_gen",
+  "skills": [
+    "UI UX Pro Max",
+    "imagegen"
+  ],
+  "skill_source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "images": [
+    {
+      "file": "12_客户端首页_精进版.png",
+      "page": "客户端首页",
+      "changes": [
+        "以紧凑的标题与资产条替代大幅宣传图",
+        "统一商品照片风格与双列网格",
+        "明确名称、成色、销售方、易货额价格与现金运费",
+        "沿用逛好物、出让、订单、分销、我的五个入口"
+      ]
+    },
+    {
+      "file": "13_商家工作台_精进版.png",
+      "page": "商家工作台",
+      "changes": [
+        "展示待结算货款、已结算货款与已结算现金运费",
+        "集中展示待发货、售后、待审商品",
+        "最近待发货订单提供登记发货入口",
+        "统一经营管理与底部导航图标和间距"
+      ]
+    }
+  ],
+  "design_queries": [
+    {
+      "query": "E-commerce Marketplace",
+      "category": "E-commerce",
+      "style": "Minimalism & Swiss Style",
+      "variance": 3,
+      "density": 4
+    },
+    {
+      "query": "Inventory Stock Management",
+      "category": "Inventory & Stock Management",
+      "style": "Minimalism & Swiss Style",
+      "variance": 3,
+      "density": 5
+    }
+  ],
+  "design_decisions": {
+    "adopted": [
+      "清晰网格与字体层级",
+      "触摸操作留足空间",
+      "状态文字与颜色同时表达",
+      "一致线性图标",
+      "4/8间距体系"
+    ],
+    "adapted": [
+      "保留项目森林绿与暖白，减少大面积深色装饰",
+      "中文采用易读无衬线字体",
+      "商品照片承担视觉表现，业务操作保持清晰"
+    ],
+    "excluded": [
+      "检索工具返回的营销落地页宣传结构",
+      "不适合中文商家工作台的学术衬线字体",
+      "促销紧迫感、重装饰和多余转化按钮"
+    ]
+  },
+  "constraints": [
+    "易货额货款与现金运费分别展示",
+    "不增加易货额与现金互兑或独立充值",
+    "费率、额度、时限和开关统一由ERP配置",
+    "本图不新增购物车、收藏、店铺装修或额外审批层",
+    "所有姓名、计数、价格、余额和结算金额均为示例"
+  ],
+  "review": {
+    "visual": "已检查两图的文字、金额单位、商品图匹配、主操作、导航及内容可见性。",
+    "implementation": "本次只生成效果图与设计记录，未修改软件代码或实际业务数据，不表示图中新增组合视图已经实现。",
+    "validation_limits": "静态图未执行真实交互、真机、键盘、读屏、对比度合规或性能验证。"
+  },
+  "prompts": {
+    "client": "Use case: ui-mockup. Create ONE exceptionally refined, production-quality Chinese mobile H5 interface screenshot for the existing barter platform 易物. This is a static visual concept, not an implementation. Single straight-on portrait canvas in a tall phone-screen aspect ratio close to 9:19.5 (around 1080x2340). No phone hardware, browser frame, angled device, mockup background, surrounding poster, explanatory captions, collage, or watermark. Edge-to-edge screen.\nDESIGN SYSTEM: quiet premium modern Chinese product design, clear Swiss alignment and an editorial eye for proportion. Warm off-white #F7F8F4, clean white surfaces, forest-green #174E3B, ink #25372D, readable secondary #59675F, sage #E9F0E8, fine dividers #E4E8E0. Very restrained warm amber for pending status only. Elegant Chinese sans serif like Noto Sans SC or PingFang, optically balanced, readable 16px base at 430 logical pixel screen width; auxiliary labels 13px or larger. Strong but restrained titles, tabular numerals, consistent icon strokes. Use 4/8 spacing rhythm, 20px side margins, 12px grid gaps, modest 12px surface corners, controlled visual density, almost no shadow. Finely drawn outline icons instead of emoji. Avoid heavy dark blocks, flashy orange CTAs, neon, glossy gradients, glass, skeuomorphic chrome, over-round pills, decorative graphs, repeated nested card borders or huge promotional banners. The polish should come from typography, spacing, image art direction, clean alignment and meaningfully clear hierarchy.\nSTATUS AND SAFETY: small believable 9:41 status bar, signal/Wi-Fi/battery, with enough safe area; fixed five-tab bottom navigation on clean white with fine top divider and slim home indicator. Never place content or buttons underneath the navigation. All text in Simplified Chinese, accurate and naturally typeset. No fabricated brand certification, rating, or security claims. All displayed quantities and amounts are sample data. A discreet small \"示例\" badge in the top bar communicates this.\nBUSINESS RULES: 商品货款使用易货额; cash shipping and service charges are separate; never put ¥ before 易货额 amounts or imply credit-to-cash conversion. No cash top-up, credit cash-out, shopping cart, favorites, coupons, live chat, logistics tracking integration or extra approval chain. Rates, limits and times remain ERP-configurable; sample amounts do not define official defaults.\nPAGE: CLIENT HOME — browse and discover goods. Make the result visibly more refined than a generic grid marketplace. The effect should feel like a beautifully curated contemporary lifestyle app, while remaining a useful barter storefront. Use a product-first composition with no large marketing hero.\n\nLAYOUT FROM TOP TO BOTTOM\n1. Header: compact minimalist exchange-arrow brand symbol with \"易物\" in forest-green at left. At right tiny neutral \"示例\" badge and a crisp envelope/message icon with a small quiet unread dot, sufficient separation. No ERP or merchant switches.\n2. A full-width elegant off-white search field, magnifier and readable placeholder \"搜索想交换的好物\". A small outline filter icon at the right end, not an oversized search button. Rounded rectangle around 44 logical pixels high.\n3. Brief editorial title \"发现值得交换的好物\", about 24 logical pixels, balanced weight, with a small quiet line \"好物再流转，生活有新意\". This is typography on the page, not a banner or illustration. Keep it compact so actual product names and prices appear high on the first screen.\n4. One tidy compact asset strip on pale sage, around 38 logical pixels high: wallet outline icon, \"可用 2,000 易货额\", and right text \"查看 ›\". Only this asset type here; no conversion controls.\n5. Category row, spaced across width: \"推荐\" selected in dark forest with a short green underline, \"数码家电\", \"居家生活\", \"运动户外\". Understated typography tabs rather than giant pills.\n6. PRODUCT GRID: two equal columns, exactly four complete product cards visible, with both rows' titles, prices and shipping information fully above the bottom navigation. Use efficient vertical spacing without reducing readable font sizes. Product cards are borderless white editorial surfaces with modest 10-12px image corner radii, not heavy outlined boxes. Photo crops should be almost square. Keep identical card proportions and text baselines. Beautiful authentic photographs with soft natural light, subtle warm/sage backdrops, accurate materials and recognizable goods. Each photo is a single simple composition; no fake text printed on products.\n   A. Top-left: ivory ceramic pour-over coffee dripper and a transparent glass coffee jug, beautifully composed. Product title \"手冲咖啡套装\". Small text \"九成新 · 易物自营\". Price strong \"180\" followed by smaller \"易货额\". Separate calm line \"运费 ¥10\".\n   B. Top-right: a refined compact cream rice cooker with wood-tone side handles, quiet product photography. Product title \"复古电饭煲\". Small text \"九成新 · 青禾生活\". Price \"200 易货额\". Separate line \"运费 ¥10\".\n   C. Bottom-left: a minimal oatmeal-shade reading desk lamp photographed against a pale sage background. Title \"阅读台灯\". Small text \"九成新 · 易物自营\". Price \"90 易货额\". Separate line \"运费 ¥8\".\n   D. Bottom-right: a neutral sand canvas commuter backpack with refined product photography and clean silhouette. Title \"通勤双肩包\". Small text \"八成新 · 青禾生活\". Price \"120 易货额\". Separate line \"运费 ¥10\".\nThe prices are aligned and easy to compare, price units always explicit. No heart, cart, star rating, sale discount, urgency badges, fake seller verification, or extra call-to-action in each card. The whole product card can act as the detail entry.\n7. Fixed bottom nav with exactly the existing five labels and consistent small outline icons: \"逛好物\" selected forest-green with a tiny active indicator, \"出让\" with a tasteful small outlined plus icon, \"订单\", \"分销\", \"我的\". No massive floating central button. Enough breathing space above the home indicator.\n\nPremium art-direction details: consistently warm yet neutral photographic tone across all four goods; intentional whitespace, hairline boundaries only where useful; primary typography in dark ink; subordinate cash shipping clearly legible. Keep the design calm, crisp, tactile through photographs and professional through grid and typography. All four cards and all five bottom labels must be visible and uncut.",
+    "merchant": "Use case: ui-mockup. Create ONE exceptionally refined, production-quality Chinese mobile H5 interface screenshot for the existing barter platform 易物. This is a static visual concept, not an implementation. Single straight-on portrait canvas in a tall phone-screen aspect ratio close to 9:19.5 (around 1080x2340). No phone hardware, browser frame, angled device, mockup background, surrounding poster, explanatory captions, collage, or watermark. Edge-to-edge screen.\nDESIGN SYSTEM: quiet premium modern Chinese product design, clear Swiss alignment and an editorial eye for proportion. Warm off-white #F7F8F4, clean white surfaces, forest-green #174E3B, ink #25372D, readable secondary #59675F, sage #E9F0E8, fine dividers #E4E8E0. Very restrained warm amber for pending status only. Elegant Chinese sans serif like Noto Sans SC or PingFang, optically balanced, readable 16px base at 430 logical pixel screen width; auxiliary labels 13px or larger. Strong but restrained titles, tabular numerals, consistent icon strokes. Use 4/8 spacing rhythm, 20px side margins, 12px grid gaps, modest 12px surface corners, controlled visual density, almost no shadow. Finely drawn outline icons instead of emoji. Avoid heavy dark blocks, flashy orange CTAs, neon, glossy gradients, glass, skeuomorphic chrome, over-round pills, decorative graphs, repeated nested card borders or huge promotional banners. The polish should come from typography, spacing, image art direction, clean alignment and meaningfully clear hierarchy.\nSTATUS AND SAFETY: small believable 9:41 status bar, signal/Wi-Fi/battery, with enough safe area; fixed five-tab bottom navigation on clean white with fine top divider and slim home indicator. Never place content or buttons underneath the navigation. All text in Simplified Chinese, accurate and naturally typeset. No fabricated brand certification, rating, or security claims. All displayed quantities and amounts are sample data. A discreet small \"示例\" badge in the top bar communicates this.\nBUSINESS RULES: 商品货款使用易货额; cash shipping and service charges are separate; never put ¥ before 易货额 amounts or imply credit-to-cash conversion. No cash top-up, credit cash-out, shopping cart, favorites, coupons, live chat, logistics tracking integration or extra approval chain. Rates, limits and times remain ERP-configurable; sample amounts do not define official defaults.\nPAGE: MERCHANT HOME WORKSPACE for shop \"青禾生活\". Design for a busy merchant on a phone, with a premium, composed, operational feel. It shares the exact green/ivory typography and icon language of the consumer app, with a more task-oriented composition. Make the screen visually complete and balanced, no giant empty gaps and no charts.\n\nLAYOUT FROM TOP TO BOTTOM\n1. Compact top app bar: small exchange-arrow mark and text \"易物商家\" at left; at right discreet \"示例\" badge, an outline notification bell, and a small muted sage circular avatar \"青\".\n2. Identity header: a small refined sage storefront mark next to title \"青禾生活\" in about 25px Chinese sans serif, underneath a calm secondary line \"商家工作台\". On the right a quiet outlined button with plus icon and label \"发布商品\". This is a real goods-management entry, not a storefront decoration feature.\n3. A restrained nearly white income/settlement panel with fine border and generous padding, not a huge dark hero.\n   Header \"收入与结算\" left, text link \"明细 ›\" right.\n   Label \"待结算货款\" and strong \"1,260\" with small explicit \"易货额\". Forest-green number.\n   A subtle thin divider.\n   Two side-by-side clearly separated summaries:\n   left \"已结算货款\" with \"3,480 易货额\";\n   right \"已结算运费\" with \"¥86.00\".\n   Label/number typography distinctly hierarchical and units clear. Do not sum cash and credit, and do not imply pending funds can be withdrawn. No platform service fee credited to the merchant.\n4. Section title \"待办事项\", small quiet date \"10月27日\".\n   A horizontal row of three equal small white/sage task tiles with fine border and minimal icon; prominent numbers, compact descriptions:\n   \"8\" / \"待发货\" with subtle green parcel icon;\n   \"2\" / \"待售后\" with small amber return icon;\n   \"3\" / \"待审商品\" with neutral document icon.\n   All three look tappable but no giant chevrons or multiple bright primary buttons. Readable labels and counts; no fabricated deadline or automatic refund promise.\n5. A \"最近待发货\" section header, right text link \"全部订单 ›\".\n   One beautifully composed practical order card: header \"订单 #1058\" at left and pale sage text badge \"待发货\" at right.\n   Product row: small realistic thumbnail of the same cream ceramic pour-over dripper and transparent glass jug as the consumer app. Title \"手冲咖啡套装\", quiet \"数量 1 件\" under it.\n   Two aligned financial lines: \"商品款 180 易货额\" and \"现金运费 ¥10.00\". Never add them into one cash number.\n   Very subtle divider.\n   Footer left a small recipient outline icon and privacy-masked \"陈＊＊\"; right one focused forest-green primary button \"登记发货\". Rounded rectangle, not pill. Button has enough height and width for comfortable tapping.\n   Do not display a customer's full address or phone. No tracking map or shipment ETA.\n6. A slim \"经营管理\" section with FOUR evenly spaced icon shortcuts on a single clean horizontal white surface, subtle separators or whitespace: \"我的商品\", \"商家收入\", \"我的钱包\", \"消息通知\". Small pale sage icon backgrounds, consistent outline icons, readable captions. No duplicate giant decorative cards. This group must fit above the navigation.\n7. Fixed bottom navigation with exactly the existing five labels: \"工作台\" selected forest-green, \"商品\", \"订单\", \"售后\", \"我的\", each with the same crisp thin outline icon language. Bottom safe-area/home-indicator fully visible.\n\nFIT AND VISUAL HIERARCHY\nDesign for a 430x932 logical viewport; fit all listed sections cleanly and keep the entire shipping button and shortcuts above the nav. Use 16-24px spacing between sections, not huge gaps. Keep income panel compact, task tiles short and functional, order card legible. Do not cram tiny text to solve layout. No desktop table. Screen should make pending tasks obvious and the primary next step clear.\nThese are sample records only. The icon, title, amount, settlement labels and operational statuses must be impeccably aligned and accurately readable. Deliver a refined merchant app that feels trustworthy through clarity and finish, with no fake credibility badges."
+  }
+}

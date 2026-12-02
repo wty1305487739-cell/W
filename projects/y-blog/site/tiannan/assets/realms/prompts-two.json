@@ -1,0 +1,72 @@
+{
+  "tool": "built-in image_gen",
+  "status": "complete",
+  "records": [
+    {
+      "id": "yuling",
+      "name": "御灵宗",
+      "prompt": "Use case: stylized-concept. Asset type: cinematic environment backdrop for a fantasy sect website with a high-altitude dive-in camera transition. Create one wide 16:9 frame, 2048x1152 composition, polished Chinese 3D animated fantasy environment, entirely environmental with no characters. Yuling Sect: an emerald forest sanctuary spread between colossal ancient trees and jade green mountains, elegant Chinese courtyards tucked beneath branches, small sacred animal stone sculptures guarding a sweeping main gate, subtle warm gold bronze ornaments. High oblique aerial viewpoint looking down into the sanctuary; foreground dark tiled roof and nearby treetop, midground courtyard and main gate, distant receding mountains with cloud valleys. Strong natural depth, realistic atmospheric perspective, rich fine wood/stone detail, emerald and muted gold palette, soft morning rays through leaves. Cinematic physically plausible lighting, majestic peaceful atmosphere, no excessive magic effects. Keep center lower courtyard readable as camera landing point, leave darker peripheral areas for interface overlay. No text, no signs, no calligraphy, no UI, no border, no watermark, no logos, no people, no giant creatures. One continuous scene, not a collage.",
+      "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-18d7ac48-f14d-4359-9220-104a041c015b.png",
+      "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/realms/yuling.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3364016,
+      "sha256": "eeaec34b1a53793d3e5bcfbd0655c2f27d8bbf51d01be3f658b1ec6e98e1cdbd"
+    },
+    {
+      "id": "moyan",
+      "name": "魔焰门",
+      "prompt": "Use case: stylized-concept. Asset type: cinematic environment backdrop for a fantasy sect website with an aerial descending camera transition. Create one wide 16:9 frame, 2048x1152 composition, high-end Chinese 3D animation environmental art, no characters. Moyan Sect: monumental obsidian Chinese mountain gate and black stone temple complex built into a volcanic gorge, a thin glowing lava river winding deep below, distant smoking peaks under vermilion sunset clouds. Charcoal black, restrained crimson and burnished copper palette, ancient severe architecture with carved stone pillars. High oblique aerial view down toward the gate; foreground dark roof eave and jagged rock ledge, midground gate/courtyard/stone bridge, distant mountains and red haze. Powerful depth and clear landing point in the center-lower courtyard. Rich detailed masonry, cinematic lighting, glowing lava as realistic light source, no excessive particles, sophisticated solemn atmosphere. Background peripheral areas naturally dark for readable interface. No text, no inscriptions, no lettering, no UI, no borders, no watermark, no logos, no people, no horror, no blood. One scene, no collage.",
+      "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-d84a12e2-d1a2-4799-af60-b8ad79c6b919.png",
+      "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/realms/moyan.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2737815,
+      "sha256": "4638b86cc16329eae0e710cd76e5212d4f36e781e733cda904de2f7113155d79"
+    },
+    {
+      "id": "luoyun",
+      "name": "落云宗",
+      "prompt": "Use case: stylized-concept. Asset type: cinematic environment backdrop for a fantasy sect website with an aerial cloud-diving camera transition. Create one wide 16:9 frame, 2048x1152 composition, beautifully detailed Chinese 3D animated immortal fantasy landscape, no characters. Luoyun Sect: luminous white-day mountains rising above a vast ocean of clouds, elegant pale stone Chinese mountain gate and blue-green tiled temple roofs on a ridge, graceful waterfall dropping from cliffs into white mist, airy pine trees and delicate white jade balustrades. High oblique aerial viewpoint down into the main temple precinct; foreground tiled roof edge and cliff pine, midground mountain gate and paved courtyard, distant layered peaks fading into soft cloud sea. Coherent deep perspective and center-lower courtyard as the eventual camera landing point. Light white-jade, cool teal and restrained old gold palette, clear natural daylight, soft atmospheric depth, cinematic premium 3D environment, serene majestic scale, crisp architectural details. No text, no signs, no calligraphy, no UI, no borders, no watermark, no logos, no people. Single continuous landscape, not a collage.",
+      "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-5af8c0d8-abc6-4142-a2fe-5f2ebb55494b.png",
+      "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/realms/luoyun.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3139737,
+      "sha256": "c5469cf016740beb71615dad9b0a96e6fcf4e8563d59c369867424a73bbbd715"
+    },
+    {
+      "id": "gujian",
+      "name": "古剑门",
+      "prompt": "Use case: stylized-concept. Asset type: cinematic environment backdrop for an ancient sword sect website and an aerial dive-in transition. One wide 16:9 frame, composition for 2048x1152. Premium Chinese 3D animation environment, no characters. Gujian Sect: severe temple gate on steep towering stone pinnacles, monumental ancient sword-shaped stone steles along a white-grey terrace, restrained bronze sword formations and old bronze fittings, rugged pine trees, autumn gold slanting sunset light grazing cold blue-grey stone. High oblique aerial camera looking down toward the broad mountain-gate courtyard, foreground slate roof edge and sharp stone ridge, midground carved sword monument and gate, distant layered serrated mountains and mist. Deep coherent perspective, a clear center-lower paved courtyard as the camera landing point. Frost blue, weathered bronze and muted autumn gold palette. Cinematic refined real materials and monumental tranquil scale, detailed traditional Chinese roofs. No oversized fantasy glowing weapons, no text, no inscriptions, no UI, no signs, no watermark, no logo, no border, no people. One continuous world, not a collage.",
+      "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-5a31f875-6df5-4aa2-9b4f-ccb3f4804e01.png",
+      "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/realms/gujian.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3378008,
+      "sha256": "f029a1176ed0c1aaa7c85a32224871f7cfcafc6834d165b96e01cfa76b2dda5c"
+    },
+    {
+      "id": "baiqiao",
+      "name": "百巧院",
+      "prompt": "Use case: stylized-concept. Asset type: cinematic environment backdrop for a Chinese fantasy artisan sect website and a descending aerial camera transition. One wide 16:9 frame, composition for 2048x1152, premium Chinese 3D animated fantasy environmental art, no characters. Baiqiao Academy: a sophisticated mountain-side mechanical craft compound, layered ancient Chinese timber workshops, warm brass and bronze gears integrated into pavilions, an elegant copper waterwheel turning beside a mountain stream, subtle bronze pipe-and-string instrument mechanisms and craft benches beneath open eaves. These are ancient spiritual artisan devices, not industrial factories or modern steampunk. Warm antique gold, rich wooden brown and restrained jade green palette. High oblique aerial viewpoint down to the central workshop courtyard; close foreground timber roof and gear edge, midground walkway and main workshop gate, distant lush karst mountains and fine mist. Strong spatial depth and a readable open center-lower courtyard camera landing point. Cinematic afternoon lighting, realistic detailed carved timber, oxidized copper, water and polished stone. Keep background naturally darker around edges for UI overlay. No text, inscriptions, writing, UI, signs, logo, watermark, people, borders. One continuous scene, no collage.",
+      "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-f1a2e4cf-cd8d-4de5-9371-746c2e227193.png",
+      "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/realms/baiqiao.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3290216,
+      "sha256": "75a4e20f2542ed1f7a26b90177a561100aaccaa608f02e916c5b85066119c272"
+    },
+    {
+      "id": "haoran",
+      "name": "浩然阁",
+      "prompt": "Use case: stylized-concept. Asset type: cinematic environment backdrop for a Chinese fantasy scholarly pavilion website with an aerial descending camera transition. One wide 16:9 frame, composition for 2048x1152, premium beautifully detailed Chinese 3D animated environment, no characters. Haoran Pavilion: a dignified high-mountain scholarly academy, luminous pale stone long stairs leading to elegant traditional Chinese pavilions with blue-grey roof tiles, an ancient spreading tree in a tranquil courtyard, pale jade balustrades, open reading halls with subtle plain scrolls visible deep inside, distant mountains and cloud valleys resembling living ink-wash landscape. High oblique aerial camera looking down the stairs toward the academy courtyard; foreground pale stone balustrade and roof eave, midground tree, main gate and courtyard, background receding blue mountains and white mist. Deep coherent perspective, clear center-lower courtyard landing point. Bright pale cyan, ivory and restrained antique gold palette, soft clear morning daylight, thoughtful serene solemn atmosphere, cinematic realistic stone/timber texture. No text, no inscriptions, no writing or calligraphy, no UI, no logo, no watermark, no border, no people. One continuous landscape, not a collage.",
+      "source": "/home/tiange/.codex/generated_images/01a1a66f-78e9-75a1-bbf7-6b9af643e506/exec-e15aa5e3-7b0e-48b7-b6f5-bb409a8795d5.png",
+      "destination": "/home/tiange/文档/ChatGPT/制作博客/示例/天南入境新示例/assets/realms/haoran.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3113971,
+      "sha256": "d7b41feedf1602d473a710b5eda7bf1b66cc70d0b32dd7fa119308910ef614e6"
+    }
+  ]
+}

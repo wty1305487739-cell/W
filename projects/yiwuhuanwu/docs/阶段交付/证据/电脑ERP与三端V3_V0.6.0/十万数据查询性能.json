@@ -1,0 +1,92 @@
+{
+  "environment": {
+    "node": "v24.19.0",
+    "storage": "SQLite内存库",
+    "offers": 100000,
+    "acquisitions": 100000,
+    "orders": 100000,
+    "issuanceLedger": 25000,
+    "otherLedger": 100000,
+    "warmups": 3,
+    "runs": 30,
+    "concurrency": 1
+  },
+  "measurements": [
+    {
+      "name": "旧计数包含无用物品关联",
+      "median_ms": 13.604,
+      "p95_ms": 13.751
+    },
+    {
+      "name": "优化计数无需物品关联",
+      "median_ms": 0.009,
+      "p95_ms": 0.013
+    },
+    {
+      "name": "任务首屏与总数",
+      "median_ms": 0.87,
+      "p95_ms": 0.955
+    },
+    {
+      "name": "任务第二页与总数",
+      "median_ms": 0.908,
+      "p95_ms": 0.95
+    },
+    {
+      "name": "批次状态组合筛选",
+      "median_ms": 0.194,
+      "p95_ms": 0.315
+    },
+    {
+      "name": "精确任务编号",
+      "median_ms": 0.052,
+      "p95_ms": 0.06
+    },
+    {
+      "name": "名称无匹配",
+      "median_ms": 21.421,
+      "p95_ms": 21.848
+    },
+    {
+      "name": "状态及入库统计",
+      "median_ms": 9.682,
+      "p95_ms": 9.95
+    },
+    {
+      "name": "商家概览接口查询",
+      "median_ms": 31.706,
+      "p95_ms": 32.55
+    },
+    {
+      "name": "商家收入汇总",
+      "median_ms": 26.731,
+      "p95_ms": 27.383
+    }
+  ],
+  "plans": {
+    "batch": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 133,
+        "detail": "SEARCH acquisitions USING COVERING INDEX acquisition_batch_state (batch_id=? AND status=?)"
+      }
+    ],
+    "date": [
+      {
+        "id": 3,
+        "parent": 0,
+        "notused": 111,
+        "detail": "SEARCH ledger USING INDEX ledger_acquisition_day (created_at>? AND created_at<?)"
+      }
+    ],
+    "merchant": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 175,
+        "detail": "SEARCH orders USING COVERING INDEX orders_seller (seller_id=? AND status=?)"
+      }
+    ]
+  }
+}

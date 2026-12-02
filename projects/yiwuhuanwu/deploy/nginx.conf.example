@@ -1,0 +1,87 @@
+# 放在nginx的http上下文中。仅限制登录接口的请求突发，不改变业务额度。
+limit_req_zone $binary_remote_addr zone=yiwu_auth:10m rate=60r/m;
+# Replace example domains/certificate paths with the two approved top-level domains.
+server {
+    listen 80;
+    server_name example-client.cn example-business.cn erp.example-business.cn;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name example-client.cn;
+    ssl_certificate /etc/letsencrypt/live/example-client.cn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example-client.cn/privkey.pem;
+    client_max_body_size 8m;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    location = / { return 302 /client; }
+    location ~ ^/(merchant|erp)(/|$) { return 404; }
+    location ~ ^/api/(merchant|erp)(/|$) { return 404; }
+    location ~ ^/api/(client|merchant|erp)/(login|register|auth/sms(/send)?)$ {
+        limit_req zone=yiwu_auth burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+server {
+    listen 443 ssl;
+    server_name example-business.cn;
+    ssl_certificate /etc/letsencrypt/live/example-business.cn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example-business.cn/privkey.pem;
+    client_max_body_size 8m;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    location = / { return 302 /merchant; }
+    # 商家网页独立登录；不在此域名提供 ERP 页面和接口。
+    location ~ ^/(client|erp)(/|$) { return 404; }
+    location ~ ^/api/(client|erp)(/|$) { return 404; }
+    location ~ ^/api/(client|merchant|erp)/(login|register|auth/sms(/send)?)$ {
+        limit_req zone=yiwu_auth burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+server {
+    listen 443 ssl;
+    server_name erp.example-business.cn;
+    ssl_certificate /etc/letsencrypt/live/erp.example-business.cn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/erp.example-business.cn/privkey.pem;
+    client_max_body_size 8m;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    location = / { return 302 /erp; }
+    location ~ ^/(client|merchant)(/|$) { return 404; }
+    location ~ ^/api/(client|merchant)(/|$) { return 404; }
+    location ~ ^/api/(client|merchant|erp)/(login|register|auth/sms(/send)?)$ {
+        limit_req zone=yiwu_auth burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}

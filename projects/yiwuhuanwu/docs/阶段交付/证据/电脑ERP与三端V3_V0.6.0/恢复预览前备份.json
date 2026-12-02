@@ -1,0 +1,13 @@
+{
+  "backup": "data/电脑ERP预览恢复前_20261028",
+  "counts": {
+    "users": 7,
+    "products": 14,
+    "offers": 14,
+    "batches": 7,
+    "acquisitions": 7,
+    "orders": 8,
+    "ledger": 114,
+    "refunds": 4
+  }
+}

@@ -1,0 +1,31 @@
+/* Ink, aged bronze and the original blog's Fanren artifact drawings. */
+#map-clean-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map-tooltip{
+  position:fixed;width:224px;min-width:0;max-width:calc(100vw - 32px);
+  padding:17px 17px 0;transform:none;text-align:left;
+  border:1px solid #9b865b9c;border-radius:3px;color:#e4d5b6;
+  background:radial-gradient(ellipse at 0 0,#7f795423,transparent 75%),linear-gradient(125deg,#292a22,#201f19);
+  box-shadow:0 9px 26px #15130f70,inset 0 0 0 3px #a8925e0a;
+  animation:map-slip-arrive .14s ease-out both;
+}
+#map-tooltip::before{content:"";position:absolute;inset:3px;border:1px solid #8c784335;background:url('assets/fanren-ui/corner-tl.svg') left top/30px 30px no-repeat,url('assets/fanren-ui/corner-br.svg') right bottom/30px 30px no-repeat;pointer-events:none}
+#map-tooltip::after{
+  content:"";position:absolute;width:9px;height:9px;
+  left:var(--tip-arrow-x,103px);bottom:-6px;
+  background:#22221b;border-right:1px solid #9b865b9c;border-bottom:1px solid #9b865b9c;
+  transform:translateX(-50%) rotate(45deg);
+}
+#map-tooltip[data-side="below"]::after{top:-6px;bottom:auto;transform:translateX(-50%) rotate(225deg);background:#292a22}
+.map-tip-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.map-tip-artifact{width:24px;height:32px;flex:none;object-fit:contain;filter:saturate(.7)}
+#tooltip-name{display:block;margin:0;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-size:25px;line-height:1.4;font-weight:500;letter-spacing:.06em;color:#e4d5b6;white-space:nowrap}
+#tooltip-label{display:block;flex:none;margin:0;padding:4px 6px;border:1px solid #ab915c59;border-radius:2px;background:#8a734719;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:12px;line-height:1.35;letter-spacing:.04em;color:#cabb98}
+.map-tip-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:9px 0 12px;border-top:1px solid #a58c5447;font-size:12px;line-height:1.4;letter-spacing:.05em;color:#bfae88}
+.map-tip-footer svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.map-gate:hover,.map-gate:focus-visible{background:#d5b37514;box-shadow:0 0 32px #d9b57533}
+.map-gate:hover::before,.map-gate:focus-visible::before{border-color:#efd19b;box-shadow:0 0 15px #eed09880}
+.map-gate::before{border-width:2px;inset:20% 25%;border-radius:8px 8px 2px 2px}
+.map-gate::after{display:none}
+@keyframes map-slip-arrive{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){#map-tooltip{width:214px;padding:15px 15px 0}#tooltip-name{font-size:24px}.map-tip-footer{padding:8px 0 10px}}
+@media(prefers-reduced-motion:reduce){#map-tooltip{animation:none}}

@@ -1,0 +1,14 @@
+{
+  "home320": {
+    "scroll": 320,
+    "width": 320
+  },
+  "chat320": {
+    "width": 320,
+    "scroll": 320
+  },
+  "chat430": {
+    "width": 430,
+    "scroll": 430
+  }
+}

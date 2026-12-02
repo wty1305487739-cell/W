@@ -1,0 +1,100 @@
+{
+  "scope": "本地 SQLite 内存、单进程顺序查询；各10万条合成商品/订单/退款/流水，1001名直属用户；不代表生产磁盘或并发性能",
+  "iterations_per_case": 25,
+  "cases": [
+    {
+      "name": "实际资产页流水：用户全部资产混合分页",
+      "returned": 20,
+      "median_ms": 0.034,
+      "p95_ms": 0.039,
+      "plan": [
+        {
+          "id": 10,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH ledger USING INDEX ledger_user_recent (user_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "商品首页：关联分类和商家",
+      "returned": 20,
+      "median_ms": 0.061,
+      "p95_ms": 0.07,
+      "plan": [
+        {
+          "id": 13,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH p USING INDEX products_recent (status=?)"
+        },
+        {
+          "id": 20,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 23,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH u USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    },
+    {
+      "name": "商家订单分页",
+      "returned": 20,
+      "median_ms": 0.05,
+      "p95_ms": 0.059,
+      "plan": [
+        {
+          "id": 10,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH orders USING INDEX orders_seller_recent (seller_id=?)"
+        }
+      ]
+    },
+    {
+      "name": "ERP超时退款筛选",
+      "returned": 20,
+      "median_ms": 7.772,
+      "p95_ms": 8.231,
+      "plan": [
+        {
+          "id": 11,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH r USING INDEX refunds_deadline (status=? AND due_at<?)"
+        },
+        {
+          "id": 33,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)"
+        },
+        {
+          "id": 59,
+          "parent": 0,
+          "notused": 0,
+          "detail": "USE TEMP B-TREE FOR ORDER BY"
+        }
+      ]
+    },
+    {
+      "name": "1001名直属用户：当前余额列表与全体合计",
+      "returned": 20,
+      "median_ms": 0.27,
+      "p95_ms": 0.311,
+      "plan": null
+    },
+    {
+      "name": "1001名直属用户：累计获取列表与全体合计",
+      "returned": 20,
+      "median_ms": 3.291,
+      "p95_ms": 3.471,
+      "plan": null
+    }
+  ]
+}

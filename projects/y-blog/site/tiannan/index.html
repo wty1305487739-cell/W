@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a1b">
+  <title>天南入境 · 山海之间</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23111a1b'/%3E%3Cpath d='M8 35 23 10l5 15 5-8 8 18Z' fill='none' stroke='%23dfc792' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="immersive.css">
+  <link rel="stylesheet" href="immersive-one.css">
+  <link rel="stylesheet" href="immersive-two.css">
+  <link rel="stylesheet" href="immersive-three.css">
+  <link rel="stylesheet" href="reader-themes.css">
+  <link rel="stylesheet" href="reader-theme-one.css">
+  <link rel="stylesheet" href="reader-theme-two.css">
+  <link rel="stylesheet" href="reader-theme-three.css">
+  <link rel="stylesheet" href="reader-refined.css">
+  <link rel="stylesheet" href="music-session.css">
+  <link rel="stylesheet" href="instrument-player.css">
+  <link rel="stylesheet" href="instrument-popup.css">
+  <link rel="stylesheet" href="map-jade.css">
+  <link rel="stylesheet" href="reader-parchment.css">
+  <link rel="stylesheet" href="reader-parchment-one.css">
+  <link rel="stylesheet" href="reader-parchment-two.css">
+  <link rel="stylesheet" href="instrument-parchment.css">
+  <link rel="stylesheet" href="fanren-ornaments.css">
+  <link rel="stylesheet" href="cultivation-ui.css">
+  <link rel="stylesheet" href="novel-cultivation.css">
+  <link rel="stylesheet" href="cultivation-content-one.css">
+  <link rel="stylesheet" href="cultivation-content-two.css">
+  <link rel="stylesheet" href="cultivation-music.css">
+</head>
+<body>
+  <main id="atlas" aria-label="天南地图，选择宗门进入对应栏目">
+    <div id="scene-camera">
+      <div id="scene-stage">
+        <img id="entry-art" src="assets/entry-scene.png" width="1405" height="1120" alt="韩立背对镜头，站在殿内中央，面朝天南地图" fetchpriority="high" draggable="false">
+        <div id="native-map">
+          <img id="map-art" src="assets/tiannan-original.jpg" width="3840" height="2160" alt="天南动画原版地图，保留原地名、国家边界与宗门位置" draggable="false">
+          <div class="watermark-patch" aria-hidden="true"></div>
+          <div id="realm-hotspots" aria-label="11个地界与对应栏目"></div>
+        </div>
+      </div>
+    </div>
+    <div id="map-tooltip" role="tooltip" hidden>
+      <div class="map-tip-heading">
+        <span id="tooltip-name"></span><span id="tooltip-label"></span>
+      </div>
+      <div class="map-tip-footer"><span>点击入境</span></div>
+    </div>
+  </main>
+
+  <section id="realm-view" hidden aria-label="宗门栏目">
+    <div class="realm-backdrop" aria-hidden="true"><img id="realm-art" alt=""><div class="realm-vignette"></div></div>
+    <header id="realm-nav">
+      <a href="#map" id="return-map"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 7 10 16l9 9M10 16h16"/></svg><span>返回天南</span></a>
+      <span id="nav-place"></span>
+      <button id="env-reset" type="button" hidden>退回全景</button>
+      <button id="replay-flight" type="button" aria-label="重看入境镜头"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg><span>重游此境</span></button>
+    </header>
+    <div id="realm-content" class="realm-content" tabindex="-1"></div>
+  </section>
+
+  <section id="flight" hidden aria-label="进入宗门的镜头动画">
+    <div id="flight-world"><img id="flight-art" alt=""><div class="flight-shade"></div></div>
+    <div id="flight-room"><div class="flight-room-atmosphere"></div><img id="flight-room-art" alt=""></div>
+    <div id="cloud-whiteout" aria-hidden="true"></div>
+    <canvas id="volume-clouds" aria-hidden="true"></canvas>
+    <svg id="flight-streams" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="flight-title"><span>天南 · 入境</span><strong id="flight-name"></strong><small id="flight-destination"></small></div>
+    <button id="skip-flight" type="button">跳过镜头 <span>Esc</span></button>
+  </section>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script src="projection.js"></script>
+  <script src="realms.js"></script>
+  <script src="realm-content.js"></script>
+  <script src="immersive-one.js"></script>
+  <script src="immersive-two.js"></script>
+  <script src="immersive-three.js"></script>
+  <script src="music-session.js"></script>
+  <script src="instrument-player.js"></script>
+  <script src="reader-themes.js"></script>
+  <script src="immersive.js"></script>
+  <script src="cloud-volume.js"></script>
+  <script src="map-cleanup.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

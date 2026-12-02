@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 实名人工审核：无外部Key也可提交，ERP待审可见，审核后本人状态和通知同步
+ok 1 - 实名人工审核：无外部Key也可提交，ERP待审可见，审核后本人状态和通知同步
+  ---
+  duration_ms: 216.533477
+  type: 'test'
+  ...
+# Subtest: 实名人工审核：同资料重复提交不重复建单，驳回原因可见，重提保留历史
+ok 2 - 实名人工审核：同资料重复提交不重复建单，驳回原因可见，重提保留历史
+  ---
+  duration_ms: 175.452482
+  type: 'test'
+  ...
+# Subtest: 实名人工审核：普通用户与未授权员工不能读取完整资料或审核，非法动作无效
+ok 3 - 实名人工审核：普通用户与未授权员工不能读取完整资料或审核，非法动作无效
+  ---
+  duration_ms: 206.474698
+  type: 'test'
+  ...
+# Subtest: 实名人工审核：筛选分页与接口模式保留，旧资料迁移两次不重复
+ok 4 - 实名人工审核：筛选分页与接口模式保留，旧资料迁移两次不重复
+  ---
+  duration_ms: 164.675311
+  type: 'test'
+  ...
+# Subtest: 直接出让：普通用户上架进商城，与平台收购完全分开且不获得商家权限
+ok 5 - 直接出让：普通用户上架进商城，与平台收购完全分开且不获得商家权限
+  ---
+  duration_ms: 182.827382
+  type: 'test'
+  ...
+# Subtest: 直接出让：审核开关、取消申请、编辑、下架及重新上架保留历史
+not ok 6 - 直接出让：审核开关、取消申请、编辑、下架及重新上架保留历史
+  ---
+  duration_ms: 168.676107
+  type: 'test'
+  location: '/home/tiange/桌面/yiwuhuanwu/tests/manual-realname-direct-sales.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"status":404,"data":{"error":"商品已下架或不存在"}}
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/manual-realname-direct-sales.test.mjs:16:64)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/manual-realname-direct-sales.test.mjs:68:142)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 直接出让：买家下单卖家发货收货结算，货款和运费准确入账且可查收入
+ok 7 - 直接出让：买家下单卖家发货收货结算，货款和运费准确入账且可查收入
+  ---
+  duration_ms: 204.55153
+  type: 'test'
+  ...
+# Subtest: 直接出让：退款和退货由发布者处理，库存、收入和双方流水同步
+ok 8 - 直接出让：退款和退货由发布者处理，库存、收入和双方流水同步
+  ---
+  duration_ms: 168.749567
+  type: 'test'
+  ...
+# Subtest: 直接出让：不能改他人物品、购买本人商品、从客户端处理商家订单
+ok 9 - 直接出让：不能改他人物品、购买本人商品、从客户端处理商家订单
+  ---
+  duration_ms: 164.310726
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1709.763582

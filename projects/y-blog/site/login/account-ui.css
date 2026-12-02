@@ -1,0 +1,152 @@
+/* Account extensions only; the original 320px login card stays in styles.css. */
+.glass-form.register-card{width:400px;padding:30px 30px 25px}
+.register-card .account-eyebrow{margin:0 0 9px;color:#d5dce4;font-size:10px;line-height:1.7;letter-spacing:2px}
+.register-card h1{margin-bottom:6px;font-size:1.6rem;letter-spacing:5px}
+.register-card .subtitle{margin-bottom:16px;font-size:12px;letter-spacing:.8px}
+.local-account-note{padding:9px 11px;margin:0 0 22px;border:1px solid rgba(var(--accent-rgb),.22);border-radius:10px;background:#07101d59;color:#dce4eb;font-size:11px;line-height:1.75;letter-spacing:.25px;text-align:center}
+.register-card .input-wrapper{margin-bottom:15px}
+.register-card .input-wrapper::after{display:none}
+.register-card label{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-bottom:7px;font-size:13px;letter-spacing:.7px}
+.account-field-meta{font-weight:400;font-size:11px;line-height:1.6;letter-spacing:0;color:#b9c6d3;text-align:right}
+.register-card input{min-height:46px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5}
+.register-card .sub-btn{min-height:48px;padding:13px 15px;margin-top:9px;border-radius:12px}
+.register-card .form-message{margin-top:13px;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.field-error{display:block;margin-top:7px;color:#ffd0bd;font-size:12px;line-height:1.6;letter-spacing:0;text-align:left;overflow-wrap:anywhere}
+.field-error:empty{display:none}
+.input-wrapper input[aria-invalid="true"]{border-color:#efb39a;box-shadow:0 0 0 2px #f4b69b18}
+.form-message[data-kind="error"],.form-message.is-error{color:#ffd0bd}
+.form-message[data-kind="success"],.form-message.is-success{color:#d2e8cc}
+
+/* Reusable on either account page. The toggle remains outside the input's text. */
+.password-field{position:relative;min-width:0}
+.password-field>input{padding-right:57px}
+.register-card .password-field>input{padding-right:57px}
+.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:11px;margin:0;border:0;border-radius:10px;background:transparent;color:#c8d3df;line-height:1;z-index:1}
+.password-toggle:hover{color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+.password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.password-toggle svg{width:21px;height:21px;pointer-events:none}
+.password-toggle .password-eye-closed{display:none}
+.password-toggle[aria-pressed="true"] .password-eye-open{display:none}
+.password-toggle[aria-pressed="true"] .password-eye-closed{display:block}
+.password-toggle:disabled{opacity:.4;cursor:default}
+.account-switch-copy{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px;margin:12px 0 0;color:#bdc9d5;font-size:12px;line-height:1.7;letter-spacing:.3px}
+.auth-switch{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 5px;color:var(--accent);font-size:12px;line-height:1.7;text-decoration:underline;text-decoration-color:rgba(var(--accent-rgb),.45);text-underline-offset:5px}
+.auth-switch:hover{color:#fff;text-decoration-color:var(--accent)}
+.account-register-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 0;color:var(--accent);font-size:12px;line-height:1.7;text-underline-offset:5px}
+.account-register-link:hover{text-decoration:underline}
+.login-local-note{margin:3px 0 0;font-size:10px;line-height:1.6;letter-spacing:.2px;color:#b9c6d2}
+.glass-form:has(#login-form)>.account-switch-copy{margin-top:7px}
+.glass-form:has(#login-form)>.guest-link{margin-top:0}
+.sub-btn:disabled{opacity:.65;cursor:wait}
+[data-entry-link][aria-disabled="true"],[data-register-link][aria-disabled="true"],[data-login-link][aria-disabled="true"],[data-home][aria-disabled="true"]{opacity:.55;cursor:wait}
+.account-entry-links{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.account-entry-links .guest-link{margin:0;font-size:11px;letter-spacing:0}
+.account-entry-links .auth-switch{padding-inline:0;flex:none}
+
+/* Two short rows make the full registration action reachable on a laptop. */
+@media(min-width:601px){
+  body:has(#login-form){padding-bottom:150px}
+  body.account-register-page{padding-top:84px;padding-bottom:150px}
+  .glass-form.register-card{width:440px;padding:24px 28px}
+  .register-card .account-eyebrow{display:none}
+  .register-card .subtitle{margin-bottom:6px}
+  .register-card .local-account-note{border:0;background:none;padding:0;margin-bottom:18px;line-height:1.5}
+  .register-card #register-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .register-card .input-wrapper{margin:0}
+  .register-card .sub-btn,.register-card .form-message{grid-column:1/-1;margin-top:0}
+  .register-card .account-switch-copy{margin-top:8px}
+}
+@media(min-width:601px) and (max-height:760px){
+  .glass-form:has(#login-form){padding:26px}
+  .glass-form:has(#login-form)>.subtitle{margin-bottom:20px}
+}
+.register-success{padding:22px 18px 18px;margin:6px 0 8px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:15px;background:linear-gradient(140deg,rgba(var(--accent-rgb),.08),rgba(var(--secondary-rgb),.04)),#06111d66;text-align:center;outline-offset:6px}
+.register-success-mark{display:block;width:38px;height:38px;margin:0 auto 14px;color:var(--accent);stroke-width:1.5}
+.register-success h2{margin:0 0 11px;font-size:20px;font-weight:500;line-height:1.5;letter-spacing:2px;color:#f0e4cb}
+.register-success p{font-size:13px;line-height:1.9;color:#d2dde7}
+.register-success .account-success-link{display:flex;justify-content:center;align-items:center;width:100%;margin-top:20px;font-size:14px;letter-spacing:2px}
+.register-card:has(#register-success:not([hidden]))>.account-switch-copy{display:none}
+
+/* Destination choices share the original video glass and sit below the scene caption. */
+.page-footer:has(.entry-switch){align-items:flex-end}
+.account-footer-destination{display:flex;flex-direction:column;align-items:flex-end;gap:13px;min-width:0}
+.account-footer-destination .scene-caption{font-size:11px;line-height:1.5;letter-spacing:2px}
+.entry-switch{width:282px;min-width:0;margin:0;padding:7px 8px 8px;border:1px solid rgba(var(--accent-rgb),.38);border-radius:15px;background:#07101996;backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);box-shadow:0 8px 24px #0003;color:#eef1f5;text-shadow:none}
+.entry-switch legend{max-width:100%;padding:0 7px;margin-left:7px;color:#d7dfe8;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:1px}
+.entry-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.entry-option{position:relative;display:block;min-width:0;margin:0;color:#c4ced8;font-weight:400;letter-spacing:.5px;text-align:center;cursor:pointer}
+.entry-option>input{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.entry-choice{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:#07101930;color:#ced6df;font-size:13px;line-height:1.6;white-space:nowrap;transition:border-color .18s,background .18s,color .18s}
+.entry-choice::before{content:"";display:block;width:7px;height:7px;flex:none;border:1px solid #8a9aa9;border-radius:50%;background:transparent}
+.entry-option:hover .entry-choice{color:#fff;background:#ffffff08;border-color:#ffffff20}
+.entry-option>input:checked+.entry-choice{border-color:rgba(var(--accent-rgb),.57);background:linear-gradient(130deg,rgba(var(--accent-rgb),.16),rgba(var(--secondary-rgb),.07));color:#fff0ce;box-shadow:inset 0 1px #ffffff0d}
+.entry-option>input:checked+.entry-choice::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 7px rgba(var(--accent-rgb),.38)}
+.entry-option>input:focus-visible+.entry-choice{outline:2px solid var(--accent);outline-offset:3px}
+.entry-option>input:disabled+.entry-choice{opacity:.4;cursor:default}
+.page-footer:has(>.entry-switch)>.scene-caption{position:absolute;right:0;bottom:calc(100% + 12px);margin:0;font-size:11px;line-height:1.5;letter-spacing:2px}
+
+@media(max-width:600px){
+  body:has(.entry-switch){padding-bottom:218px}
+  .glass-form.register-card{width:380px;padding:27px 24px 22px;border-radius:25px}
+  .register-card .account-eyebrow{font-size:10px;letter-spacing:1.5px}
+  .register-card h1{font-size:1.5rem}
+  .register-card .subtitle{margin-bottom:14px}
+  .register-card input{font-size:16px;padding:12px 13px}
+  .register-card .password-field>input{padding-right:56px}
+  .register-card label{font-size:13px;gap:6px}
+  .account-field-meta{font-size:11px}
+  .local-account-note{font-size:10px;margin-bottom:20px;letter-spacing:0}
+  .page-footer:has(.entry-switch){align-items:center;gap:12px}
+  .account-footer-destination{width:min(100%,320px);align-items:center;gap:10px}
+  .account-footer-destination .scene-caption{font-size:10px;letter-spacing:1.5px}
+  .entry-switch{width:min(100%,320px);padding:7px 8px 8px;border-radius:14px}
+  .entry-switch legend{font-size:10px}
+  .entry-choice{min-height:44px;font-size:13px}
+  .page-footer:has(>.entry-switch)>.scene-caption{position:static;right:auto;bottom:auto;margin:0;font-size:10px;letter-spacing:1.5px}
+  .page-footer:has(.entry-switch)~.media-message{bottom:206px}
+  .account-register-page .noscript-note{bottom:204px;font-size:12px}
+}
+@media(max-width:360px){
+  .glass-form.register-card{padding-inline:20px}
+  .register-card label{font-size:12px}
+  .account-field-meta{font-size:10px}
+  .register-card .local-account-note{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){.entry-choice,.password-toggle{transition:none}}
+
+/* Recovery stays in the same account glass, with no phone/email API fiction. */
+.account-recovery-links{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:0}
+.account-recovery-links a{display:inline-flex;align-items:center;min-height:36px;color:#d2dce5;font-size:11px;line-height:1.5;text-underline-offset:4px}
+.account-recovery-links a:hover,.recovery-help a:hover{color:var(--accent)}
+.account-recovery-links a:focus-visible,.recovery-help a:focus-visible,.recovery-help summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.recovery-help{margin-top:14px;text-align:left;color:#c6d1db;font-size:12px;line-height:1.8}
+.recovery-help>p{margin:0 0 5px}
+.recovery-help a{display:inline-flex;align-items:center;min-height:32px;padding-inline:4px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.recovery-help summary{min-height:32px;padding:5px 0;color:#c7d3de;font-size:11px;cursor:pointer}
+.recovery-help details p{margin:4px 0 0;padding:9px 11px;border-left:1px solid rgba(var(--accent-rgb),.4);font-size:11px;line-height:1.8;color:#cbd4dd}
+.recovery-code-panel{margin-top:17px;padding-top:16px;border-top:1px solid rgba(var(--accent-rgb),.22);text-align:left}
+.recovery-code-panel>label{justify-content:flex-start;color:#eee7d7;font-size:12px;letter-spacing:.4px}
+.recovery-code-panel textarea{display:block;width:100%;box-sizing:border-box;resize:none;min-height:76px;padding:13px 12px;border:1px solid rgba(var(--accent-rgb),.32);border-radius:10px;background:#07101bc4;color:#fff0ce;font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.5px;overflow-wrap:anywhere;word-break:break-all;outline-offset:3px}
+.recovery-code-panel>p{margin:9px 0 0;font-size:11px;line-height:1.75;color:#c9d3dd}
+.recovery-code-actions{display:flex;gap:8px;margin-top:12px}
+.recovery-code-actions button{flex:1;min-height:42px;padding:9px 8px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:9px;background:rgba(var(--accent-rgb),.08);color:#eee6d4;font-size:12px;line-height:1.5;cursor:pointer}
+.recovery-code-actions button:hover{background:rgba(var(--accent-rgb),.18);border-color:var(--accent)}
+.recovery-code-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.recovery-code-panel .recovery-copy-status:empty{display:none}
+.recovery-card:has(#recovery-success:not([hidden]))>.account-switch-copy,.recovery-card:has(#recovery-setup-success:not([hidden]))>.account-switch-copy{display:none}
+[data-forgot-link][aria-disabled="true"],[data-recovery-setup-link][aria-disabled="true"]{opacity:.55;cursor:wait}
+.legacy-account-help{margin-top:2px;color:#c1ceda;font-size:10px;line-height:1.8;text-align:left}
+.legacy-account-help summary{display:flex;align-items:center;min-height:32px;cursor:pointer;color:#cbd7e2;font-size:10px}
+.legacy-account-help summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.legacy-account-help p{margin:4px 0 11px;padding:8px 10px;border-left:1px solid rgba(var(--accent-rgb),.3);color:#c1ceda;font-size:10px;line-height:1.8}
+@media(min-width:601px){
+  .register-card #recovery-form,.register-card #recovery-setup-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .recovery-card .register-success{padding:18px 15px 15px;margin-top:6px}
+  .recovery-card:has(.register-success:not([hidden])){padding-top:23px;padding-bottom:23px}
+  .recovery-card:has(.register-success:not([hidden]))>.subtitle,.recovery-card:has(.register-success:not([hidden]))>.local-account-note,.register-card:has(#register-success:not([hidden]))>.subtitle,.register-card:has(#register-success:not([hidden]))>.local-account-note{display:none}
+}
+@media(max-width:600px){
+  .recovery-card input{font-size:16px}
+  .recovery-code-actions button{min-height:44px}
+  .account-recovery-links a{min-height:44px}
+}

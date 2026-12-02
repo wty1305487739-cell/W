@@ -1,0 +1,170 @@
+✔ 功能：注册、邀请绑定、密码错误和退出会话 (228.65157ms)
+✔ 功能：商家申请、审核开通、停用及数据归属 (153.483014ms)
+✔ 功能：一级二级分类新增、筛选、停用及保留商品关联 (146.949292ms)
+✔ 功能：图片上传、商品图片读取和商品库存维护 (139.239826ms)
+✖ 功能：审核开启仍可立即下架已上架商品 (134.437858ms)
+✔ 功能：商品审核驳回、重新提交、通过及关闭审核自动上架 (147.91631ms)
+✖ 功能：待审期间停用分类，不得直接审核上架 (110.321368ms)
+✔ 功能：比例服务费、多件运费及完整发货收货流程 (118.718956ms)
+✔ 功能：平台自营成交款进入平台回收账户 (111.673487ms)
+✔ 功能：一单限制商品范围允许另一商品，同商品限制可关闭 (115.99208ms)
+✔ 功能：并行重复下单只扣一次，最后一件库存只售出一次 (120.172411ms)
+✔ 功能：退货退款先等待验收，消息已读及按订单查询 (127.02554ms)
+✖ 功能：不退运费和服务费时退完商品，订单结束并释放限单 (113.295217ms)
+✖ 功能：多件商品部分退货按实际件数恢复库存，不重复补库存 (108.569367ms)
+✖ 功能：ERP退款日期按北京时间自然日筛选，结束日包含当天晚间 (110.386287ms)
+✔ 功能：退款驳回可重申，超时与组合筛选结果正确 (112.65763ms)
+✔ 功能：收购发布、ERP报价核实、货主确认、验收入库全过程 (120.47421ms)
+✔ 功能：回收收购驳回释放预占，批次启停可恢复 (120.282705ms)
+✔ 功能：现金与易货额转账、余额不足回滚及账户手机号入口 (122.231326ms)
+✖ 功能：原生扫码得到完整收款链接后可定位收款人 (107.250239ms)
+✔ 功能：提现审核、完整资料查看、回单登记与驳回释放 (123.644865ms)
+✔ 功能：佣金到期前不结算，取消冻结期后结算不重复 (120.090315ms)
+✔ 功能：签到、创客预留与前后台分销同口径 (138.804285ms)
+✔ 功能：成交记录脱敏，部分退款更新净额，全退后移除 (147.747599ms)
+Error: datatype mismatch
+    at all (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/server/service.mjs:17:49)
+    at Object.products (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/server/service.mjs:65:12)
+    at Server.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/server/index.mjs:56:71)
+    at Server.emit (node:events:509:28)
+    at parserOnIncoming (node:_http_server:1282:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 20,
+  errstr: 'datatype mismatch'
+}
+✖ 功能：分页参数、空列表和外部渠道未接入结果明确 (138.777267ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 18
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3260.914687
+
+✖ failing tests:
+
+test at tests/functional.test.mjs:81:1
+✖ 功能：审核开启仍可立即下架已上架商品 (134.437858ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'on' !== 'off'
+  
+      at TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:84:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'on',
+    expected: 'off',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/functional.test.mjs:102:1
+✖ 功能：待审期间停用分类，不得直接审核上架 (110.321368ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:106:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/functional.test.mjs:152:1
+✖ 功能：不退运费和服务费时退完商品，订单结束并释放限单 (113.295217ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'paid' !== 'refunded'
+  
+      at TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:156:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'paid',
+    expected: 'refunded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/functional.test.mjs:161:1
+✖ 功能：多件商品部分退货按实际件数恢复库存，不重复补库存 (108.569367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:165:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/functional.test.mjs:173:1
+✖ 功能：ERP退款日期按北京时间自然日筛选，结束日包含当天晚间 (110.386287ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:177:95)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/functional.test.mjs:225:1
+✖ 功能：原生扫码得到完整收款链接后可定位收款人 (107.250239ms)
+  AssertionError [ERR_ASSERTION]: /recipient?account=http%3A%2F%2F127.0.0.1%3A3000%2Fclient%3Freceive%3D4%23wallet: {"error":"收款账户不存在"}
+  
+  400 !== 200
+  
+      at Object.ok (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:21:92)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:227:21)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/functional.test.mjs:264:1
+✖ 功能：分页参数、空列表和外部渠道未接入结果明确 (138.777267ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 500
+      at TestContext.<anonymous> (file:///home/tiange/%E6%A1%8C%E9%9D%A2/yiwuhuanwu/tests/functional.test.mjs:266:72)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 500,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

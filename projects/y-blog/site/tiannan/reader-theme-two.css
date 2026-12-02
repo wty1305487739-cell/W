@@ -1,0 +1,63 @@
+/* Quiet tool pages. Sect identity comes from the shared muted accent only. */
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material{font-family:inherit;letter-spacing:0}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-column{padding:24px 28px;background:none;color:var(--reader-ink,#303735)}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head{padding:0 0 16px;border-bottom:1px solid var(--reader-rule,#e1e6e2);background:none}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head h2{font-family:inherit;font-size:22px;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--reader-ink,#303735)}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--reader-muted,#67716b);letter-spacing:0}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-body{padding:20px 0}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-foot{padding-top:14px;border-top:1px solid var(--reader-rule,#e1e6e2);gap:10px 16px;font-size:14px}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-small-writing{font-size:14px!important;line-height:1.65!important;color:var(--reader-muted,#67716b)}
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head::before,
+.env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-foot::before{content:none}
+
+.env-reader-overlay [data-realm="guiling"] .e2-category-nav{margin:14px 0 0;padding:0;gap:8px;background:none;border:0;box-shadow:none}
+.env-reader-overlay [data-realm="guiling"] .e2-register-tools{padding:16px 0 2px;gap:14px}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-list{padding-top:4px}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry{padding:18px 0!important;margin:0;border:0;border-bottom:1px solid var(--reader-rule,#e1e6e2);border-radius:0;background:none;box-shadow:none;gap:24px;align-items:center}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry:last-child{border-bottom:0}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry::before,
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry::after{content:none}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry h3{font-family:inherit;font-size:18px;font-weight:600;line-height:1.5;letter-spacing:0;margin:0 0 5px;color:var(--reader-ink,#303735)}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry p{font-size:16px;line-height:1.65;color:var(--reader-muted,#67716b)}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-entry small{display:block;padding-top:5px;font-size:13px!important;line-height:1.6!important;color:var(--reader-muted,#67716b);opacity:1;overflow-wrap:anywhere}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-actions{gap:8px}
+.env-reader-overlay [data-realm="guiling"] .e2-relic-form{gap:18px}
+.env-reader-overlay [data-realm="guiling"] .e2-empty-writing{padding:24px 0;margin:0;border:0;background:none;font-size:16px;line-height:1.7;color:var(--reader-muted,#67716b)}
+
+.env-reader-overlay [data-realm="yuling"] .e2-material-head>.e2-headline{align-items:baseline}
+.env-reader-overlay [data-realm="yuling"] .e2-material-head [role="progressbar"]{display:block;min-width:0;height:auto;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--reader-accent,#50644c);font-size:18px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.env-reader-overlay [data-realm="yuling"] .e2-material-body>p:first-child{padding:0;margin:0 0 20px;font-size:16px;line-height:1.7;border:0;color:var(--reader-muted,#67716b)}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list{display:block;counter-reset:none;padding:0;margin:0 0 18px}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list li{position:relative;padding:12px 0;border:0;border-bottom:1px solid var(--reader-rule,#e1e6e2);border-radius:0;background:none}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list li::before{content:none}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list li:last-child{border-bottom:0}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;font-family:inherit;font-size:16px!important;line-height:1.65!important}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list button>span{flex:none;min-width:40px;margin:0;padding:0;border:0;font-size:13px;color:var(--reader-muted,#67716b)}
+.env-reader-overlay [data-realm="yuling"] .e2-process-list [aria-pressed="true"]>span{color:var(--reader-accent,#50644c);font-weight:600}
+
+.env-reader-overlay [data-realm="moyan"] .e2-friend-motto{padding:0;margin:0 0 22px!important;border:0;background:none;font-family:inherit;font-size:19px;font-weight:400;line-height:1.75;letter-spacing:0;color:var(--reader-ink,#303735)}
+.env-reader-overlay [data-realm="moyan"] .e2-friend-motto::before{content:none}
+.env-reader-overlay [data-realm="moyan"] .e2-friend-address{padding:16px 0;margin:0 0 12px!important;border-top:1px solid var(--reader-rule,#e1e6e2);border-bottom:0;background:none;font-size:16px;line-height:1.65;letter-spacing:0;color:var(--reader-muted,#67716b);overflow-wrap:anywhere}
+.env-reader-overlay [data-realm="moyan"] .e2-material-body>.e2-small-writing{padding:0}
+.env-reader-overlay [data-realm="moyan"] .e2-material-body form{padding:0;gap:14px}
+
+.env-reader-overlay [data-realm="gujian"] .e2-stage-nav{margin:0 0 18px;padding:0;gap:8px;justify-content:flex-start;border:0;background:none}
+.env-reader-overlay [data-realm="gujian"] .e2-headline>span{font-size:14px;line-height:1.5;letter-spacing:0;color:var(--reader-muted,#67716b)}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose>p{padding:0;margin:0 0 24px!important;border:0;font-size:16px;line-height:1.7;color:var(--reader-muted,#67716b)}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose ol{position:relative;margin:0 0 0 4px;padding:0;border-left:1px solid var(--reader-rule,#e1e6e2)}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose ol::before{content:none}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose li{position:relative;padding:0 0 26px 22px;border:0}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose li:last-child{padding-bottom:2px}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose li::before{content:"";position:absolute;left:-3px;top:8px;width:5px;height:5px;border:0;border-radius:50%;transform:none;background:var(--reader-accent,#50644c);box-shadow:none;pointer-events:none}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose time{display:block;margin:0 0 4px;padding:0;border:0;border-radius:0;background:none;font-size:13px;line-height:1.5;letter-spacing:.02em;color:var(--reader-muted,#67716b);font-variant-numeric:tabular-nums}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose h3{font-family:inherit;font-size:18px;font-weight:600;line-height:1.5;letter-spacing:0;margin:0 0 7px!important}
+.env-reader-overlay [data-realm="gujian"] .e2-stone-prose li p{font-size:16px;line-height:1.75;color:var(--reader-ink,#303735)}
+
+@media(max-width:700px){
+  .env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-column{padding:18px 16px}
+  .env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head{padding:0 0 14px}
+  .env-reader-overlay :is([data-realm="guiling"],[data-realm="yuling"],[data-realm="moyan"],[data-realm="gujian"]) .e2-material-head h2{font-size:21px}
+  .env-reader-overlay [data-realm="guiling"] .e2-relic-entry{padding:15px 0!important;gap:10px}
+  .env-reader-overlay [data-realm="guiling"] .e2-relic-actions{flex-wrap:wrap;gap:7px}
+  .env-reader-overlay [data-realm="yuling"] .e2-process-list button{gap:12px}
+}

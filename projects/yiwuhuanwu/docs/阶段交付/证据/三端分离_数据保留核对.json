@@ -1,0 +1,59 @@
+{
+  "source": "data/review-preview-0.2.0.sqlite",
+  "target": "data/three-web-preview-0.3.0.sqlite",
+  "backup_cutoff": "2026-10-27T07:24:39.477Z",
+  "checked_at": "2026-10-27T07:28:15.291Z",
+  "integrity": "ok",
+  "tables": {
+    "users": {
+      "before": 7,
+      "after": 7,
+      "content_unchanged": true
+    },
+    "products": {
+      "before": 7,
+      "after": 7,
+      "content_unchanged": true
+    },
+    "orders": {
+      "before": 1,
+      "after": 1,
+      "content_unchanged": true
+    },
+    "ledger": {
+      "before": 22,
+      "after": 22,
+      "content_unchanged": true
+    },
+    "wallets": {
+      "before": 14,
+      "after": 14,
+      "content_unchanged": true
+    },
+    "withdrawals": {
+      "before": 0,
+      "after": 0,
+      "content_unchanged": true
+    },
+    "refunds": {
+      "before": 0,
+      "after": 0,
+      "content_unchanged": true
+    },
+    "commissions": {
+      "before": 1,
+      "after": 1,
+      "content_unchanged": true
+    },
+    "offers": {
+      "before": 1,
+      "after": 1,
+      "content_unchanged": true
+    },
+    "acquisitions": {
+      "before": 0,
+      "after": 0,
+      "content_unchanged": true
+    }
+  }
+}

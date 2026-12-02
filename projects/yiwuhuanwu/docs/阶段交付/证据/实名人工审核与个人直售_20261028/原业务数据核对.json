@@ -1,0 +1,63 @@
+{
+  "users": {
+    "before": 7,
+    "after": 7,
+    "original_columns_unchanged": true
+  },
+  "wallets": {
+    "before": 14,
+    "after": 14,
+    "original_columns_unchanged": true
+  },
+  "products": {
+    "before": 16,
+    "after": 16,
+    "original_columns_unchanged": true
+  },
+  "orders": {
+    "before": 8,
+    "after": 8,
+    "original_columns_unchanged": true
+  },
+  "offers": {
+    "before": 15,
+    "after": 15,
+    "original_columns_unchanged": true
+  },
+  "acquisitions": {
+    "before": 8,
+    "after": 8,
+    "original_columns_unchanged": true
+  },
+  "batches": {
+    "before": 8,
+    "after": 8,
+    "original_columns_unchanged": true
+  },
+  "ledger": {
+    "before": 117,
+    "after": 117,
+    "original_columns_unchanged": true
+  },
+  "refunds": {
+    "before": 4,
+    "after": 4,
+    "original_columns_unchanged": true
+  },
+  "withdrawals": {
+    "before": 0,
+    "after": 0,
+    "original_columns_unchanged": true
+  },
+  "payout_profiles": {
+    "before": 0,
+    "after": 0,
+    "original_columns_unchanged": true
+  },
+  "addresses": {
+    "before": 1,
+    "after": 1,
+    "original_columns_unchanged": true
+  },
+  "temporary_test_titles_in_business_db": 0
+}

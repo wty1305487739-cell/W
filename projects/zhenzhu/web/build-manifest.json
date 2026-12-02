@@ -1,0 +1,17 @@
+{
+  "version": "1.0-web",
+  "release": "e4e9c66b0fe6",
+  "source": "猪管家/clarity-preview",
+  "preservedArtwork": {
+    "assets-v2/concierge-watercolor.png": "3595775b6c27570b85f86c92575c1c7b3627591a146cf337efdc61c0999944f9",
+    "assets-v2/original-entry-watercolor.mp4": "0ce44daf4d876e5baa4685395185a672c2d1c08ed7d5d3de4dfadfffb0ba7052",
+    "assets-v2/watercolor-counter-empty.png": "66fb6636e4f4e5469374177f7eedcc3c8977b7097b5362201fed92a978af1585",
+    "assets-v2/watercolor-counter-seamless.png": "c7d3350becc3cdfc4b12afdcba29882f4bb53c2d07f21e3cdbc3ebf3eb28d9d9",
+    "assets-v2/watercolor-entry-first.png": "e7d1d4a614cf05eadcd3a73577a2117caa8316217b4d4624f10024801d26a160",
+    "avatar.js": "cf297fbd5fc4ec35561b0c62dc0e1e0b70c68a0260f4d64bbbd56acc4b65ebc7",
+    "motion.js": "b342360b5a24390408a09d88ec3508ead020d2f634ee64b8573fc0c225605812"
+  },
+  "files": 77,
+  "includesUserData": false,
+  "modelTransport": "direct browser to Ark; user-configured key"
+}

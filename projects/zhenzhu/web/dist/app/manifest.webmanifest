@@ -1,0 +1,20 @@
+{
+  "id": "/app/",
+  "name": "珍猪理财",
+  "short_name": "珍猪理财",
+  "lang": "zh-CN",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#f8f3e7",
+  "theme_color": "#f8f3e7",
+  "description": "记账、查账和备份，记录保存在当前设备。",
+  "icons": [
+    {
+      "src": "icons/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

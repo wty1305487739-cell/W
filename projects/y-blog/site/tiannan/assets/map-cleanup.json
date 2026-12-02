@@ -1,0 +1,22 @@
+{
+  "asset": "assets/tiannan-no-flags-v1.png",
+  "source": "assets/tiannan-original.jpg",
+  "sourceSize": [3840, 2160],
+  "description": "Only these 13 inactive sect-flag regions use the edited texture. The 11 active flags and all pixels outside these narrow rectangles retain the original map.",
+  "feather": 8,
+  "regions": [
+    {"id":"N01","rect":[1776,204,75,146],"flagBounds":[1788,216,51,122]},
+    {"id":"N02","rect":[2099,244,76,158],"flagBounds":[2111,256,52,134]},
+    {"id":"N03","rect":[2260,440,75,143],"flagBounds":[2272,452,51,119]},
+    {"id":"N04","rect":[2082,593,77,143],"flagBounds":[2094,605,53,119]},
+    {"id":"N05","rect":[2293,717,69,104],"flagBounds":[2305,729,45,80]},
+    {"id":"N06","rect":[2433,961,62,111],"flagBounds":[2445,973,38,87]},
+    {"id":"N07","rect":[2299,1052,59,101],"flagBounds":[2311,1064,35,77]},
+    {"id":"N08","rect":[1119,1120,79,151],"flagBounds":[1131,1132,55,127]},
+    {"id":"N09","rect":[1629,1131,78,152],"flagBounds":[1641,1143,54,128]},
+    {"id":"N10","rect":[3085,750,76,155],"flagBounds":[3097,762,52,131]},
+    {"id":"N11","rect":[3439,881,77,156],"flagBounds":[3451,893,53,132]},
+    {"id":"N12","rect":[3063,1083,78,156],"flagBounds":[3075,1095,54,132]},
+    {"id":"N13","rect":[2046,1543,61,120],"flagBounds":[2058,1555,37,96]}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "source": "data/three-web-preview-0.3.0.sqlite",
+  "target": "data/forms-preview-0.3.1.sqlite",
+  "backup_at": "2026-10-27T07:58:14.832Z",
+  "checked_at": "2026-10-27T08:06:36.322Z",
+  "comparison": "按升级前原字段逐表核对内容，新增字段为增量扩展，不改写原列",
+  "integrity": "ok",
+  "tables": {
+    "users": {
+      "before": 7,
+      "after": 7,
+      "original_content_unchanged": true
+    },
+    "products": {
+      "before": 7,
+      "after": 7,
+      "original_content_unchanged": true
+    },
+    "orders": {
+      "before": 1,
+      "after": 1,
+      "original_content_unchanged": true
+    },
+    "offers": {
+      "before": 2,
+      "after": 2,
+      "original_content_unchanged": true
+    },
+    "acquisitions": {
+      "before": 0,
+      "after": 0,
+      "original_content_unchanged": true
+    },
+    "batches": {
+      "before": 0,
+      "after": 0,
+      "original_content_unchanged": true
+    },
+    "ledger": {
+      "before": 22,
+      "after": 22,
+      "original_content_unchanged": true
+    },
+    "wallets": {
+      "before": 14,
+      "after": 14,
+      "original_content_unchanged": true
+    },
+    "payout_profiles": {
+      "before": 0,
+      "after": 0,
+      "original_content_unchanged": true
+    },
+    "addresses": {
+      "before": 0,
+      "after": 0,
+      "original_content_unchanged": true
+    },
+    "withdrawals": {
+      "before": 0,
+      "after": 0,
+      "original_content_unchanged": true
+    },
+    "refunds": {
+      "before": 1,
+      "after": 1,
+      "original_content_unchanged": true
+    },
+    "commissions": {
+      "before": 1,
+      "after": 1,
+      "original_content_unchanged": true
+    }
+  }
+}

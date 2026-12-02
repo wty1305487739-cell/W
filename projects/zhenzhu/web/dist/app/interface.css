@@ -1,0 +1,242 @@
+/* Shared UI treatment. Illustration assets and page transition timing stay separate. */
+:root {
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --hand: var(--ui-font);
+  --body: var(--ui-font);
+  --radius-card: 28px;
+  --radius-control: 18px;
+  --radius-inner: 14px;
+  --ui-border: #b9b5a5;
+  --send-fill: #b8f19c;
+  --send-ink: #214c2b;
+  font-family: var(--ui-font);
+}
+body {font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased}
+h1,h2,h3 {letter-spacing: 0; font-weight: 600}
+.brand {font-size: 23px; letter-spacing: 0}
+.brand small {font-size: 12px; letter-spacing: .5px}
+.nav-link {font-size: 17px; min-height: 58px}
+.sidebar-note p {font-size: 15px; line-height: 1.7}
+.page-heading h1 {font-size: 30px; letter-spacing: 0}
+.page-heading p {font-size: 15px; line-height: 1.6}
+.sheet-title h2,.settings-card h2,.family-intro h2,.chart-title h2,.stats-lower h2 {font-size: 22px}
+.sheet-title small,.family-intro p {font-size: 14px; line-height: 1.7}
+.summary-strip span,.stats-totals span {font-size: 14px}
+.budget-note h2 {font-size: 20px}
+.budget-note p,.bank-note p,.note-link {font-size: 14px}
+.bank-note h3 {font-size: 18px}
+.settings-row strong {font-size: 17px}
+.settings-row small,.dialog-copy {font-size: 14px}
+.dialog-heading h2,.entry-header h2 {font-size: 25px}
+.entry-header small,.dialog-heading small {font-size: 13px}
+.entry-category-section h3,.entry-fields>label,.entry-amount>label {font-size: 15px}
+.entry-type-tabs button,.entry-footer>.button {font-size: 17px}
+.entry-categories button {font-size: 14px}
+.entry-fields input,.entry-fields select {font-size: 16px}
+.button,.assistant-modes button,.query-chips button {font-size: 16px; font-weight: 500}
+.filter-tabs button,.stats-periods button {font-size: 15px}
+.receipt-row,.message-name {font-size: 14px}
+.chat-bubble,.chat-composer textarea,.bank-live-dialogue .chat-composer textarea {font-size: 16px; line-height: 1.65}
+.chat-bubble {white-space: normal}
+.bank-reply {font-size: 18px; line-height: 1.6}
+.bank-reply>p {font-size: 16px}
+.bank-reply small,.receipt-source {font-size: 12px}
+.account-slip--counter header {font-size: 17px}
+.account-slip--counter,.data-source-label,.sidebar-note,.mobile-brand span {rotate: none}
+
+/* Replace the rectangular pencil outlines with one continuous rounded boundary. */
+.rough-frame {display: none}
+[data-paper],.card,.account-slip,.bank-reply,dialog,dialog.entry-sheet {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 18px #51483e08;
+}
+.button,.button.primary,.assistant-modes button,.query-chips button,
+.filter-tabs button,.stats-periods button,.entry-type-tabs button,
+.entry-categories button,.entry-footer>.button,.nav-link,#mobile-nav button,
+.book-picker,.month-picker,.search-field,.privacy-button,.settings-row,
+.storage-warning,.toast,.door-status,.skip-link {
+  border-radius: var(--radius-control);
+}
+.button,.assistant-modes button,.query-chips button {
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 2px 6px #51483e08;
+  min-height: 46px;
+}
+.button.primary,.entry-footer>.button {border-color: #93ab82}
+.assistant-modes,.stats-periods,.entry-type-tabs {
+  border: 1px solid #c8c6b7;
+  border-radius: 23px;
+  padding: 5px;
+  gap: 4px;
+  box-shadow: 0 2px 10px #51483e08;
+}
+.assistant-modes button,.stats-periods button,.entry-type-tabs button {
+  border-radius: var(--radius-control);
+  border-color: transparent;
+  box-shadow: none;
+}
+.assistant-modes button[aria-pressed=true],.stats-periods button[aria-pressed=true],.entry-type-tabs button[aria-pressed=true] {
+  border-radius: var(--radius-control);
+  box-shadow: 0 1px 5px #51483e12;
+}
+.nav-link.active {box-shadow: 0 2px 8px #51483e06}
+.chat-bubble,.chat-message--user .chat-bubble {
+  border-radius: 24px;
+  border-color: #c0beae;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px #51483e07;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  border-radius: var(--radius-inner);
+  font-family: var(--ui-font);
+}
+.book-picker select {border-radius: 12px}
+.chat-composer textarea,.bank-live-dialogue .chat-composer textarea {
+  border-radius: 23px;
+  min-height: 50px;
+  padding: 11px 16px;
+  border: 1px solid #b5b4a2;
+  box-shadow: none;
+}
+.icon-button,.entry-header .icon-button {border-radius: 50%}
+.bank-note-photo {border-radius: 20px; overflow: hidden}
+.data-source-label {border-radius: 8px; border-style: solid}
+.entry-amount input {border-radius: 12px}
+.account-slip--counter header {border-radius: 16px 16px 0 0}
+.bank-reply {border-radius: 28px}
+.settings-row {padding-inline: 8px}
+.settings-row input[type=checkbox] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #b8bdaf;
+  border-radius: 999px;
+  background: #d9ddcf;
+  cursor: pointer;
+}
+.settings-row input[type=checkbox]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fffdf5;
+  box-shadow: 0 1px 3px #51483e26;
+}
+.settings-row input[type=checkbox]:checked {background: #b8e4a5; border-color: #86aa75}
+.settings-row input[type=checkbox]:checked::after {left: 23px}
+.glass-selection-trail {border-radius: var(--radius-control)}
+.chat-composer .button.primary,.bank-live-dialogue .chat-composer .button.primary {
+  --control-fill: var(--send-fill);
+  background: var(--send-fill);
+  border: 1px solid #91cb76;
+  border-radius: 20px;
+  color: var(--send-ink);
+  min-height: 50px;
+  min-width: 90px;
+  box-shadow: 0 3px 10px #75ad4f1a;
+  font-weight: 600;
+}
+.chat-composer .button.primary:not(:disabled):hover,.bank-live-dialogue .chat-composer .button.primary:not(:disabled):hover {background: #a5e785}
+.chat-composer .button.primary:disabled,.bank-live-dialogue .chat-composer .button.primary:disabled {
+  background: #d4edc7;
+  color: #63775c;
+  border-color: #bbd3ae;
+  opacity: 1;
+  box-shadow: none;
+}
+.chat-composer .button.primary .illustrated-icon {display: none}
+.chat-thread {scrollbar-gutter: stable}
+
+/* Ambient light belongs to the clerk silhouette, never a rectangular halo. */
+.counter-room--original .counter-figure {
+  filter: saturate(.82) sepia(.08) contrast(.92) brightness(.98) blur(.18px);
+}
+.counter-room--original .counter-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, #f2debe24 5%, transparent 43%, #706f752b 100%);
+  -webkit-mask: url("assets-v2/concierge-watercolor.png") center / 100% 100% no-repeat;
+  mask: url("assets-v2/concierge-watercolor.png") center / 100% 100% no-repeat;
+}
+
+/* The desktop shell stays in place on every route, including both chat modes. */
+@media (min-width:851px) {
+  body[data-page=chat] .sidebar {display: flex}
+  body[data-page=chat] #mobile-nav {display: none}
+  body[data-page=chat] .app-main {margin-left: 222px; width: calc(100% - 222px); height: 100dvh; padding: 0}
+  body[data-page=chat] #view {height: 100dvh}
+  .online-dialogue {max-width: none; width: 100%}
+  .chat-thread {padding: 96px clamp(24px,4vw,64px) 28px}
+  .online-dialogue .chat-dock {padding: 0 clamp(2px,2vw,28px)}
+  .assistant-modes {top: 16px; right: 20px}
+}
+@media (max-width:850px) {
+  .mobile-brand {font-size: 21px}
+  .mobile-brand span {font-size: 12px; border-radius: 10px}
+  #mobile-nav button {font-size: 12px}
+  .page-heading h1 {font-size: 27px}
+}
+@media (max-width:620px) {
+  .page-heading h1,body[data-page=ledger] .page-heading h1,.stats-heading h1 {font-size: 24px}
+  .page-heading p,body[data-page=ledger] .page-heading p {font-size: 13px}
+  body[data-page=ledger] .page-heading>.button {font-size: 15px; padding: 9px 12px; flex-shrink: 0}
+  .sheet-title h2,.family-intro h2,.settings-card h2,.chart-title h2,.stats-lower h2 {font-size: 20px}
+  .sheet-title small {font-size: 12px}
+  .summary-strip span,.stats-totals span {font-size: 12px}
+  .family-intro p,.settings-row small {font-size: 13px}
+  .settings-row strong {font-size: 16px}
+  .assistant-modes {border-radius: 20px; padding: 4px; gap: 2px}
+  .assistant-modes button {font-size: 14px; padding: 6px 9px; border-radius: 16px}
+  .assistant-modes button[aria-pressed=true] {border-radius: 16px}
+  .query-chips button {font-size: 14px; padding: 6px 9px; gap: 3px}
+  .chat-composer .button.primary,.bank-live-dialogue .chat-composer .button.primary {min-width: 64px; padding: 9px 13px}
+  .chat-bubble {font-size: 16px; padding: 13px 16px}
+  .chat-thread {padding-top: 84px}
+  .entry-type-tabs button,.entry-footer>.button {font-size: 16px}
+  .entry-categories button {font-size: 14px}
+  .entry-fields>label {font-size: 14px}
+  dialog.entry-sheet {border-radius: 30px 30px 0 0}
+  .bank-reply,.bank-live-dialogue:has(.account-slip) .bank-reply {font-size: 16px}
+  .bank-reply>p {font-size: 14px}
+  .bank-reply>.note-link {font-size: 13px}
+  .account-slip--counter header {font-size: 16px}
+  .enter-bank {font-size: 18px}
+}
+@media (max-width:360px) {
+  .query-chips button {font-size: 13px; padding-inline: 7px}
+  .summary-large span {font-size: 12px}
+  .summary-large strong {font-size: 16px}
+  .stats-periods button {font-size: 14px}
+}
+
+/* Local backup and connection controls: match the approved rounded interface. */
+.local-settings-card { min-width: 0; }
+.local-settings-card .storage-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.local-settings-card .button { min-height: 46px; padding: 10px 16px; white-space: normal; }
+.settings-footnote { font-size: 14px; line-height: 1.7; color: #695f50; margin: 14px 0 0; overflow-wrap: anywhere; }
+.local-status { font-size: 15px; line-height: 1.65; color: #38634c; overflow-wrap: anywhere; margin: 12px 0; }
+.local-settings-card hr { border: 0; border-top: 1px solid #c7c3b3; margin: 26px 0; }
+.local-settings-card h3 { font: 600 18px/1.5 var(--ui-font); }
+.local-form { display: grid; gap: 12px; }
+.local-form input { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #a8ae9c; border-radius: 16px; background: #fffdf6; font: 16px/1.5 var(--ui-font); color: #3b463b; box-sizing: border-box; }
+.local-form .storage-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.saved-chat article { padding: 16px; margin: 10px 0; border: 1px solid #d0c9b6; border-radius: 18px; background: #fffaf0; }
+.saved-chat p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.chat-error, #import-result { color: #873c32; font: 14px/1.5 var(--ui-font); margin: 6px 0; }
+@media(max-width:600px){ .local-settings-card .storage-actions .button { flex: 1 1 120px; } .local-form .storage-actions .button { width:100%; } }
+
+@media(min-width:1101px){
+ .settings-grid { grid-template-areas:"comfort data" "ai data"; align-items:start; }
+ .settings-grid > [data-seed="8"] { grid-area:comfort; }
+ .settings-grid > [data-seed="32"] { grid-area:data; }
+ .settings-grid > [data-seed="33"] { grid-area:ai; }
+}
